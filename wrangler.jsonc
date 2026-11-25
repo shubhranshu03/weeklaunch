@@ -29,18 +29,17 @@
   ],
   "d1_databases": [
     {
-      // The app's database. Replace the id with the one from
-      // `npx wrangler d1 create weeklaunch` before the first deploy.
+      // The app's database (created with `npx wrangler d1 create weeklaunch`)
       "binding": "DB",
       "database_name": "weeklaunch",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "1c460434-e50b-4124-aaad-05d83791a1c9",
       "migrations_dir": "d1/migrations"
     },
     {
       // The same database, for the Next.js cache tags (table: revalidations)
       "binding": "NEXT_TAG_CACHE_D1",
       "database_name": "weeklaunch",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "1c460434-e50b-4124-aaad-05d83791a1c9"
     }
   ],
   "images": {
