@@ -2,7 +2,7 @@ import "server-only";
 import { revalidateTag } from "next/cache";
 import type { Payment } from "dodopayments/resources/payments";
 import { applyFullRefund } from "./refunds";
-import { supabaseAdmin } from "./supabase/server";
+import { db } from "@/lib/db";
 
 // Records a Dodo payment against our order. Used by both the webhook and the
 // page Dodo sends buyers back to, so whichever arrives first marks it paid.
@@ -16,7 +16,7 @@ export async function applyDodoPayment(p: Payment) {
   if (p.metadata?.directory_order_id) return applyDirectoryPayment(p);
   const orderId = p.metadata?.order_id;
   if (!orderId) return null;
-  const admin = supabaseAdmin();
+  const admin = db();
   const now = new Date().toISOString();
 
   if (p.status !== "succeeded") {
@@ -99,7 +99,7 @@ async function applyDirectoryPayment(p: Payment) {
   const succeeded = p.status === "succeeded";
   if (!succeeded && p.status !== "failed" && p.status !== "cancelled")
     return null;
-  await supabaseAdmin()
+  await db()
     .from("directory_orders")
     .update({
       ...(succeeded && { status: "paid" }),

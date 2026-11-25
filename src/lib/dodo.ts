@@ -1,8 +1,9 @@
 import "server-only";
 import DodoPayments from "dodopayments";
 import { BOOST_PRICE, PREMIUM_PRICE } from "./data";
-import { supabaseAdmin } from "./supabase/server";
+
 import { SITE_URL } from "./site";
+import { db } from "@/lib/db";
 
 // Reads DODO_PAYMENTS_API_KEY and DODO_PAYMENTS_WEBHOOK_KEY from the environment.
 // DODO_PAYMENTS_ENVIRONMENT is "test_mode" while testing, "live_mode" for real payments.
@@ -41,7 +42,7 @@ export async function createCheckout({
     .map((product_id) => ({ product_id, quantity: 1 }));
   if (cart.length === 0) throw new Error("Nothing to pay for");
 
-  const admin = supabaseAdmin();
+  const admin = db();
   const { data: payment, error } = await admin
     .from("payments")
     .insert({
@@ -93,7 +94,7 @@ export async function createDirectoryCheckout({
     return_url: `${SITE_URL}/api/payments/return`,
     metadata: { directory_order_id: orderId },
   });
-  await supabaseAdmin()
+  await db()
     .from("directory_orders")
     .update({ checkout_session_id: session.session_id })
     .eq("id", orderId);

@@ -2,8 +2,9 @@
 
 import { revalidateTag } from "next/cache";
 import { getCurrentUser, isAdmin } from "../auth";
-import { mediaPrefix } from "../supabase/env";
+import { ownMedia } from "../media";
 import { supabaseAdmin } from "../supabase/server";
+import { db } from "@/lib/db";
 
 export type ProfileInput = {
   name: string;
@@ -37,11 +38,11 @@ export async function updateProfile(input: ProfileInput): Promise<Result> {
 
   const avatar =
     input.avatar_url === user.profile.avatar_url ||
-    input.avatar_url?.startsWith(`${mediaPrefix}${user.id}/`)
+    ownMedia(input.avatar_url, user.id)
       ? input.avatar_url
       : user.profile.avatar_url;
 
-  const { error } = await supabaseAdmin()
+  const { error } = await db()
     .from("profiles")
     .update({
       name: input.name.trim().slice(0, 50),
@@ -77,8 +78,20 @@ export async function updateProfile(input: ProfileInput): Promise<Result> {
 export async function deleteAccount(): Promise<Result> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: "Please sign in again." };
+  // Sign-in account first, so a half-finished delete can't leave a working login
   const { error } = await supabaseAdmin().auth.admin.deleteUser(user.id);
   if (error) return { ok: false, error: "Couldn't delete your account." };
+  // The profile, which takes its launches, upvotes and comments with it
+  const { error: dbError } = await db()
+    .from("profiles")
+    .delete()
+    .eq("id", user.id);
+  if (dbError)
+    return {
+      ok: false,
+      error:
+        "Your sign-in was removed, but some data was left. Please contact us.",
+    };
   revalidateTag("products", "max");
   return { ok: true };
 }
@@ -92,7 +105,7 @@ export async function reviewLaunch(
   if (!user || !isAdmin(user.email))
     return { ok: false, error: "Admins only." };
 
-  const { data, error } = await supabaseAdmin()
+  const { data, error } = await db()
     .from("products")
     .update({ status: decision })
     .eq("id", productId)

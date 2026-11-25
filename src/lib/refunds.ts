@@ -3,8 +3,9 @@ import { revalidateTag } from "next/cache";
 import type { Payment } from "dodopayments/resources/payments";
 import { FREE_QUEUE_WEEKS, WEEK_CAPACITY } from "./data";
 import { weekLoad } from "./products";
-import { supabaseAdmin } from "./supabase/server";
+
 import { weekKey, weekNumber, weeksAround } from "./weeks";
+import { db } from "@/lib/db";
 
 // Any database error is thrown, so the webhook fails and Dodo sends it again.
 // Every step is safe to repeat.
@@ -15,7 +16,7 @@ function check<T>(res: { data: T; error: { message: string } | null }) {
 
 // A fully refunded payment loses what it bought
 export async function applyFullRefund(payment: Payment) {
-  const admin = supabaseAdmin();
+  const admin = db();
   const updated_at = new Date().toISOString();
 
   const directoryId = payment.metadata?.directory_order_id;
@@ -104,7 +105,7 @@ async function removeFromLaunch(
   productId: string,
   refunded: { premium: boolean; boost: boolean },
 ) {
-  const admin = supabaseAdmin();
+  const admin = db();
   const product = check(
     await admin
       .from("products")

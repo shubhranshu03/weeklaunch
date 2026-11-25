@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import {
   FREE_QUEUE_WEEKS,
   PREMIUM_CAPACITY,
@@ -9,7 +9,7 @@ import {
 } from "./data";
 import type { GetFrom, Platform, PriceModel } from "./platforms";
 import { supabaseConfigured } from "./supabase/env";
-import { supabaseAdmin, supabasePublic } from "./supabase/server";
+
 import {
   currentWeek,
   weekKey,
@@ -17,6 +17,7 @@ import {
   weeksAround,
   type Week,
 } from "./weeks";
+import { db } from "@/lib/db";
 
 export type ProductRowDb = {
   id: string;
@@ -127,28 +128,37 @@ const byRank = (a: Product, b: Product) =>
 
 // The week tabs on the home page, worked out fresh every hour
 export async function getBoardWeeks(): Promise<Week[]> {
-  "use cache";
-  cacheLife("hours");
+  return unstable_cache(getBoardWeeksUncached, ["getBoardWeeks"], {
+    revalidate: 3600,
+  })();
+}
+async function getBoardWeeksUncached(): Promise<Week[]> {
   return weeksAround(new Date(), 4, 3);
 }
 
 // The current week; cached like the tabs so pages stay fast
 export async function getCurrentWeek() {
-  "use cache";
-  cacheLife("hours");
+  return unstable_cache(getCurrentWeekUncached, ["getCurrentWeek"], {
+    revalidate: 3600,
+  })();
+}
+async function getCurrentWeekUncached() {
   return currentWeek(new Date());
 }
 
 export async function getBoard(weeks: Week[]) {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products");
+  return unstable_cache(getBoardUncached, ["getBoard"], {
+    revalidate: 60,
+    tags: ["products"],
+  })(weeks);
+}
+async function getBoardUncached(weeks: Week[]) {
   const board: Record<string, Product[]> = {};
   for (const w of weeks) board[weekKey(w)] = [];
   if (!supabaseConfigured) return board;
 
   const years = [...new Set(weeks.map((w) => w.year))];
-  const { data } = await supabasePublic()
+  const { data } = await db()
     .from("products")
     .select(select)
     .eq("status", "approved")
@@ -168,11 +178,14 @@ export async function getBoard(weeks: Week[]) {
 }
 
 export async function getAllProducts(): Promise<Product[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products");
+  return unstable_cache(getAllProductsUncached, ["getAllProducts"], {
+    revalidate: 60,
+    tags: ["products"],
+  })();
+}
+async function getAllProductsUncached(): Promise<Product[]> {
   if (!supabaseConfigured) return [];
-  const { data } = await supabasePublic()
+  const { data } = await db()
     .from("products")
     .select(select)
     .eq("status", "approved")
@@ -184,18 +197,24 @@ export async function getAllProducts(): Promise<Product[]> {
 }
 
 export async function getMacApps(): Promise<Product[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products");
+  return unstable_cache(getMacAppsUncached, ["getMacApps"], {
+    revalidate: 60,
+    tags: ["products"],
+  })();
+}
+async function getMacAppsUncached(): Promise<Product[]> {
   return (await getAllProducts()).filter((p) => p.app.platform === "mac");
 }
 
 export async function getProduct(slug: string): Promise<Product | null> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products", `product:${slug}`);
+  return unstable_cache(getProductUncached, ["getProduct"], {
+    revalidate: 60,
+    tags: ["products", `product:${slug}`],
+  })(slug);
+}
+async function getProductUncached(slug: string): Promise<Product | null> {
   if (!supabaseConfigured) return null;
-  const { data } = await supabasePublic()
+  const { data } = await db()
     .from("products")
     .select(select)
     .eq("slug", slug)
@@ -209,11 +228,14 @@ export async function getProduct(slug: string): Promise<Product | null> {
 // shared link can show a "coming soon" page and share card. Only what makers
 // would share anyway: name, tagline, logo, week and maker.
 export async function getUpcomingLaunch(slug: string) {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products", `product:${slug}`);
+  return unstable_cache(getUpcomingLaunchUncached, ["getUpcomingLaunch"], {
+    revalidate: 60,
+    tags: ["products", `product:${slug}`],
+  })(slug);
+}
+async function getUpcomingLaunchUncached(slug: string) {
   if (!supabaseConfigured) return null;
-  const { data } = await supabaseAdmin()
+  const { data } = await db()
     .from("products")
     .select(select)
     .eq("slug", slug)
@@ -248,12 +270,15 @@ export type PublicMaker = {
 
 // A maker's public profile and their live launches (nothing private like email)
 export async function getMaker(handle: string) {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products", `maker:${handle}`);
+  return unstable_cache(getMakerUncached, ["getMaker"], {
+    revalidate: 60,
+    tags: ["products", `maker:${handle}`],
+  })(handle);
+}
+async function getMakerUncached(handle: string) {
   if (!supabaseConfigured) return null;
-  const db = supabasePublic();
-  const { data: maker } = await db
+  const database = db();
+  const { data: maker } = await database
     .from("profiles")
     .select(
       "id, handle, name, avatar_url, bio, location, website, x_handle, verified, created_at",
@@ -262,7 +287,7 @@ export async function getMaker(handle: string) {
     .maybeSingle<PublicMaker>();
   if (!maker) return null;
 
-  const { data } = await db
+  const { data } = await database
     .from("products")
     .select(select)
     .eq("maker_id", maker.id)
@@ -277,9 +302,12 @@ export async function getMaker(handle: string) {
 
 // Makers with at least one live launch, for the sitemap
 export async function getMakerHandles(): Promise<string[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("products");
+  return unstable_cache(getMakerHandlesUncached, ["getMakerHandles"], {
+    revalidate: 3600,
+    tags: ["products"],
+  })();
+}
+async function getMakerHandlesUncached(): Promise<string[]> {
   const products = await getAllProducts();
   return [
     ...new Set(
@@ -290,9 +318,12 @@ export async function getMakerHandles(): Promise<string[]> {
 
 // Last week's top 3, for the right column
 export async function getLastWeekBest() {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products");
+  return unstable_cache(getLastWeekBestUncached, ["getLastWeekBest"], {
+    revalidate: 60,
+    tags: ["products"],
+  })();
+}
+async function getLastWeekBestUncached() {
   const recent = weeksAround(new Date(), 1, 0);
   // In Week 1 there's no last week yet
   if (recent.length < 2) return { week: recent[0], products: [] };
@@ -320,11 +351,14 @@ export type CommentItem = {
 };
 
 export async function getComments(productId: string): Promise<CommentItem[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag(`comments:${productId}`);
+  return unstable_cache(getCommentsUncached, ["getComments"], {
+    revalidate: 60,
+    tags: [`comments:${productId}`],
+  })(productId);
+}
+async function getCommentsUncached(productId: string): Promise<CommentItem[]> {
   if (!supabaseConfigured) return [];
-  const { data } = await supabasePublic()
+  const { data } = await db()
     .from("comments")
     .select(
       "id, body, created_at, user_id, author:profiles(name, handle, avatar_url, verified)",
@@ -351,7 +385,7 @@ export async function weekLoad(weeks: Week[], exceptId?: string) {
   const hourAgo = new Date(Date.now() - 3_600_000).toISOString();
   const years = [...new Set(weeks.map((w) => w.year))];
   const numbers = weeks.map((w) => w.number);
-  const admin = supabaseAdmin();
+  const admin = db();
   const [{ data: products }, { data: boosts }] = await Promise.all([
     admin
       .from("products")
@@ -400,9 +434,12 @@ export const premiumLeft = (l: WeekLoad) =>
 // Cached for a few minutes so the home page stays fast.
 export type WeekSpace = { left: number; premiumLeft: number };
 export async function getWeekSpace(weeks: Week[]) {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products");
+  return unstable_cache(getWeekSpaceUncached, ["getWeekSpace"], {
+    revalidate: 60,
+    tags: ["products"],
+  })(weeks);
+}
+async function getWeekSpaceUncached(weeks: Week[]) {
   const load = await weekLoad(weeks);
   const space: Record<string, WeekSpace> = {};
   for (const key in load)
@@ -424,7 +461,7 @@ export async function nextFreeWeek(): Promise<Week | null> {
 
 // Every launch of one maker, any status
 export async function getMakerLaunches(userId: string) {
-  const { data } = await supabaseAdmin()
+  const { data } = await db()
     .from("products")
     .select(select)
     .eq("maker_id", userId)

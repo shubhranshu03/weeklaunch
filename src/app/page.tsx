@@ -13,6 +13,10 @@ import {
 import { getSidebarAds } from "@/lib/sidebarAds";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
+// Reads the database (Cloudflare D1), which only exists while serving a
+// request; the data itself is cached (see src/lib/products.ts)
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };

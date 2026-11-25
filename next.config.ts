@@ -1,13 +1,10 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  // The share card reads the Geist font files from disk
-  outputFileTracingIncludes: {
-    "/share/[slug]": ["./assets/fonts/**"],
-  },
-  partialPrefetching: true,
+  // Cache Components hang on Cloudflare Workers (opennextjs-cloudflare#1318),
+  // so data is cached with unstable_cache instead
   images: {
     // Illustrated placeholder avatars for sample reviews
     remotePatterns: [{ protocol: "https", hostname: "api.dicebear.com" }],
@@ -23,3 +20,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// `next dev` gets the same Cloudflare bindings (local D1 and R2) as the worker
+initOpenNextCloudflareForDev();

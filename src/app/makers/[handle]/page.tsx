@@ -6,16 +6,13 @@ import { ArrowLeft } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { MakerProfile } from "@/components/MakerProfile";
 import { SiteShell } from "@/components/SiteShell";
-import { getMaker, getMakerHandles } from "@/lib/products";
+import { getMaker } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 
-export async function generateStaticParams() {
-  const handles = await getMakerHandles();
-  // Cache Components needs at least one; unknown makers show the 404 page
-  return handles.length
-    ? handles.map((handle) => ({ handle }))
-    : [{ handle: "weeklaunch" }];
-}
+// Reads the database (Cloudflare D1), which only exists while serving a
+// request; the data itself is cached (see src/lib/products.ts)
+export const dynamic = "force-dynamic";
+
 
 export async function generateMetadata({
   params,
@@ -42,7 +39,11 @@ export async function generateMetadata({
   };
 }
 
-export default function MakerPage({ params }: PageProps<"/makers/[handle]">) {
+export default async function MakerPage({
+  params,
+}: PageProps<"/makers/[handle]">) {
+  // Unknown makers get a real 404 before anything streams (the read is cached)
+  if (!(await getMaker((await params).handle))) notFound();
   return (
     <SiteShell>
       <Link

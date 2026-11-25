@@ -1,8 +1,6 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { ImageResponse } from "next/og";
 import { getUpcomingLaunch } from "@/lib/products";
-import { SITE_URL } from "@/lib/site";
 import { weekStart } from "@/lib/weeks";
 
 // Drawn at twice the usual 1200 × 630, so it stays sharp on high-density screens
@@ -14,24 +12,57 @@ const logoMark = `data:image/svg+xml;base64,${Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9f85ff"/><stop offset="1" stop-color="#5a32db"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#g)"/><path d="M7 12l4 11 5-9 5 9 4.5-14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.3 10.5 25.5 7l1.4 4.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 ).toString("base64")}`;
 
-// The site's own font, loaded once per server
-const fonts = Promise.all(
-  (["Regular", "SemiBold", "Bold"] as const).map(async (w) => ({
-    name: "Geist",
-    data: await readFile(join(process.cwd(), `assets/fonts/Geist-${w}.ttf`)),
-    weight: ({ Regular: 400, SemiBold: 600, Bold: 700 } as const)[w],
-    style: "normal" as const,
-  })),
-);
+type Assets = { ASSETS?: { fetch: (url: URL) => Promise<Response> } };
+
+// One of the site's own files (fonts, sample logos). On Cloudflare it comes
+// straight from the static files; elsewhere (Vercel, next dev) with a fetch.
+async function siteFile(origin: string, path: string) {
+  const url = new URL(path, origin);
+  let res: Response | undefined;
+  try {
+    const { env } = getCloudflareContext();
+    res = await (env as unknown as Assets).ASSETS?.fetch(url);
+  } catch {
+    // Not running on Cloudflare
+  }
+  res ??= await fetch(url);
+  if (!res.ok) throw new Error(`${path} failed to load`);
+  return res;
+}
+
+// A logo for the card: site paths are embedded, so the image renderer never
+// has to fetch this server's own address
+async function logoSrc(origin: string, url: string) {
+  if (!url.startsWith("/")) return url;
+  const res = await siteFile(origin, url);
+  const type = res.headers.get("content-type") ?? "image/png";
+  const data = Buffer.from(await res.arrayBuffer()).toString("base64");
+  return `data:${type};base64,${data}`;
+}
+
+// The site's own font, loaded per request (Workers can't share it between requests)
+const loadFonts = (origin: string) =>
+  Promise.all(
+    (["Regular", "SemiBold", "Bold"] as const).map(async (w) => ({
+      name: "Geist",
+      data: await (
+        await siteFile(origin, `/fonts/Geist-${w}.ttf`)
+      ).arrayBuffer(),
+      weight: ({ Regular: 400, SemiBold: 600, Bold: 700 } as const)[w],
+      style: "normal" as const,
+    })),
+  );
 
 // The branded card makers post on social media: /share/<slug>
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
   const launch = await getUpcomingLaunch(slug);
   if (!launch) return new Response("Not found", { status: 404 });
+  const origin = new URL(request.url).origin;
+  const logo = launch.logo.url ? await logoSrc(origin, launch.logo.url) : null;
 
   const date = weekStart(launch.week).toLocaleDateString("en-US", {
     weekday: "short",
@@ -147,8 +178,7 @@ export async function GET(
           {launch.logo.url ? (
             // eslint-disable-next-line @next/next/no-img-element -- rendered into the share image
             <img
-              // Sample logos are stored as paths on this site
-              src={new URL(launch.logo.url, SITE_URL).toString()}
+              src={logo!}
               width={px(176)}
               height={px(176)}
               style={{
@@ -244,7 +274,7 @@ export async function GET(
     {
       width: px(1200),
       height: px(630),
-      fonts: await fonts,
+      fonts: await loadFonts(origin),
       headers: { "Cache-Control": "public, max-age=300, s-maxage=300" },
     },
   );

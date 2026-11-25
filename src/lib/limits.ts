@@ -1,12 +1,13 @@
 import "server-only";
 import { PREMIUM_PRICE } from "./data";
-import { supabaseAdmin } from "./supabase/server";
+
 import { weekNumber } from "./weeks";
+import { db } from "@/lib/db";
 
 export const FREE_USED = `You've used your one free product. Choose Premium ($${PREMIUM_PRICE}) to launch another.`;
 
 async function activeLaunches(userId: string, exceptId?: string) {
-  const { data, error } = await supabaseAdmin()
+  const { data, error } = await db()
     .from("products")
     .select("id, plan, status, launch_week, created_at")
     .eq("maker_id", userId)

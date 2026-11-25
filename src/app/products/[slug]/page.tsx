@@ -37,13 +37,10 @@ import {
 } from "@/lib/products";
 import { weekLabel, weekStart } from "@/lib/weeks";
 
-export async function generateStaticParams() {
-  const products = await getAllProducts();
-  // Cache Components needs at least one; unknown slugs show the 404 page
-  return products.length
-    ? products.map((p) => ({ slug: p.slug }))
-    : [{ slug: "studyflow" }];
-}
+// Reads the database (Cloudflare D1), which only exists while serving a
+// request; the data itself is cached (see src/lib/products.ts)
+export const dynamic = "force-dynamic";
+
 
 // Keeps "Name — tagline | WeekLaunch" within the ~60 characters Google shows
 function shortTitle(name: string, tagline: string) {
@@ -100,7 +97,12 @@ export async function generateMetadata({
   };
 }
 
-export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
+export default async function ProductPage({
+  params,
+}: PageProps<"/products/[slug]">) {
+  // Unknown addresses get a real 404 before anything streams (both reads are cached)
+  const { slug } = await params;
+  if (!(await getProduct(slug)) && !(await getUpcomingLaunch(slug))) notFound();
   // The frame shows instantly; the product streams in
   return (
     <SiteShell>

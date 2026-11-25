@@ -2,7 +2,7 @@
 
 import { revalidateTag, updateTag } from "next/cache";
 import { getCurrentUser } from "../auth";
-import { supabaseServer } from "../supabase/server";
+import { db } from "../db";
 import { weekNumber } from "../weeks";
 
 type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
@@ -15,25 +15,30 @@ export async function toggleUpvote(
 ): Promise<Result> {
   const user = await getCurrentUser();
   if (!user) return signedOut;
-  const supabase = await supabaseServer();
+  const database = db();
 
-  // Voting is open only during the launch's own week, so past results stay fixed
-  const { data: product } = await supabase
+  // Voting is open only on approved launches during their own week, so past
+  // results stay fixed
+  const { data: product } = await database
     .from("products")
-    .select("launch_week")
+    .select("launch_week, status")
     .eq("id", productId)
     .maybeSingle();
-  if (!product || product.launch_week !== weekNumber(new Date()))
+  if (
+    !product ||
+    product.status !== "approved" ||
+    product.launch_week !== weekNumber(new Date())
+  )
     return { ok: false, error: "Voting is closed for this launch." };
 
   const { error } = on
-    ? await supabase
+    ? await database
         .from("upvotes")
         .upsert(
           { product_id: productId, user_id: user.id },
           { ignoreDuplicates: true },
         )
-    : await supabase
+    : await database
         .from("upvotes")
         .delete()
         .eq("product_id", productId)
@@ -54,8 +59,16 @@ export async function addComment(
   const text = body.trim().slice(0, 1000);
   if (!text) return { ok: false, error: "Write something first." };
 
-  const supabase = await supabaseServer();
-  const { data, error } = await supabase
+  const database = db();
+  // Comments only on launches that are live
+  const { data: product } = await database
+    .from("products")
+    .select("status")
+    .eq("id", productId)
+    .maybeSingle();
+  if (product?.status !== "approved")
+    return { ok: false, error: "Comments are closed for this launch." };
+  const { data, error } = await database
     .from("comments")
     .insert({ product_id: productId, user_id: user.id, body: text })
     .select("id, created_at")
@@ -74,8 +87,8 @@ export async function deleteComment(
 ): Promise<Result> {
   const user = await getCurrentUser();
   if (!user) return signedOut;
-  const supabase = await supabaseServer();
-  const { error } = await supabase
+  const database = db();
+  const { error } = await database
     .from("comments")
     .delete()
     .eq("id", commentId)

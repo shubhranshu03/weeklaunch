@@ -3,7 +3,7 @@
 import { revalidateTag } from "next/cache";
 import { getCurrentUser } from "../auth";
 import { findBadge } from "../badgeCheck";
-import { supabaseAdmin } from "../supabase/server";
+import { db } from "@/lib/db";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -12,7 +12,7 @@ export async function verifyBadge(productId: string): Promise<Result> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: "Please sign in again." };
 
-  const admin = supabaseAdmin();
+  const admin = db();
   const { data: product } = await admin
     .from("products")
     .select("*")

@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { cache } from "react";
+import { db } from "./db";
+import { createProfile } from "./profiles";
 import { supabaseConfigured } from "./supabase/env";
 import { supabaseServer } from "./supabase/server";
 
@@ -35,13 +37,28 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const claims = data?.claims;
   if (!claims?.sub) return null;
 
-  // A deleted account has no profile, so its leftover session stops working here
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("id", claims.sub)
-    .single<Profile>();
-  if (!profile) return null;
+  const findProfile = () =>
+    db()
+      .from("profiles")
+      .select("*")
+      .eq("id", claims.sub)
+      .maybeSingle<Profile>()
+      .then((r) => r.data as Profile | null);
+  let profile = await findProfile();
+
+  // First visit after signing up: make the profile. Ask Supabase first, so a
+  // deleted account's leftover session can't bring its profile back.
+  if (!profile) {
+    const { data: live } = await supabase.auth.getUser();
+    if (live.user?.id !== claims.sub) return null;
+    await createProfile({
+      id: live.user.id,
+      email: live.user.email ?? "",
+      meta: live.user.user_metadata ?? {},
+    });
+    profile = await findProfile();
+    if (!profile) return null;
+  }
 
   return { id: claims.sub, email: claims.email ?? "", profile };
 });

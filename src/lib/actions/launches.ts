@@ -11,9 +11,10 @@ import {
   type PlatformInfo,
 } from "../platforms";
 import { nextFreeWeek, premiumLeft, weekLoad } from "../products";
-import { mediaPrefix } from "../supabase/env";
-import { supabaseAdmin } from "../supabase/server";
+import { ownMedia } from "../media";
+
 import { weekKey, weekNumber, weeksAround } from "../weeks";
+import { db } from "@/lib/db";
 
 export type LaunchInput = {
   name: string;
@@ -75,7 +76,7 @@ function slugify(name: string) {
 
 async function uniqueSlug(name: string) {
   const base = slugify(name);
-  const { data } = await supabaseAdmin()
+  const { data } = await db()
     .from("products")
     .select("slug")
     .like("slug", `${base}%`);
@@ -87,8 +88,7 @@ async function uniqueSlug(name: string) {
 }
 
 // Only files this maker uploaded to our storage
-const ownFile = (url: string | null, userId: string) =>
-  !!url && url.startsWith(`${mediaPrefix}${userId}/`);
+const ownFile = (url: string | null, userId: string) => ownMedia(url, userId);
 
 export async function createLaunch(input: LaunchInput): Promise<Result> {
   const user = await getCurrentUser();
@@ -163,7 +163,7 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
 
   const [from, to] = palette[Math.floor(Math.random() * palette.length)];
   const slug = await uniqueSlug(name);
-  const { data: product, error } = await supabaseAdmin()
+  const { data: product, error } = await db()
     .from("products")
     .insert({
       slug,
@@ -198,7 +198,7 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
     () => "Couldn't check your launches. Please try again.",
   );
   if (clash) {
-    await supabaseAdmin().from("products").delete().eq("id", product.id);
+    await db().from("products").delete().eq("id", product.id);
     return {
       ok: false,
       error:
@@ -237,7 +237,7 @@ export async function payForLaunch(
   if (!paymentsConfigured)
     return { ok: false, error: "Payments aren't set up yet." };
 
-  const { data: product } = await supabaseAdmin()
+  const { data: product } = await db()
     .from("products")
     .select(
       "id, name, plan, boosted, status, launch_year, launch_week, created_at",
@@ -252,7 +252,7 @@ export async function payForLaunch(
   let boost = options.boost && !product.boosted;
   if (product.status === "pending_payment") {
     // Finish the checkout that was started when the launch was submitted
-    const { data: last } = await supabaseAdmin()
+    const { data: last } = await db()
       .from("payments")
       .select("premium, boost")
       .eq("product_id", product.id)
@@ -296,10 +296,7 @@ export async function payForLaunch(
     if (blocked) return { ok: false, error: blocked };
 
     const hold = (created_at: string) =>
-      supabaseAdmin()
-        .from("products")
-        .update({ created_at })
-        .eq("id", product.id);
+      db().from("products").update({ created_at }).eq("id", product.id);
     await hold(new Date().toISOString());
     const clash = await launchBlock(user.id, limits, product.id);
     if (clash) {
@@ -332,7 +329,7 @@ export async function submitWithoutBoost(
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: "Please sign in again." };
 
-  const admin = supabaseAdmin();
+  const admin = db();
   const { data: product } = await admin
     .from("products")
     .select("id, launch_year, launch_week")
@@ -408,7 +405,7 @@ export async function updateLaunch(
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: "Please sign in again." };
 
-  const admin = supabaseAdmin();
+  const admin = db();
   const { data: current } = await admin
     .from("products")
     .select("*")

@@ -4,8 +4,7 @@ import { getCurrentUser } from "../auth";
 import type { PlatformInfo } from "../platforms";
 import { fetchHtml, fetchPublic } from "../safeFetch";
 import { readSite } from "../siteInfo";
-import { MEDIA_BUCKET } from "../supabase/env";
-import { supabaseAdmin } from "../supabase/server";
+import { MAX_IMAGE_BYTES, saveImage } from "../media";
 
 export type AutofillFields = {
   name: string;
@@ -31,42 +30,16 @@ function limited(userId: string) {
   return false;
 }
 
-const MAX_IMAGE = 5 * 1024 * 1024;
-
-// Trusts the file's first bytes, not what the server says it is
-function imageType(b: Buffer) {
-  if (b.length < 12) return null;
-  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47)
-    return "png";
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpeg";
-  if (b.subarray(0, 4).toString() === "GIF8") return "gif";
-  if (
-    b.subarray(0, 4).toString() === "RIFF" &&
-    b.subarray(8, 12).toString() === "WEBP"
-  )
-    return "webp";
-  return null;
-}
-
 // Copies an image into the maker's own folder, so it can't break or change later
 async function copyImage(url: string, userId: string, kind: "logo" | "shot") {
   const r = await fetchPublic(url, {
     accept: "image/png,image/jpeg,image/webp,image/gif",
-    maxBytes: MAX_IMAGE,
+    maxBytes: MAX_IMAGE_BYTES,
   });
-  if (!r || r.bytes.length >= MAX_IMAGE) return null;
-  const type = imageType(r.bytes);
-  if (!type) return null;
+  if (!r || r.bytes.length >= MAX_IMAGE_BYTES) return null;
   // Tiny favicons look blurry as a logo
   if (kind === "logo" && r.bytes.length < 1200) return null;
-  const path = `${userId}/${kind}-${crypto.randomUUID()}.${type.replace("jpeg", "jpg")}`;
-  const storage = supabaseAdmin().storage.from(MEDIA_BUCKET);
-  const { error } = await storage.upload(path, r.bytes, {
-    contentType: `image/${type}`,
-    cacheControl: "31536000",
-  });
-  if (error) return null;
-  return storage.getPublicUrl(path).data.publicUrl;
+  return saveImage(new Uint8Array(r.bytes), userId, kind);
 }
 
 async function firstImage(urls: string[], userId: string) {

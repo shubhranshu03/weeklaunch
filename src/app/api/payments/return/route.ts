@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { dodo } from "@/lib/dodo";
 import { applyDodoPayment } from "@/lib/payments";
-import { supabaseAdmin } from "@/lib/supabase/server";
+import { db } from "@/lib/db";
 
 // Dodo sends buyers here after checkout (?payment_id=…&status=…).
 // We ask Dodo for the payment ourselves rather than trusting the address,
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     // A directory submission package
     const dirOrderId = payment.metadata?.directory_order_id;
     if (dirOrderId) {
-      const { data: dirOrder } = await supabaseAdmin()
+      const { data: dirOrder } = await db()
         .from("directory_orders")
         .select("user_id")
         .eq("id", dirOrderId)
@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
 
     // Only the buyer's own order
     const { data: order } = orderId
-      ? await supabaseAdmin()
+      ? await db()
           .from("payments")
           .select("product_id, user_id")
           .eq("id", orderId)

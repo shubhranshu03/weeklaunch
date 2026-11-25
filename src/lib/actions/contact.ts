@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { getCurrentUser, isAdmin } from "../auth";
 import { contactTopics } from "../contact";
-import { supabaseAdmin } from "../supabase/server";
+import { db } from "@/lib/db";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -55,7 +55,7 @@ export async function sendContactMessage(input: {
     };
 
   const user = await getCurrentUser();
-  const { error } = await supabaseAdmin()
+  const { error } = await db()
     .from("contact_messages")
     .insert({ name, email, topic, message, user_id: user?.id ?? null });
   if (error)
@@ -74,7 +74,7 @@ export async function setMessageHandled(
   const user = await getCurrentUser();
   if (!user || !isAdmin(user.email))
     return { ok: false, error: "Admins only." };
-  const { error } = await supabaseAdmin()
+  const { error } = await db()
     .from("contact_messages")
     .update({ handled })
     .eq("id", id);

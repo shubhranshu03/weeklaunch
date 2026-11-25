@@ -1,16 +1,14 @@
 import { ImageResponse } from "next/og";
-import { getAllProducts, getProduct } from "@/lib/products";
+import { getProduct } from "@/lib/products";
+
+// Reads the database (Cloudflare D1), which only exists while serving a
+// request; the data itself is cached (see src/lib/products.ts)
+export const dynamic = "force-dynamic";
 
 export const alt = "Product launched on WeekLaunch";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export async function generateStaticParams() {
-  const products = await getAllProducts();
-  return products.length
-    ? products.map((p) => ({ slug: p.slug }))
-    : [{ slug: "studyflow" }];
-}
 
 // Share image for each product page
 export default async function ProductImage({

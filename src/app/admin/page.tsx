@@ -11,7 +11,10 @@ import { SiteShell } from "@/components/SiteShell";
 import { isAdmin, requireUser } from "@/lib/auth";
 import { getDirectoryPackage } from "@/lib/directories";
 import { toProduct, type ProductRowDb } from "@/lib/products";
-import { supabaseAdmin } from "@/lib/supabase/server";
+import { db } from "@/lib/db";
+
+// Per visitor (and reads the Cloudflare D1 database, only there while serving)
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Review launches",
@@ -71,7 +74,7 @@ async function Queue() {
   const user = await requireUser("/admin");
   if (!isAdmin(user.email)) notFound();
 
-  const { data } = await supabaseAdmin()
+  const { data } = await db()
     .from("products")
     .select(
       "*, maker:profiles!products_maker_id_fkey(name, handle, avatar_url, verified)",
@@ -184,7 +187,7 @@ async function DirectoryOrders() {
   const user = await requireUser("/admin");
   if (!isAdmin(user.email)) notFound();
 
-  const { data } = await supabaseAdmin()
+  const { data } = await db()
     .from("directory_orders")
     .select("*")
     .in("status", ["paid", "in_progress"])
@@ -268,7 +271,7 @@ async function Messages() {
   const user = await requireUser("/admin");
   if (!isAdmin(user.email)) notFound();
 
-  const { data, error } = await supabaseAdmin()
+  const { data, error } = await db()
     .from("contact_messages")
     .select("id, name, email, topic, message, handled, created_at")
     .order("handled", { ascending: true })

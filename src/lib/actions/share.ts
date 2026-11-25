@@ -5,8 +5,9 @@ import { getCurrentUser } from "../auth";
 import { WEEK_CAPACITY } from "../data";
 import { weekLoad } from "../products";
 import { platformOf, SHARES_NEEDED } from "../share";
-import { supabaseAdmin } from "../supabase/server";
+
 import { weekKey, weekNumber, weekStart } from "../weeks";
+import { db } from "@/lib/db";
 
 type Result =
   { ok: true; week: number; moved: boolean } | { ok: false; error: string };
@@ -20,7 +21,7 @@ export async function claimShareBoost(
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: "Please sign in again." };
 
-  const admin = supabaseAdmin();
+  const admin = db();
   const { data: product } = await admin
     .from("products")
     .select("id, slug, plan, status, launch_week, shared_at")

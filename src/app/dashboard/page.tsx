@@ -30,9 +30,13 @@ import { SubmitWithoutBoost } from "@/components/SubmitWithoutBoost";
 import { isAdmin, requireUser } from "@/lib/auth";
 import { getDirectoryPackage } from "@/lib/directories";
 import { SITE_URL } from "@/lib/site";
-import { supabaseAdmin } from "@/lib/supabase/server";
+
 import { PREMIUM_PRICE, type LaunchStatus, type Product } from "@/lib/data";
 import { getCurrentWeek, getMakerLaunches } from "@/lib/products";
+import { db } from "@/lib/db";
+
+// Per visitor (and reads the Cloudflare D1 database, only there while serving)
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "My launches",
@@ -118,7 +122,7 @@ async function Launches({
     getMakerLaunches(user.id),
     getCurrentWeek(),
     searchParams,
-    supabaseAdmin()
+    db()
       .from("directory_orders")
       .select("id, package, product_name, status, created_at")
       .eq("user_id", user.id)

@@ -1,7 +1,7 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { supabaseConfigured } from "./supabase/env";
-import { supabasePublic } from "./supabase/server";
+import { db } from "@/lib/db";
 
 // An advertiser on one of the two TV ad spots
 export type SidebarAd = {
@@ -28,11 +28,14 @@ type Row = {
 
 // The live TV ads, by spot. Empty (or before migration 010) means "Advertise here".
 export async function getSidebarAds(): Promise<Record<number, SidebarAd>> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("ads");
+  return unstable_cache(getSidebarAdsUncached, ["getSidebarAds"], {
+    revalidate: 60,
+    tags: ["ads"],
+  })();
+}
+async function getSidebarAdsUncached(): Promise<Record<number, SidebarAd>> {
   if (!supabaseConfigured) return {};
-  const { data, error } = await supabasePublic()
+  const { data, error } = await db()
     .from("sidebar_ads")
     .select("spot, brand, tagline, details, link, logo_url, color, is_sample")
     .eq("active", true);

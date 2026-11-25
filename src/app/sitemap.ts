@@ -3,6 +3,10 @@ import { getAllProducts, getMakerHandles } from "@/lib/products";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
 import { tools } from "@/lib/tools";
 
+// Reads the database (Cloudflare D1), which only exists while serving a
+// request; the data itself is cached (see src/lib/products.ts)
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, makers] = await Promise.all([
     getAllProducts(),

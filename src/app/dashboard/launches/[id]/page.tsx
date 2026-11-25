@@ -7,7 +7,10 @@ import { EditLaunchForm } from "@/components/EditLaunchForm";
 import { SiteShell } from "@/components/SiteShell";
 import { requireUser } from "@/lib/auth";
 import { toProduct, type ProductRowDb } from "@/lib/products";
-import { supabaseAdmin } from "@/lib/supabase/server";
+import { db } from "@/lib/db";
+
+// Per visitor (and reads the Cloudflare D1 database, only there while serving)
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Edit launch",
@@ -15,9 +18,6 @@ export const metadata: Metadata = {
 };
 
 // Cache Components needs one example; real launch ids are handled per request
-export function generateStaticParams() {
-  return [{ id: "00000000-0000-0000-0000-000000000000" }];
-}
 
 export default function EditLaunchPage({
   params,
@@ -53,7 +53,7 @@ async function Edit({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser(`/dashboard/launches/${id}`);
   // Only the maker's own launch; anything else looks like it doesn't exist
   const { data } = /^[0-9a-f-]{36}$/.test(id)
-    ? await supabaseAdmin()
+    ? await db()
         .from("products")
         .select("*")
         .eq("id", id)

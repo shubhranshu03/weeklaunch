@@ -1,0 +1,49 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "weeklaunch",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference, used by the Next.js cache (https://opennext.js.org/cloudflare/caching)
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "weeklaunch"
+    }
+  ],
+  "r2_buckets": [
+    {
+      // Next.js page cache
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "weeklaunch-opennext-cache"
+    },
+    {
+      // Logos, screenshots and profile photos, served at /media/...
+      "binding": "MEDIA",
+      "bucket_name": "weeklaunch-media"
+    }
+  ],
+  "d1_databases": [
+    {
+      // The app's database. Replace the id with the one from
+      // `npx wrangler d1 create weeklaunch` before the first deploy.
+      "binding": "DB",
+      "database_name": "weeklaunch",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "d1/migrations"
+    },
+    {
+      // The same database, for the Next.js cache tags (table: revalidations)
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "weeklaunch",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  }
+}

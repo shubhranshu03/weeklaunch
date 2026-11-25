@@ -3,7 +3,7 @@
 import { getCurrentUser, isAdmin } from "../auth";
 import { getDirectoryPackage } from "../directories";
 import { createDirectoryCheckout } from "../dodo";
-import { supabaseAdmin } from "../supabase/server";
+import { db } from "@/lib/db";
 
 export type DirectoryOrderInput = {
   package: string;
@@ -59,7 +59,7 @@ export async function createDirectoryOrder(
       error: "Write a description of 40 to 1000 characters.",
     };
 
-  const { data: order, error } = await supabaseAdmin()
+  const { data: order, error } = await db()
     .from("directory_orders")
     .insert({
       user_id: user.id,
@@ -100,7 +100,7 @@ export async function setDirectoryOrderStatus(
   const user = await getCurrentUser();
   if (!user || !isAdmin(user.email))
     return { ok: false, error: "Admins only." };
-  const { error } = await supabaseAdmin()
+  const { error } = await db()
     .from("directory_orders")
     .update({ status, updated_at: new Date().toISOString() })
     .eq("id", orderId)

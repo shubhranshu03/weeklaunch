@@ -15,6 +15,9 @@ import { freeLaunchUsed } from "@/lib/limits";
 import { nextFreeWeek, premiumLeft, weekLoad } from "@/lib/products";
 import { weekKey } from "@/lib/weeks";
 
+// Per visitor (and reads the Cloudflare D1 database, only there while serving)
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Submit your product — launch free or go Premium",
   description:

@@ -29,25 +29,17 @@ function set(next: Partial<State>) {
 
 async function load(userId: string | undefined) {
   if (!userId) return set({ ready: true, user: null, votes: new Set() });
-  const supabase = supabaseBrowser();
-  const [{ data: profile }, { data: votes }] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select("name, handle, avatar_url")
-      .eq("id", userId)
-      .maybeSingle(),
-    supabase.from("upvotes").select("product_id").eq("user_id", userId),
-  ]);
-  set({
-    ready: true,
-    user: {
-      id: userId,
-      name: profile?.name || profile?.handle || "You",
-      handle: profile?.handle ?? "",
-      avatar: profile?.avatar_url ?? null,
-    },
-    votes: new Set((votes ?? []).map((v) => v.product_id as string)),
-  });
+  // Profile and upvotes come from our server (the database lives there)
+  try {
+    const res = await fetch("/api/me", { cache: "no-store" });
+    const me = (await res.json()) as {
+      user: SessionUser | null;
+      votes: string[];
+    };
+    set({ ready: true, user: me.user, votes: new Set(me.votes) });
+  } catch {
+    set({ ready: true, user: null, votes: new Set() });
+  }
 }
 
 function start() {

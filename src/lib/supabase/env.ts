@@ -8,6 +8,3 @@ export const SUPABASE_KEY =
 
 export const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
-// Public storage bucket for logos, screenshots and profile photos
-export const MEDIA_BUCKET = "media";
-export const mediaPrefix = `${SUPABASE_URL}/storage/v1/object/public/${MEDIA_BUCKET}/`;
