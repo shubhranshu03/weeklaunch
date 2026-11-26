@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { categoryHref } from "@/lib/categories";
 import { productCategories } from "@/lib/data";
 import { toolHref, tools } from "@/lib/tools";
 import { useAuth } from "@/lib/useAuth";
@@ -162,8 +163,8 @@ function MastheadView({ pathname }: { pathname: string | null }) {
                     {p.label}
                   </Link>
                 ))}
-                <Link href="/products" className={`${menuLink} font-semibold`}>
-                  All products
+                <Link href="/platforms" className={`${menuLink} font-semibold`}>
+                  All platforms
                 </Link>
               </div>
               <div>
@@ -171,12 +172,18 @@ function MastheadView({ pathname }: { pathname: string | null }) {
                 {productCategories.map((c) => (
                   <Link
                     key={c.name}
-                    href={`/products?category=${encodeURIComponent(c.name)}`}
+                    href={categoryHref(c.name)}
                     className={menuLink}
                   >
                     {c.name}
                   </Link>
                 ))}
+                <Link
+                  href="/categories"
+                  className={`${menuLink} font-semibold`}
+                >
+                  All categories
+                </Link>
               </div>
             </div>
           </Dropdown>
@@ -340,7 +347,7 @@ function MastheadView({ pathname }: { pathname: string | null }) {
             {productCategories.map((c) => (
               <Link
                 key={c.name}
-                href={`/products?category=${encodeURIComponent(c.name)}`}
+                href={categoryHref(c.name)}
                 className={menuLink}
               >
                 {c.name}

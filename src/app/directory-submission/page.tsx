@@ -29,9 +29,6 @@ import {
 import { getMakerLaunches } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 
-// Per visitor (and reads the Cloudflare D1 database, only there while serving)
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Directory submission service — 30, 50 or 100+ sites from $49",
   description:

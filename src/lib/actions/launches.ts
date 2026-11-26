@@ -47,6 +47,16 @@ function cleanExtras(input: LaunchInput) {
   return { highlights, faqs };
 }
 
+// PostgREST says a column is unknown (code PGRST204) until its migration runs
+const missingDealColumns = (e: { code?: string; message?: string }) =>
+  e.code === "PGRST204" || /deal_(code|percent|text)/.test(e.message ?? "");
+// Spread over a row to leave the deal columns out entirely
+const dealColumnsOff = {
+  deal_code: undefined,
+  deal_percent: undefined,
+  deal_text: undefined,
+};
+
 type Result =
   | { ok: true; slug: string; id: string; day: number; checkoutUrl?: string }
   | { ok: false; error: string };
@@ -166,34 +176,39 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
 
   const [from, to] = palette[Math.floor(Math.random() * palette.length)];
   const slug = await uniqueSlug(name);
-  const { data: product, error } = await db()
-    .from("products")
-    .insert({
-      slug,
-      maker_id: user.id,
-      name,
-      tagline,
-      description,
-      website,
-      tags,
-      logo_glyph: name.slice(0, 2).replace(/\s/g, "").toUpperCase() || "W",
-      logo_from: from,
-      logo_to: to,
-      logo_url: ownFile(input.logo, user.id) ? input.logo : null,
-      screenshots: input.shots.filter((s) => ownFile(s, user.id)).slice(0, 5),
-      ...(premium ? cleanExtras(input) : { highlights: [], faqs: [] }),
-      // Web is the default, so web launches still save before migration 007 runs
-      ...(app.value.platform !== "web" && platformColumns(app.value)),
-      // Sent only with a deal, so launches still save before migration 012 runs
-      ...(deal.value && dealColumns(deal.value)),
-      // A premium launch holds its spot while the maker pays; it stays hidden until paid
-      plan: premium ? "premium" : "free",
-      status: paid ? "pending_payment" : "pending_review",
-      launch_year: week.year,
-      launch_day: week.number,
-    })
-    .select("id")
-    .single();
+  const row = {
+    slug,
+    maker_id: user.id,
+    name,
+    tagline,
+    description,
+    website,
+    tags,
+    logo_glyph: name.slice(0, 2).replace(/\s/g, "").toUpperCase() || "W",
+    logo_from: from,
+    logo_to: to,
+    logo_url: ownFile(input.logo, user.id) ? input.logo : null,
+    screenshots: input.shots.filter((s) => ownFile(s, user.id)).slice(0, 5),
+    ...(premium ? cleanExtras(input) : { highlights: [], faqs: [] }),
+    // Web is the default, so web launches still save before migration 007 runs
+    ...(app.value.platform !== "web" && platformColumns(app.value)),
+    // Sent only with a deal, so launches still save before migration 012 runs
+    ...(deal.value && dealColumns(deal.value)),
+    // A premium launch holds its spot while the maker pays; it stays hidden until paid
+    plan: premium ? "premium" : "free",
+    status: paid ? "pending_payment" : "pending_review",
+    launch_year: week.year,
+    launch_day: week.number,
+  };
+  const insert = (r: typeof row) =>
+    db().from("products").insert(r).select("id").single();
+  let { data: product, error } = await insert(row);
+  // Before migration 012 the deal columns don't exist: save the launch without its deal
+  if (error && deal.value && missingDealColumns(error))
+    ({ data: product, error } = await insert({
+      ...row,
+      ...dealColumnsOff,
+    }));
   if (error || !product)
     return { ok: false, error: "Couldn't save your launch. Please try again." };
 
@@ -471,28 +486,31 @@ export async function updateLaunch(
         })
       : {};
 
-  const { error } = await admin
-    .from("products")
-    .update({
-      name,
-      website,
-      tagline,
-      description,
-      tags,
-      logo_url: logo,
-      logo_glyph: name.slice(0, 2).replace(/\s/g, "").toUpperCase() || "W",
-      screenshots: input.shots.filter((s) => ownFile(s, user.id)).slice(0, 5),
-      ...extras,
-      // Once migration 007 has run the columns exist; before that only web is kept
-      ...(("platform" in current || app.value.platform !== "web") &&
-        platformColumns(app.value)),
-      ...(("deal_code" in current || deal.value) && dealColumns(deal.value)),
-      ...(backToReview && { status: "pending_review" }),
-      // The badge was checked on the old site
-      ...(websiteChanged &&
-        "badge_verified_at" in current && { badge_verified_at: null }),
-    })
-    .eq("id", current.id);
+  const patch = {
+    name,
+    website,
+    tagline,
+    description,
+    tags,
+    logo_url: logo,
+    logo_glyph: name.slice(0, 2).replace(/\s/g, "").toUpperCase() || "W",
+    screenshots: input.shots.filter((s) => ownFile(s, user.id)).slice(0, 5),
+    ...extras,
+    // Once migration 007 has run the columns exist; before that only web is kept
+    ...(("platform" in current || app.value.platform !== "web") &&
+      platformColumns(app.value)),
+    ...(("deal_code" in current || deal.value) && dealColumns(deal.value)),
+    ...(backToReview && { status: "pending_review" }),
+    // The badge was checked on the old site
+    ...(websiteChanged &&
+      "badge_verified_at" in current && { badge_verified_at: null }),
+  };
+  const save = (p: typeof patch) =>
+    admin.from("products").update(p).eq("id", current.id);
+  let { error } = await save(patch);
+  // Before migration 012 the deal columns don't exist: save everything else
+  if (error && missingDealColumns(error))
+    ({ error } = await save({ ...patch, ...dealColumnsOff }));
   if (error)
     return {
       ok: false,

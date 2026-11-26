@@ -43,10 +43,6 @@ import {
 } from "@/lib/products";
 import { dayLabel, dayStart } from "@/lib/days";
 
-// Reads the database (Cloudflare D1), which only exists while serving a
-// request; the data itself is cached (see src/lib/products.ts)
-export const dynamic = "force-dynamic";
-
 // Keeps "Name — tagline | IndieShip" within the ~60 characters Google shows
 function shortTitle(name: string, tagline: string) {
   const room = 60 - " | IndieShip".length - name.length - " — ".length;
@@ -366,6 +362,15 @@ async function ProductDetail({
         </div>
 
         {product.deal && <DealBox deal={product.deal} name={product.name} />}
+
+        <p className="mt-4 text-sm">
+          <Link
+            href={`/alternatives/${product.slug}`}
+            className="font-medium text-brand-700 hover:underline"
+          >
+            See {product.name} alternatives →
+          </Link>
+        </p>
 
         <dl className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {stats.map((s) => (

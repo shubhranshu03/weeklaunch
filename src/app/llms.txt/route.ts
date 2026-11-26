@@ -3,6 +3,10 @@ import { getAllProducts } from "@/lib/products";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 import { toolHref, tools } from "@/lib/tools";
 
+// Reads the database (Cloudflare D1), which only exists while serving a
+// request; the data itself is cached (see src/lib/products.ts)
+export const dynamic = "force-dynamic";
+
 // Plain-language guide to the site for AI assistants (https://llmstxt.org)
 export async function GET() {
   // Sample (demo) launches aren't real products

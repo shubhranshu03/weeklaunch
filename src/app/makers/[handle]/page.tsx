@@ -9,10 +9,6 @@ import { SiteShell } from "@/components/SiteShell";
 import { getMaker } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 
-// Reads the database (Cloudflare D1), which only exists while serving a
-// request; the data itself is cached (see src/lib/products.ts)
-export const dynamic = "force-dynamic";
-
 export async function generateMetadata({
   params,
 }: PageProps<"/makers/[handle]">): Promise<Metadata> {

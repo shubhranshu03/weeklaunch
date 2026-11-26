@@ -9,9 +9,6 @@ import { requireUser } from "@/lib/auth";
 import { toProduct, type ProductRowDb } from "@/lib/products";
 import { db } from "@/lib/db";
 
-// Per visitor (and reads the Cloudflare D1 database, only there while serving)
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Edit launch",
   robots: { index: false, follow: false },

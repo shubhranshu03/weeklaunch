@@ -30,9 +30,12 @@ const icons: Record<GrowthService["id"], { icon: LucideIcon; tint: string }> = {
 export function AdvertiseOptions({
   productName,
   website,
+  payable = [],
 }: {
   productName: string;
   website: string;
+  // Services that can be paid by card right away
+  payable?: string[];
 }) {
   const [picked, setPicked] = useState<string[]>(["directories"]);
   const [notes, setNotes] = useState("");
@@ -42,6 +45,8 @@ export function AdvertiseOptions({
 
   const chosen = growthServices.filter((s) => picked.includes(s.id));
   const total = chosen.reduce((n, s) => n + s.price, 0);
+  const byCard =
+    chosen.length > 0 && chosen.every((s) => payable.includes(s.id));
   const toggle = (id: string) =>
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
@@ -202,7 +207,9 @@ export function AdvertiseOptions({
                   website,
                   notes,
                 });
-                if (res.ok) {
+                if (res.ok && res.checkoutUrl) {
+                  window.location.assign(res.checkoutUrl);
+                } else if (res.ok) {
                   setSent(true);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 } else setError(res.error);
@@ -210,7 +217,11 @@ export function AdvertiseOptions({
             }}
             className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-[15px] font-semibold text-white shadow-[0_0_0_2px_var(--color-brand-200)] transition hover:bg-slate-700 disabled:opacity-60"
           >
-            {chosen.length === 0 ? "Pick an option" : `Request for $${total}`}
+            {chosen.length === 0
+              ? "Pick an option"
+              : byCard
+                ? `Pay $${total}`
+                : `Request for $${total}`}
             {sending ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (
@@ -226,7 +237,9 @@ export function AdvertiseOptions({
             </p>
           )}
           <p className="text-center text-xs text-slate-500">
-            No payment now. We email you a secure payment link within 24 hours.
+            {byCard
+              ? "Secure card checkout. We email you within one working day to get started."
+              : "No payment now. We email you a secure payment link within 24 hours."}
           </p>
         </div>
       </aside>

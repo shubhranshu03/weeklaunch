@@ -377,6 +377,7 @@ export function SubmitForm({
   freeUsed: freeUsedBefore,
   siteUrl,
   initialUrl = "",
+  growthPayable = [],
 }: {
   // The days a Premium launch can pick (today and the next 30)
   upcoming: Day[];
@@ -393,6 +394,8 @@ export function SubmitForm({
   siteUrl: string;
   // The link pasted on the /submit page; we read the site and draft the listing
   initialUrl?: string;
+  // Promotion services that can be paid by card (they have a Dodo product)
+  growthPayable?: string[];
 }) {
   const freeWeek = freeWeekInfo.number;
   // Every day a launch can land on, including a free day further out
@@ -887,6 +890,7 @@ export function SubmitForm({
           <AdvertiseOptions
             productName={form.name.trim()}
             website={form.website.trim()}
+            payable={growthPayable}
           />
         </div>
       ) : (

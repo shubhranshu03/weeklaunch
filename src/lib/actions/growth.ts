@@ -1,10 +1,11 @@
 "use server";
 
 import { getCurrentUser } from "../auth";
+import { createGrowthCheckout, growthProductIds } from "../dodo";
 import { growthServices } from "../growth";
 import { db } from "@/lib/db";
 
-type Result = { ok: true } | { ok: false; error: string };
+type Result = { ok: true; checkoutUrl?: string } | { ok: false; error: string };
 
 // A few requests per account every 10 minutes (per server instance)
 const recent = new Map<string, number[]>();
@@ -47,6 +48,35 @@ export async function requestGrowthServices(input: {
       ok: false,
       error: "You've sent a few requests already. Please wait a few minutes.",
     };
+
+  // Card checkout when every chosen service has a Dodo product; otherwise
+  // the request goes to the inbox and we reply with a payment link
+  const ids = growthProductIds();
+  const payable =
+    !!process.env.DODO_PAYMENTS_API_KEY && picked.every((s) => ids[s.id]);
+  if (payable) {
+    try {
+      const checkoutUrl = await createGrowthCheckout({
+        productIds: picked.map((s) => ids[s.id]!),
+        services: picked.map((s) => s.id),
+        productName,
+        website,
+        notes,
+        user: {
+          id: user.id,
+          email: user.email,
+          name: user.profile.name || user.email,
+        },
+      });
+      return { ok: true, checkoutUrl };
+    } catch (e) {
+      console.error("Promotion checkout failed", e);
+      return {
+        ok: false,
+        error: "Checkout didn't open. Please try again in a minute.",
+      };
+    }
+  }
 
   const total = picked.reduce((n, s) => n + s.price, 0);
   const message = [

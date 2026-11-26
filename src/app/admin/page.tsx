@@ -14,9 +14,6 @@ import { toProduct, type ProductRowDb } from "@/lib/products";
 import { db } from "@/lib/db";
 import { dayLabel } from "@/lib/days";
 
-// Per visitor (and reads the Cloudflare D1 database, only there while serving)
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Review launches",
   robots: { index: false, follow: false },

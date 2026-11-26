@@ -18,7 +18,7 @@ import { SubmitForm } from "@/components/SubmitForm";
 import { getCurrentUser } from "@/lib/auth";
 import { PREMIUM_DAYS_AHEAD } from "@/lib/data";
 import { daysAround, dayKey } from "@/lib/days";
-import { paymentsConfigured } from "@/lib/dodo";
+import { growthProductIds, paymentsConfigured } from "@/lib/dodo";
 import { freeLaunchUsed } from "@/lib/limits";
 import {
   boostTakenFor,
@@ -27,9 +27,6 @@ import {
   premiumLeft,
 } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
-
-// Per visitor (and reads the Cloudflare D1 database, only there while serving)
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Launch your product — paste your link, we draft the listing",
@@ -123,6 +120,13 @@ async function Step({ searchParams }: { searchParams: Search }) {
           freeUsed={await freeLaunchUsed(user.id)}
           siteUrl={SITE_URL}
           initialUrl={url}
+          growthPayable={
+            process.env.DODO_PAYMENTS_API_KEY
+              ? Object.entries(growthProductIds())
+                  .filter(([, id]) => id)
+                  .map(([service]) => service)
+              : []
+          }
         />
       </div>
     </div>

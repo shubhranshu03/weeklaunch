@@ -35,9 +35,6 @@ import { PREMIUM_PRICE, type LaunchStatus, type Product } from "@/lib/data";
 import { getCurrentDay, getMakerLaunches } from "@/lib/products";
 import { dayLabel } from "@/lib/days";
 
-// Per visitor (and reads the Cloudflare D1 database, only there while serving)
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "My launches",
   robots: { index: false, follow: false },
@@ -116,7 +113,7 @@ async function Launches({
   const [
     launches,
     now,
-    { paid, status: payStatus, payment_id, directory, badge },
+    { paid, status: payStatus, payment_id, directory, badge, promotion },
     { data: dirOrders },
   ] = await Promise.all([
     getMakerLaunches(user.id),
@@ -185,6 +182,29 @@ async function Launches({
               <CircleCheck className="size-4 shrink-0" />
               Thanks! We&apos;ll start your directory submissions within 2
               working days and email you the report.
+            </>
+          )}
+        </p>
+      )}
+
+      {promotion && (
+        <p
+          className={`mt-4 flex items-center gap-2 rounded-xl px-3 py-2 text-sm ${
+            promotion === "failed" || promotion === "cancelled"
+              ? "bg-rose-50 text-rose-800"
+              : "bg-emerald-50 text-emerald-800"
+          }`}
+        >
+          {promotion === "failed" || promotion === "cancelled" ? (
+            <>
+              <CircleX className="size-4 shrink-0" />
+              The payment didn&apos;t go through, so you weren&apos;t charged.
+            </>
+          ) : (
+            <>
+              <CircleCheck className="size-4 shrink-0" />
+              Thanks for your order! We&apos;ll email you within one working day
+              to get your promotion started.
             </>
           )}
         </p>

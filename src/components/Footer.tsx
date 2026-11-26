@@ -8,7 +8,11 @@ import { Logo } from "./Logo";
 const hrefs: Record<string, string> = {
   Today: "/",
   "All products": "/products",
-  Categories: "/products",
+  Categories: "/categories",
+  Platforms: "/platforms",
+  Deals: "/deals",
+  Alternatives: "/alternatives",
+  Blog: "/blog",
   Pricing: "/pricing",
   Advertise: "/pricing#ads",
   "Hall of Fame": "/hall-of-fame",
@@ -26,7 +30,14 @@ const hrefs: Record<string, string> = {
 const columns = [
   {
     title: "Product",
-    links: ["Today", "Hall of Fame", "All products", "Categories"],
+    links: [
+      "Today",
+      "Hall of Fame",
+      "Categories",
+      "Platforms",
+      "Deals",
+      "Alternatives",
+    ],
   },
   {
     title: "Makers",
@@ -35,6 +46,7 @@ const columns = [
   {
     title: "Resources",
     links: [
+      "Blog",
       "Launch directories",
       "Launch checklist",
       "Free tools",

@@ -3,6 +3,11 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+
+// Every page reads the Cloudflare D1 database (the shared frame shows launches,
+// deals and ads), and D1 only exists while serving a request. The data itself
+// is cached with unstable_cache.
+export const dynamic = "force-dynamic";
 import "./globals.css";
 
 const geistSans = Geist({

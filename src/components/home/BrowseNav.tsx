@@ -6,9 +6,13 @@ import {
   Compass,
   Globe,
   Laptop,
+  Newspaper,
+  Shuffle,
   Smartphone,
+  Tag,
   type LucideIcon,
 } from "lucide-react";
+import { categoryHref } from "@/lib/categories";
 import { productCategories } from "@/lib/data";
 import { toolHref, tools } from "@/lib/tools";
 
@@ -18,19 +22,19 @@ export const browsePlatforms: {
   href: string;
   icon: LucideIcon;
 }[] = [
-  { id: "web", label: "Web", href: "/products?platform=web", icon: Globe },
-  { id: "mac", label: "Mac", href: "/products/mac", icon: Laptop },
-  { id: "ios", label: "iOS", href: "/products?platform=ios", icon: Apple },
+  { id: "web", label: "Web", href: "/platforms/web", icon: Globe },
+  { id: "mac", label: "Mac", href: "/platforms/mac", icon: Laptop },
+  { id: "ios", label: "iOS", href: "/platforms/ios", icon: Apple },
   {
     id: "android",
     label: "Android",
-    href: "/products?platform=android",
+    href: "/platforms/android",
     icon: Smartphone,
   },
   {
     id: "chrome",
     label: "Chrome extension",
-    href: "/products?platform=chrome",
+    href: "/platforms/chrome-extensions",
     icon: Puzzle,
   },
 ];
@@ -75,7 +79,7 @@ export function BrowseNav() {
         </span>
         Browse
       </p>
-      <Group title="Platforms" href="/products">
+      <Group title="Platforms" href="/platforms">
         {browsePlatforms.map((p) => (
           <li key={p.id}>
             <Link href={p.href} className={item}>
@@ -85,14 +89,25 @@ export function BrowseNav() {
           </li>
         ))}
       </Group>
-      <Group title="Categories" href="/products">
+      <Group title="Categories" href="/categories">
         {productCategories.map((c) => (
           <li key={c.name}>
-            <Link
-              href={`/products?category=${encodeURIComponent(c.name)}`}
-              className={item}
-            >
+            <Link href={categoryHref(c.name)} className={item}>
               {c.name}
+            </Link>
+          </li>
+        ))}
+      </Group>
+      <Group title="Discover" href="/deals">
+        {[
+          { label: "Deals", href: "/deals", icon: Tag },
+          { label: "Alternatives", href: "/alternatives", icon: Shuffle },
+          { label: "Blog", href: "/blog", icon: Newspaper },
+        ].map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className={item}>
+              <l.icon className="size-4 text-slate-400" />
+              {l.label}
             </Link>
           </li>
         ))}
