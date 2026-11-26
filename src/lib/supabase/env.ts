@@ -7,4 +7,3 @@ export const SUPABASE_KEY =
   "";
 
 export const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_KEY);
-

@@ -1,15 +1,22 @@
 import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 
-// The signed-in visitor's name, photo and upvotes, for the header and the
-// vote buttons (the database is only reachable from the server)
+const ids = (rows: unknown) =>
+  ((rows ?? []) as { product_id: string }[]).map((r) => r.product_id);
+
+// The signed-in visitor's name, photo, upvotes, follows and saves, for the
+// header and the card buttons (the database is only reachable from the server)
 export async function GET() {
   const user = await getCurrentUser();
-  if (!user) return Response.json({ user: null, votes: [] });
-  const { data: votes } = await db()
-    .from("upvotes")
-    .select("product_id")
-    .eq("user_id", user.id);
+  if (!user)
+    return Response.json({ user: null, votes: [], follows: [], saves: [] });
+  const database = db();
+  const [{ data: votes }, { data: follows }, { data: saves }] =
+    await Promise.all([
+      database.from("upvotes").select("product_id").eq("user_id", user.id),
+      database.from("follows").select("product_id").eq("user_id", user.id),
+      database.from("saves").select("product_id").eq("user_id", user.id),
+    ]);
   return Response.json(
     {
       user: {
@@ -18,7 +25,9 @@ export async function GET() {
         handle: user.profile.handle,
         avatar: user.profile.avatar_url,
       },
-      votes: ((votes ?? []) as { product_id: string }[]).map((v) => v.product_id),
+      votes: ids(votes),
+      follows: ids(follows),
+      saves: ids(saves),
     },
     { headers: { "cache-control": "private, no-store" } },
   );

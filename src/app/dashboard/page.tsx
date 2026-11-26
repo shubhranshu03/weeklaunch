@@ -30,10 +30,10 @@ import { SubmitWithoutBoost } from "@/components/SubmitWithoutBoost";
 import { isAdmin, requireUser } from "@/lib/auth";
 import { getDirectoryPackage } from "@/lib/directories";
 import { SITE_URL } from "@/lib/site";
-
-import { PREMIUM_PRICE, type LaunchStatus, type Product } from "@/lib/data";
-import { getCurrentWeek, getMakerLaunches } from "@/lib/products";
 import { db } from "@/lib/db";
+import { PREMIUM_PRICE, type LaunchStatus, type Product } from "@/lib/data";
+import { getCurrentDay, getMakerLaunches } from "@/lib/products";
+import { dayLabel } from "@/lib/days";
 
 // Per visitor (and reads the Cloudflare D1 database, only there while serving)
 export const dynamic = "force-dynamic";
@@ -85,7 +85,7 @@ export default function DashboardPage(props: PageProps<"/dashboard">) {
             My launches
           </h1>
           <p className="mt-0.5 text-sm text-slate-500">
-            How your products are doing on WeekLaunch.
+            How your products are doing on IndieShip.
           </p>
         </div>
         <Link
@@ -120,7 +120,7 @@ async function Launches({
     { data: dirOrders },
   ] = await Promise.all([
     getMakerLaunches(user.id),
-    getCurrentWeek(),
+    getCurrentDay(),
     searchParams,
     db()
       .from("directory_orders")
@@ -138,7 +138,7 @@ async function Launches({
 
   const phase = (p: Product, status: LaunchStatus) => {
     if (status !== "approved") return status;
-    const cmp = p.year - now.year || p.week - now.number;
+    const cmp = p.year - now.year || p.day - now.number;
     return cmp === 0 ? "live" : cmp > 0 ? "scheduled" : "past";
   };
 
@@ -297,7 +297,7 @@ async function Launches({
                       <st.icon className="size-3" />
                       {st.label}
                     </span>
-                    Week {p.week}
+                    {dayLabel(p.day)}
                     <span className="flex items-center gap-1">
                       <Triangle className="size-2.5 fill-current" />
                       {p.upvotes}
@@ -339,7 +339,7 @@ async function Launches({
                 {needsBadge && (
                   <details
                     open
-                    className="group w-full rounded-2xl border-[1.5px] border-amber-300 bg-amber-50/60 px-4 py-3"
+                    className="group w-full rounded-2xl border border-amber-300 bg-amber-50/60 px-4 py-3"
                   >
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
                       <span className="flex items-center gap-2">
@@ -375,7 +375,7 @@ async function Launches({
                         name={p.name}
                         tagline={p.tagline}
                         website={p.website}
-                        week={p.week}
+                        day={p.day}
                         free={!p.premium}
                         siteUrl={SITE_URL}
                         sharedLinks={shareLinks}
@@ -435,8 +435,7 @@ async function Launches({
               Upgrade {upgrade.product.name} to Premium
             </span>
             <span className="block text-sm text-white/75">
-              Get pinned at the top of Week {upgrade.product.week} for $
-              {PREMIUM_PRICE}.
+              Go live today and get featured for 7 days for ${PREMIUM_PRICE}.
             </span>
           </span>
           <PayButton

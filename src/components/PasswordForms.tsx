@@ -140,7 +140,9 @@ export function ResetPasswordForm() {
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (password.length < MIN_PASSWORD)
-      return setError(`Your password needs at least ${MIN_PASSWORD} characters.`);
+      return setError(
+        `Your password needs at least ${MIN_PASSWORD} characters.`,
+      );
     if (password !== confirm) return setError("The two passwords don't match.");
     setBusy(true);
     setError("");

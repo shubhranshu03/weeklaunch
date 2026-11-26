@@ -17,8 +17,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Cache Components needs one example; real launch ids are handled per request
-
 export default function EditLaunchPage({
   params,
 }: PageProps<"/dashboard/launches/[id]">) {
@@ -95,6 +93,7 @@ async function Edit({ params }: { params: Promise<{ id: string }> }) {
         highlights: data.highlights ?? [],
         faqs: data.faqs ?? [],
         app: toProduct(data).app,
+        deal: toProduct(data).deal,
       }}
     />
   );

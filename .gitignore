@@ -41,10 +41,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Cloudflare
+# Cloudflare (local files; .dev.vars holds secrets)
 .dev.vars*
 .open-next
 .wrangler
-
 # Supabase data exported for D1 (real user data)
 d1/export

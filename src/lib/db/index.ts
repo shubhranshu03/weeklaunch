@@ -41,10 +41,20 @@ const tables: Record<string, TableInfo> = {
   profiles: { key: ["id"], json: ["notify"], bool: ["verified"] },
   products: {
     key: ["id"],
-    json: ["tags", "screenshots", "highlights", "faqs", "get_from", "share_links"],
+    json: [
+      "tags",
+      "screenshots",
+      "highlights",
+      "faqs",
+      "get_from",
+      "share_links",
+    ],
     bool: ["boosted", "verified", "apple_silicon", "is_sample"],
   },
   upvotes: { key: ["product_id", "user_id"] },
+  follows: { key: ["product_id", "user_id"] },
+  saves: { key: ["product_id", "user_id"] },
+  reviews: { key: ["product_id", "user_id"] },
   comments: { key: ["id"] },
   payments: { key: ["id"], bool: ["premium", "boost"] },
   directory_orders: { key: ["id"] },
@@ -59,6 +69,7 @@ const links: Record<string, Record<string, string>> = {
   comments: { profiles: "user_id" },
   payments: { products: "product_id", profiles: "user_id" },
   upvotes: { products: "product_id", profiles: "user_id" },
+  reviews: { products: "product_id", profiles: "user_id" },
   directory_orders: { profiles: "user_id" },
 };
 
@@ -89,7 +100,8 @@ function decode(table: string, row: Row) {
   for (const c of t.json ?? [])
     if (typeof row[c] === "string") row[c] = JSON.parse(row[c] as string);
   for (const c of t.bool ?? [])
-    if (row[c] !== null && row[c] !== undefined) row[c] = row[c] === 1 || row[c] === true;
+    if (row[c] !== null && row[c] !== undefined)
+      row[c] = row[c] === 1 || row[c] === true;
   return row;
 }
 
@@ -145,17 +157,19 @@ function parseSelect(base: string, list: string) {
     const [, alias, table] = m;
     const hints = part.match(/!(\w+)/g)?.map((h) => h.slice(1)) ?? [];
     const fkey = hints.find((h) => h.endsWith("_fkey"));
-    const column =
-      fkey?.startsWith(`${base}_`)
-        ? fkey.slice(base.length + 1, -"_fkey".length)
-        : links[base]?.[table];
+    const column = fkey?.startsWith(`${base}_`)
+      ? fkey.slice(base.length + 1, -"_fkey".length)
+      : links[base]?.[table];
     if (!column) throw new Error(`No link from ${base} to ${table}`);
     embeds.push({
       alias: alias ?? table,
       table,
       column,
       inner: hints.includes("inner"),
-      cols: m[4].split(",").map((c) => c.trim()).filter(Boolean),
+      cols: m[4]
+        .split(",")
+        .map((c) => c.trim())
+        .filter(Boolean),
     });
   }
   return { cols: cols.length ? cols : ["*"], embeds };
@@ -290,8 +304,7 @@ class Query<R = AnyRow[]> implements PromiseLike<DbResult<R>> {
   private whereSql(embeds: Embed[], params: unknown[], prefix = "b.") {
     if (!this.filters.length) return "";
     const parts = this.filters.map((f) => {
-      const ref =
-        prefix === "b." ? this.ref(f.col, embeds) : q(f.col);
+      const ref = prefix === "b." ? this.ref(f.col, embeds) : q(f.col);
       const col = f.col.includes(".") ? f.col.split(".")[1] : f.col;
       const table = f.col.includes(".")
         ? embeds.find((e) => e.alias === f.col.split(".")[0])!.table
@@ -302,7 +315,8 @@ class Query<R = AnyRow[]> implements PromiseLike<DbResult<R>> {
         params.push(...list.map((v) => encode(table, col, v)));
         return `${ref} IN (${list.map(() => "?").join(", ")})`;
       }
-      if (f.value === null) return f.op === "<>" ? `${ref} IS NOT NULL` : `${ref} IS NULL`;
+      if (f.value === null)
+        return f.op === "<>" ? `${ref} IS NOT NULL` : `${ref} IS NULL`;
       params.push(encode(table, col, f.value));
       return `${ref} ${f.op} ?`;
     });
@@ -316,7 +330,10 @@ class Query<R = AnyRow[]> implements PromiseLike<DbResult<R>> {
       if (rows === null) return { data: null, error: null };
       if (this.one) {
         if (rows.length > 1)
-          return { data: null, error: { message: "More than one row", code: "PGRST116" } };
+          return {
+            data: null,
+            error: { message: "More than one row", code: "PGRST116" },
+          };
         if (rows.length === 0)
           return this.one === "single"
             ? { data: null, error: { message: "No rows", code: "PGRST116" } }
@@ -360,12 +377,16 @@ class Query<R = AnyRow[]> implements PromiseLike<DbResult<R>> {
           })
           .join(", ");
     if (this.max !== null) sql += ` LIMIT ${Math.max(0, Math.floor(this.max))}`;
-    const { results } = await this.d1.prepare(sql).bind(...params).all<Row>();
+    const { results } = await this.d1
+      .prepare(sql)
+      .bind(...params)
+      .all<Row>();
     return results.map((r) => {
       decode(this.table, r);
       for (const e of embeds) {
         const v = r[e.alias];
-        r[e.alias] = typeof v === "string" ? decode(e.table, JSON.parse(v)) : null;
+        r[e.alias] =
+          typeof v === "string" ? decode(e.table, JSON.parse(v)) : null;
       }
       return r;
     });
@@ -400,7 +421,9 @@ class Query<R = AnyRow[]> implements PromiseLike<DbResult<R>> {
       const params: unknown[] = [];
       let sql: string;
       if (this.mode === "update") {
-        const cols = Object.keys(this.patch).filter((c) => this.patch[c] !== undefined);
+        const cols = Object.keys(this.patch).filter(
+          (c) => this.patch[c] !== undefined,
+        );
         if (!cols.length) return this.selectList === null ? null : [];
         params.push(...cols.map((c) => encode(this.table, c, this.patch[c])));
         sql = `UPDATE ${q(this.table)} SET ${cols.map((c) => `${q(c)} = ?`).join(", ")}`;
@@ -411,7 +434,9 @@ class Query<R = AnyRow[]> implements PromiseLike<DbResult<R>> {
     }
 
     const results = await this.d1.batch<Row>(statements);
-    const rows = results.flatMap((r) => r.results).map((r) => decode(this.table, r));
+    const rows = results
+      .flatMap((r) => r.results)
+      .map((r) => decode(this.table, r));
     // Like Supabase: rows only come back when .select() asked for them
     if (this.selectList === null) return null;
     const { cols } = parseSelect(this.table, this.selectList);
@@ -436,5 +461,7 @@ export function db() {
 // Several writes that must all happen or none (D1 runs a batch as one transaction)
 export async function dbBatch(sql: { query: string; params?: unknown[] }[]) {
   const d1 = binding();
-  return d1.batch(sql.map((s) => d1.prepare(s.query).bind(...(s.params ?? []))));
+  return d1.batch(
+    sql.map((s) => d1.prepare(s.query).bind(...(s.params ?? []))),
+  );
 }

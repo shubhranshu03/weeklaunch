@@ -13,7 +13,6 @@ import { SITE_URL } from "@/lib/site";
 // request; the data itself is cached (see src/lib/products.ts)
 export const dynamic = "force-dynamic";
 
-
 export async function generateMetadata({
   params,
 }: PageProps<"/makers/[handle]">): Promise<Metadata> {
@@ -26,8 +25,8 @@ export async function generateMetadata({
   const description =
     maker.bio ||
     (made.length
-      ? `${name} is the maker of ${made.join(", ")}. See their launches, upvotes and links on WeekLaunch.`
-      : `${name}'s maker profile on WeekLaunch.`);
+      ? `${name} is the maker of ${made.join(", ")}. See their launches, upvotes and links on IndieShip.`
+      : `${name}'s maker profile on IndieShip.`);
   const url = `/makers/${maker.handle}`;
   return {
     title: `${name} (@${maker.handle}) — maker profile`,

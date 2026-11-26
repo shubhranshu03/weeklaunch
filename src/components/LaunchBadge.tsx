@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 
 import type { BadgeTheme } from "@/lib/badge";
+import { dayLabel } from "@/lib/days";
 
 const themes: Record<BadgeTheme, { box: string; sub: string }> = {
   light: { box: "bg-white text-slate-900", sub: "text-slate-500" },
@@ -18,11 +19,11 @@ const themes: Record<BadgeTheme, { box: string; sub: string }> = {
 export function BadgePreview({
   theme = "light",
   label = "Launched on",
-  week,
+  day: week,
 }: {
   theme?: BadgeTheme;
   label?: string;
-  week?: number;
+  day?: number;
 }) {
   const t = themes[theme];
   return (
@@ -37,20 +38,16 @@ export function BadgePreview({
           fill={theme === "brand" ? "#fff" : "#7c5cff"}
         />
         <path
-          d="M7 12l4 11 5-9 5 9 4.5-14"
-          fill="none"
-          stroke={theme === "brand" ? "#7c5cff" : "#fff"}
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M16.5 6.5v12h8.2zM14.5 9.5v9H9zM6.5 21h19l-2.8 4.5H9.3z"
+          fill={theme === "brand" ? "#7c5cff" : "#fff"}
         />
       </svg>
       <span className="text-left leading-tight">
         <span className={`block text-[10px] font-semibold uppercase ${t.sub}`}>
           {label}
-          {week ? ` · Week ${week}` : ""}
+          {week ? ` · ${dayLabel(week, { weekday: false })}` : ""}
         </span>
-        <span className="block text-sm font-bold">WeekLaunch</span>
+        <span className="block text-sm font-bold">IndieShip</span>
       </span>
     </span>
   );

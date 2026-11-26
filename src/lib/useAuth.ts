@@ -14,11 +14,19 @@ export type SessionUser = {
 type State = {
   ready: boolean;
   user: SessionUser | null;
-  // Products this visitor has upvoted
+  // Products this visitor has upvoted, follows and saved
   votes: Set<string>;
+  follows: Set<string>;
+  saves: Set<string>;
 };
 
-let state: State = { ready: !supabaseConfigured, user: null, votes: new Set() };
+const empty = () => ({
+  votes: new Set<string>(),
+  follows: new Set<string>(),
+  saves: new Set<string>(),
+});
+
+let state: State = { ready: !supabaseConfigured, user: null, ...empty() };
 const listeners = new Set<() => void>();
 let started = false;
 
@@ -28,17 +36,25 @@ function set(next: Partial<State>) {
 }
 
 async function load(userId: string | undefined) {
-  if (!userId) return set({ ready: true, user: null, votes: new Set() });
-  // Profile and upvotes come from our server (the database lives there)
+  if (!userId) return set({ ready: true, user: null, ...empty() });
+  // Profile, upvotes, follows and saves come from our server (the database lives there)
   try {
     const res = await fetch("/api/me", { cache: "no-store" });
     const me = (await res.json()) as {
       user: SessionUser | null;
       votes: string[];
+      follows?: string[];
+      saves?: string[];
     };
-    set({ ready: true, user: me.user, votes: new Set(me.votes) });
+    set({
+      ready: true,
+      user: me.user,
+      votes: new Set(me.votes),
+      follows: new Set(me.follows ?? []),
+      saves: new Set(me.saves ?? []),
+    });
   } catch {
-    set({ ready: true, user: null, votes: new Set() });
+    set({ ready: true, user: null, ...empty() });
   }
 }
 
@@ -63,7 +79,7 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-const serverState: State = { ready: false, user: null, votes: new Set() };
+const serverState: State = { ready: false, user: null, ...empty() };
 
 // The signed-in visitor in Client Components (null while loading or signed out)
 export function useAuth() {
@@ -79,6 +95,20 @@ export function setVoted(productId: string, voted: boolean) {
   if (voted) votes.add(productId);
   else votes.delete(productId);
   set({ votes });
+}
+
+export function setFollowed(productId: string, on: boolean) {
+  const follows = new Set(state.follows);
+  if (on) follows.add(productId);
+  else follows.delete(productId);
+  set({ follows });
+}
+
+export function setSaved(productId: string, on: boolean) {
+  const saves = new Set(state.saves);
+  if (on) saves.add(productId);
+  else saves.delete(productId);
+  set({ saves });
 }
 
 export function setSessionUser(patch: Partial<SessionUser>) {

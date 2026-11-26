@@ -1,15 +1,16 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { ImageResponse } from "next/og";
 import { getUpcomingLaunch } from "@/lib/products";
-import { weekStart } from "@/lib/weeks";
+import { dayStart } from "@/lib/days";
 
-// Drawn at twice the usual 1200 × 630, so it stays sharp on high-density screens
-const S = 2;
+// Drawn at the usual 1200 × 630: twice that size is more work than the
+// Workers free plan allows per request
+const S = 1;
 const px = (n: number) => n * S;
 
-// The WeekLaunch mark, same as the site's logo
+// The IndieShip mark, same as the site's logo
 const logoMark = `data:image/svg+xml;base64,${Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9f85ff"/><stop offset="1" stop-color="#5a32db"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#g)"/><path d="M7 12l4 11 5-9 5 9 4.5-14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.3 10.5 25.5 7l1.4 4.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9f85ff"/><stop offset="1" stop-color="#5a32db"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#g)"/><path d="M16.5 6.5v12h8.2zM14.5 9.5v9H9zM6.5 21h19l-2.8 4.5H9.3z" fill="#fff"/></svg>`,
 ).toString("base64")}`;
 
 type Assets = { ASSETS?: { fetch: (url: URL) => Promise<Response> } };
@@ -64,7 +65,7 @@ export async function GET(
   const origin = new URL(request.url).origin;
   const logo = launch.logo.url ? await logoSrc(origin, launch.logo.url) : null;
 
-  const date = weekStart(launch.week).toLocaleDateString("en-US", {
+  const date = dayStart(launch.day).toLocaleDateString("en-US", {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -74,9 +75,7 @@ export async function GET(
   const glyph = /^[\w@]+$/.test(launch.logo.glyph)
     ? launch.logo.glyph
     : launch.name[0];
-  const badge = launch.live
-    ? `Live now · Week ${launch.week}`
-    : `Launching ${date} · Week ${launch.week}`;
+  const badge = launch.live ? "Live now on IndieShip" : `Launching ${date}`;
 
   return new ImageResponse(
     <div
@@ -153,7 +152,7 @@ export async function GET(
                 letterSpacing: px(-0.5),
               }}
             >
-              weeklaunch
+              indieship
             </div>
           </div>
           <div
@@ -265,8 +264,8 @@ export async function GET(
             }}
           >
             {launch.live
-              ? "Upvote it on weeklaunch ▲"
-              : "Support it on weeklaunch ▲"}
+              ? "Upvote it on IndieShip ▲"
+              : "Support it on IndieShip ▲"}
           </div>
         </div>
       </div>

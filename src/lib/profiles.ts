@@ -19,8 +19,11 @@ export async function createProfile(user: SignedInUser) {
   if (base.length < 3) base += "maker";
   base = base.slice(0, 16);
 
-  const name =
-    (text(user.meta.full_name) || text(user.meta.name) || base).slice(0, 50);
+  const name = (
+    text(user.meta.full_name) ||
+    text(user.meta.name) ||
+    base
+  ).slice(0, 50);
   const avatar = text(user.meta.avatar_url) || text(user.meta.picture) || null;
 
   const database = db();
@@ -29,7 +32,9 @@ export async function createProfile(user: SignedInUser) {
       .from("profiles")
       .select("handle")
       .like("handle", `${base}%`);
-    const used = new Set(((taken ?? []) as { handle: string }[]).map((r) => r.handle));
+    const used = new Set(
+      ((taken ?? []) as { handle: string }[]).map((r) => r.handle),
+    );
     let handle = base;
     for (let n = 1; used.has(handle); n++) handle = `${base}${n}`;
 

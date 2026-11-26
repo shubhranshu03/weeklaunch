@@ -2,7 +2,7 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { getCurrentUser } from "../auth";
-import { PREMIUM_WEEKS_AHEAD, WEEK_CAPACITY, productCategories } from "../data";
+import { PREMIUM_DAYS_AHEAD, DAY_CAPACITY, productCategories } from "../data";
 import { createCheckout, paymentsConfigured } from "../dodo";
 import { launchBlock } from "../limits";
 import {
@@ -10,11 +10,11 @@ import {
   platformColumns,
   type PlatformInfo,
 } from "../platforms";
-import { nextFreeWeek, premiumLeft, weekLoad } from "../products";
+import { boostTakenFor, dayLoad, nextFreeDay, premiumLeft } from "../products";
+import { cleanDeal, dealColumns, type Deal } from "../deals";
 import { ownMedia } from "../media";
-
-import { weekKey, weekNumber, weeksAround } from "../weeks";
 import { db } from "@/lib/db";
+import { dayLabel, dayKey, dayNumber, daysAround } from "../days";
 
 export type LaunchInput = {
   name: string;
@@ -25,12 +25,13 @@ export type LaunchInput = {
   logo: string | null;
   shots: string[];
   plan: "free" | "premium";
-  week: { year: number; number: number };
+  day: { year: number; number: number };
   boost: boolean;
   // Premium only
   highlights: string[];
   faqs: { q: string; a: string }[];
   app: PlatformInfo;
+  deal?: Deal;
 };
 
 // Trims the Premium extras and drops empty or oversized entries
@@ -47,7 +48,7 @@ function cleanExtras(input: LaunchInput) {
 }
 
 type Result =
-  | { ok: true; slug: string; id: string; week: number; checkoutUrl?: string }
+  | { ok: true; slug: string; id: string; day: number; checkoutUrl?: string }
   | { ok: false; error: string };
 
 const palette = [
@@ -120,6 +121,8 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
     return { ok: false, error: "Pick one to three categories." };
   const app = cleanPlatform(input.app);
   if (!app.ok) return app;
+  const deal = cleanDeal(input.deal);
+  if (!deal.ok) return deal;
 
   const premium = input.plan === "premium";
   const paid = premium || input.boost;
@@ -133,32 +136,32 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
   const blocked = await launchBlock(user.id, limits);
   if (blocked) return { ok: false, error: blocked };
 
-  // Premium picks any upcoming week with room; free launches join the queue.
-  // Every week holds 25 launches at most, 5 of them Premium.
-  const upcoming = weeksAround(new Date(), 0, PREMIUM_WEEKS_AHEAD).slice(1);
+  // Premium launches today or picks a day up to 30 ahead; free launches join
+  // the queue. Every day holds a few launches, some of them Premium.
+  const open = daysAround(new Date(), 0, PREMIUM_DAYS_AHEAD);
   const week = premium
-    ? upcoming.find(
-        (w) => w.year === input.week.year && w.number === input.week.number,
+    ? open.find(
+        (d) => d.year === input.day.year && d.number === input.day.number,
       )
-    : await nextFreeWeek();
+    : await nextFreeDay();
   if (!week)
     return {
       ok: false,
       error: premium
-        ? "Pick one of the upcoming weeks."
-        : "Every upcoming week is full right now. Please try again soon.",
+        ? "Pick today or one of the next 30 days."
+        : "Every day in the queue is full right now. Please try again soon.",
     };
-  const load = (await weekLoad([week]))[weekKey(week)];
+  const load = (await dayLoad([week]))[dayKey(week)];
   if (premium && premiumLeft(load) === 0)
     return {
       ok: false,
-      error: `Week ${week.number} is full. Pick another week.`,
+      error: `${dayLabel(week.number)} is full. Pick another day.`,
     };
-  // One Boost (sponsor card) per week
-  if (input.boost && load.boosted)
+  // One Boost (sponsor card) at a time; each runs for a week
+  if (input.boost && (await boostTakenFor([week]))[week.number])
     return {
       ok: false,
-      error: `The Boost for Week ${week.number} is already taken. Untick it or pick another week.`,
+      error: `The in-feed ad is booked for part of the week from ${dayLabel(week.number)}. Untick it or pick another day.`,
     };
 
   const [from, to] = palette[Math.floor(Math.random() * palette.length)];
@@ -181,11 +184,13 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
       ...(premium ? cleanExtras(input) : { highlights: [], faqs: [] }),
       // Web is the default, so web launches still save before migration 007 runs
       ...(app.value.platform !== "web" && platformColumns(app.value)),
+      // Sent only with a deal, so launches still save before migration 012 runs
+      ...(deal.value && dealColumns(deal.value)),
       // A premium launch holds its spot while the maker pays; it stays hidden until paid
       plan: premium ? "premium" : "free",
       status: paid ? "pending_payment" : "pending_review",
       launch_year: week.year,
-      launch_week: week.number,
+      launch_day: week.number,
     })
     .select("id")
     .single();
@@ -207,7 +212,7 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
   }
 
   revalidateTag("products", "max");
-  if (!paid) return { ok: true, slug, id: product.id, week: week.number };
+  if (!paid) return { ok: true, slug, id: product.id, day: week.number };
 
   try {
     const checkoutUrl = await createCheckout({
@@ -217,7 +222,7 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
       premium,
       boost: input.boost,
     });
-    return { ok: true, slug, id: product.id, week: week.number, checkoutUrl };
+    return { ok: true, slug, id: product.id, day: week.number, checkoutUrl };
   } catch {
     return {
       ok: false,
@@ -240,7 +245,7 @@ export async function payForLaunch(
   const { data: product } = await db()
     .from("products")
     .select(
-      "id, name, plan, boosted, status, launch_year, launch_week, created_at",
+      "id, name, plan, boosted, status, launch_year, launch_day, created_at",
     )
     .eq("id", productId)
     .eq("maker_id", user.id)
@@ -266,27 +271,27 @@ export async function payForLaunch(
 
   const week = {
     year: product.launch_year,
-    number: product.launch_week,
+    number: product.launch_day,
     label: "",
   };
-  if (week.number <= weekNumber(new Date()))
+  if (week.number <= dayNumber(new Date()))
     return {
       ok: false,
-      error: `Week ${week.number} has already started, so it can't be paid for now.`,
+      error: `${dayLabel(week.number)} has already started, so it can't be paid for now.`,
     };
 
   // Check the week again: an unpaid spot is only held for an hour, so it may
   // have been taken since. This launch itself is left out of the count.
-  const load = (await weekLoad([week], product.id))[weekKey(week)];
+  const load = (await dayLoad([week], product.id))[dayKey(week)];
   if (premium && premiumLeft(load) === 0)
     return {
       ok: false,
-      error: `Premium spots for Week ${week.number} are sold out.`,
+      error: `Premium spots for ${dayLabel(week.number)} are sold out.`,
     };
-  if (boost && load.boosted)
+  if (boost && (await boostTakenFor([week], product.id))[week.number])
     return {
       ok: false,
-      error: `The Boost for Week ${week.number} is already taken.`,
+      error: `The in-feed ad is already booked for part of the week from ${dayLabel(week.number)}.`,
     };
 
   // Hold the spot again while the maker pays
@@ -332,7 +337,7 @@ export async function submitWithoutBoost(
   const admin = db();
   const { data: product } = await admin
     .from("products")
-    .select("id, launch_year, launch_week")
+    .select("id, launch_year, launch_day")
     .eq("id", productId)
     .eq("maker_id", user.id)
     .eq("plan", "free")
@@ -350,14 +355,14 @@ export async function submitWithoutBoost(
   // Its week may have filled up or started since
   let week = {
     year: product.launch_year,
-    number: product.launch_week,
+    number: product.launch_day,
     label: "",
   };
   const open =
-    week.number > weekNumber(new Date()) &&
-    (await weekLoad([week], product.id))[weekKey(week)].total < WEEK_CAPACITY;
+    week.number > dayNumber(new Date()) &&
+    (await dayLoad([week], product.id))[dayKey(week)].total < DAY_CAPACITY;
   if (!open) {
-    const next = await nextFreeWeek();
+    const next = await nextFreeDay();
     if (!next)
       return { ok: false, error: "Every upcoming week is full right now." };
     week = next;
@@ -368,7 +373,7 @@ export async function submitWithoutBoost(
     .update({
       status: "pending_review",
       launch_year: week.year,
-      launch_week: week.number,
+      launch_day: week.number,
     })
     .eq("id", product.id)
     .eq("status", "pending_payment");
@@ -391,6 +396,7 @@ export type LaunchEdit = {
   highlights: string[];
   faqs: { q: string; a: string }[];
   app: PlatformInfo;
+  deal?: Deal;
 };
 
 // A maker updates their own launch. The address (slug), plan and week stay the
@@ -444,6 +450,8 @@ export async function updateLaunch(
     return { ok: false, error: "Pick one to three categories." };
   const app = cleanPlatform(input.app);
   if (!app.ok) return app;
+  const deal = cleanDeal(input.deal);
+  if (!deal.ok) return deal;
 
   // Keep the old logo, or take one this maker uploaded
   const logo =
@@ -458,7 +466,7 @@ export async function updateLaunch(
       ? cleanExtras({
           ...input,
           plan: "premium",
-          week: { year: 0, number: 0 },
+          day: { year: 0, number: 0 },
           boost: false,
         })
       : {};
@@ -478,6 +486,7 @@ export async function updateLaunch(
       // Once migration 007 has run the columns exist; before that only web is kept
       ...(("platform" in current || app.value.platform !== "web") &&
         platformColumns(app.value)),
+      ...(("deal_code" in current || deal.value) && dealColumns(deal.value)),
       ...(backToReview && { status: "pending_review" }),
       // The badge was checked on the old site
       ...(websiteChanged &&

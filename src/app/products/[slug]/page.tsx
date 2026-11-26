@@ -14,7 +14,12 @@ import {
   Triangle,
 } from "lucide-react";
 import { AskAI } from "@/components/AskAI";
+import { DealBox } from "@/components/DealBox";
 import { Comments } from "@/components/Comments";
+import { AwardBadge } from "@/components/home/LaunchRow";
+import { ProductActions } from "@/components/ProductActions";
+import { Reviews } from "@/components/Reviews";
+import { getAwardsFor } from "@/lib/feed";
 import { JsonLd } from "@/components/JsonLd";
 import { BadgePreview, CopyCode } from "@/components/LaunchBadge";
 import { badgeCode } from "@/lib/badge";
@@ -32,19 +37,19 @@ import { SiteShell } from "@/components/SiteShell";
 import {
   getAllProducts,
   getComments,
+  getReviews,
   getProduct,
   getUpcomingLaunch,
 } from "@/lib/products";
-import { weekLabel, weekStart } from "@/lib/weeks";
+import { dayLabel, dayStart } from "@/lib/days";
 
 // Reads the database (Cloudflare D1), which only exists while serving a
 // request; the data itself is cached (see src/lib/products.ts)
 export const dynamic = "force-dynamic";
 
-
-// Keeps "Name — tagline | WeekLaunch" within the ~60 characters Google shows
+// Keeps "Name — tagline | IndieShip" within the ~60 characters Google shows
 function shortTitle(name: string, tagline: string) {
-  const room = 60 - " | WeekLaunch".length - name.length - " — ".length;
+  const room = 60 - " | IndieShip".length - name.length - " — ".length;
   if (tagline.length <= room) return `${name} — ${tagline}`;
   const cut = tagline.slice(0, room - 1);
   return `${name} — ${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:]$/, "")}…`;
@@ -59,7 +64,7 @@ export async function generateMetadata({
     // Not live yet: a "coming soon" page that shows the maker's share card
     const upcoming = await getUpcomingLaunch(slug);
     if (!upcoming) return {};
-    const title = `${upcoming.name} is launching on WeekLaunch`;
+    const title = `${upcoming.name} is launching on IndieShip`;
     const card = `/share/${upcoming.slug}`;
     return {
       title,
@@ -76,7 +81,7 @@ export async function generateMetadata({
   const description =
     more && lead.length < 120
       ? `${lead} ${more.slice(0, 157 - lead.length).replace(/\s+\S*$/, "")}…`
-      : `${lead} Launched on WeekLaunch in ${product.tags.join(", ")}.`;
+      : `${lead} Launched on IndieShip in ${product.tags.join(", ")}.`;
   return {
     title: shortTitle(product.name, product.tagline),
     description,
@@ -88,9 +93,9 @@ export async function generateMetadata({
       url,
       title: product.name,
       description,
-      siteName: "WeekLaunch",
+      siteName: "IndieShip",
       locale: "en_US",
-      publishedTime: weekStart(product.week).toISOString(),
+      publishedTime: dayStart(product.day).toISOString(),
     },
     keywords: [product.name, ...product.tags, `${product.name} alternatives`],
     twitter: { title: product.name, description },
@@ -142,9 +147,11 @@ async function ProductDetail({
     return <ComingSoon launch={upcoming} />;
   }
 
-  const [all, comments] = await Promise.all([
+  const [all, comments, reviews, awards] = await Promise.all([
     getAllProducts(),
     getComments(product.id),
+    getReviews(product.id),
+    getAwardsFor(product.slug),
   ]);
   const related = all
     .filter((p) => p.slug !== product.slug && p.tags[0] === product.tags[0])
@@ -158,11 +165,15 @@ async function ProductDetail({
       label: "Rating",
       value: product.rating ? product.rating.score.toFixed(1) : "New",
     },
-    { icon: CalendarDays, label: "Launched", value: `Week ${product.week}` },
+    {
+      icon: CalendarDays,
+      label: "Launched",
+      value: dayLabel(product.day, { weekday: false }),
+    },
   ];
 
   const pageUrl = `${SITE_URL}/products/${product.slug}`;
-  const launched = weekStart(product.week);
+  const launched = dayStart(product.day);
   const launchedOn = launched.toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
@@ -181,7 +192,7 @@ async function ProductDetail({
               "@type": "WebPage",
               "@id": pageUrl,
               url: pageUrl,
-              name: `${product.name} on WeekLaunch`,
+              name: `${product.name} on IndieShip`,
               description: product.tagline,
               datePublished: launched.toISOString(),
               isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -275,7 +286,7 @@ async function ProductDetail({
           <strong className="font-semibold text-slate-900">
             Sample launch.
           </strong>{" "}
-          This product is made up to show how a launch page looks on WeekLaunch.{" "}
+          This product is made up to show how a launch page looks on IndieShip.{" "}
           <Link
             href="/submit"
             className="font-semibold text-brand-700 hover:underline"
@@ -302,6 +313,13 @@ async function ProductDetail({
               {product.app.platform === "mac" && <MacBadge />}
               {product.sample && <SampleTag />}
             </h1>
+            {awards.length > 0 && (
+              <p className="mt-2 flex flex-wrap gap-1.5">
+                {awards.map((a) => (
+                  <AwardBadge key={`${a.period}-${a.from}`} award={a} />
+                ))}
+              </p>
+            )}
             <p className="mt-1 text-slate-500">{product.tagline}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {product.tags.map((t) => (
@@ -330,10 +348,24 @@ async function ProductDetail({
             <UpvoteButton
               productId={product.id}
               count={product.upvotes}
-              week={product.week}
+              day={product.day}
             />
           </div>
         </div>
+
+        <div className="mt-5">
+          <ProductActions
+            productId={product.id}
+            followers={product.followers ?? 0}
+            rating={product.rating}
+            makerHandle={product.maker.handle}
+            ratings={Object.fromEntries(
+              reviews.map((r) => [r.user_id, r.rating]),
+            )}
+          />
+        </div>
+
+        {product.deal && <DealBox deal={product.deal} name={product.name} />}
 
         <dl className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {stats.map((s) => (
@@ -401,9 +433,8 @@ async function ProductDetail({
                 </p>
               ))}
             <p>
-              It launched on WeekLaunch in Week {product.week} (
-              {weekLabel(product.week)}, {product.year}) and is listed under{" "}
-              {product.tags.join(", ")}.
+              It launched on IndieShip on {dayLabel(product.day)},{" "}
+              {product.year} and is listed under {product.tags.join(", ")}.
             </p>
           </div>
         </section>
@@ -485,7 +516,7 @@ async function ProductDetail({
               : []),
             ["Made by", product.maker.name],
             ["Website", host],
-            ["Launched on WeekLaunch", `Week ${product.week}, ${launchedOn}`],
+            ["Launched on IndieShip", `Week ${product.day}, ${launchedOn}`],
             [
               "Community",
               `${product.upvotes} upvotes · ${product.comments} comments`,
@@ -568,7 +599,7 @@ async function ProductDetail({
       <div className="mt-4">
         <AskAI
           subject={product.name}
-          prompt={`What is ${product.name} (${product.website})? It's described as: "${product.tagline}". Who is it for, what are its main features, and what are good alternatives? It launched on WeekLaunch: ${pageUrl}`}
+          prompt={`What is ${product.name} (${product.website})? It's described as: "${product.tagline}". Who is it for, what are its main features, and what are good alternatives? It launched on IndieShip: ${pageUrl}`}
         />
       </div>
 
@@ -581,12 +612,14 @@ async function ProductDetail({
               Maker? Add this to your website to show off your launch.
             </p>
           </div>
-          <BadgePreview week={product.week} />
+          <BadgePreview day={product.day} />
         </div>
         <div className="mt-4">
           <CopyCode code={badgeCode(product.slug, "light")} />
         </div>
       </section>
+
+      <Reviews reviews={reviews} rating={product.rating} />
 
       <div className="mt-4">
         <Comments
@@ -631,13 +664,13 @@ function MakerLink({
   );
 }
 
-// Shown at a launch's link before its week starts, so shared links never 404
+// Shown at a launch's link before its launch day, so shared links never 404
 function ComingSoon({
   launch,
 }: {
   launch: NonNullable<Awaited<ReturnType<typeof getUpcomingLaunch>>>;
 }) {
-  const date = weekStart(launch.week).toLocaleDateString("en-US", {
+  const date = dayStart(launch.day).toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -655,20 +688,20 @@ function ComingSoon({
         <p className="mx-auto mt-2 max-w-md text-white/80">{launch.tagline}</p>
         <span className="badge-pop mt-6 inline-flex items-center gap-1.5 rounded-md bg-amber-300 px-3 py-1 text-sm font-bold text-slate-900">
           <CalendarDays className="size-4" />
-          Launching {date} · Week {launch.week}
+          Launching {date}
         </span>
       </div>
       <div className="p-6 text-center">
         <p className="text-sm text-slate-600">
-          {launch.maker.name} is launching {launch.name} on WeekLaunch. Come
-          back on launch day to upvote it and leave a comment.
+          {launch.maker.name} is launching {launch.name} on IndieShip. Come back
+          on launch day to upvote it and leave a comment.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link
             href="/"
             className="btn-pop flex h-11 items-center rounded-xl bg-brand-500 px-5 text-sm font-bold text-white hover:bg-brand-600"
           >
-            See this week&apos;s launches
+            See today&apos;s launches
           </Link>
           {launch.maker.handle && (
             <Link
