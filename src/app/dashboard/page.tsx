@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import {
+  BarChart3,
+  Lock,
   BadgeCheck,
   ArrowUpRight,
   CalendarClock,
@@ -333,6 +335,19 @@ async function Launches({
                     >
                       <PencilLine className="size-3.5" />
                       Edit
+                    </Link>
+                  )}
+                  {status === "approved" && (
+                    <Link
+                      href={`/dashboard/launches/${p.id}/analytics`}
+                      className="btn-pop flex h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-3 text-xs font-semibold text-slate-900"
+                    >
+                      {p.premium ? (
+                        <BarChart3 className="size-3.5" />
+                      ) : (
+                        <Lock className="size-3.5" />
+                      )}
+                      Analytics
                     </Link>
                   )}
                   {status === "pending_payment" && !p.premium && (

@@ -66,7 +66,7 @@ export function DealFields({
                   )
                 }
                 maxLength={DEAL_CODE_MAX}
-                placeholder="WEEKLAUNCH30"
+                placeholder="INDIESHIP30"
               />
             </label>
             <label className="block">

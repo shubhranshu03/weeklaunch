@@ -41,6 +41,7 @@ const launchPlans = [
       "Blue verified tick on your profile and launches",
       "Permanent dofollow backlink",
       "Shared in the Monday newsletter",
+      "Launch analytics: views, clicks and where visitors come from",
       "Priority support",
     ],
     cta: "Get Premium launch",

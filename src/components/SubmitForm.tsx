@@ -53,6 +53,7 @@ import {
   type Deal,
 } from "@/lib/deals";
 import { AdvertiseOptions } from "./AdvertiseOptions";
+import { AiAssistant } from "./AiAssistant";
 import { DealFields } from "./DealFields";
 import { BadgeStep } from "./BadgeStep";
 import { PlatformFields, platformIncomplete } from "./PlatformFields";
@@ -118,6 +119,7 @@ const plans = [
       ["PREMIUM tag and Visit button", false],
       ["Blue verified tick on your profile", false],
       ["Mention in the Monday newsletter", false],
+      ["Launch analytics: views, clicks, sources", false],
     ],
   },
   {
@@ -136,6 +138,7 @@ const plans = [
       ["PREMIUM tag and Visit button", true],
       ["Blue verified tick on your profile", true],
       ["Mention in the Monday newsletter", true],
+      ["Launch analytics: views, clicks, sources", true],
     ],
   },
 ] as const;
@@ -378,6 +381,7 @@ export function SubmitForm({
   siteUrl,
   initialUrl = "",
   growthPayable = [],
+  aiReady = false,
 }: {
   // The days a Premium launch can pick (today and the next 30)
   upcoming: Day[];
@@ -396,6 +400,8 @@ export function SubmitForm({
   initialUrl?: string;
   // Promotion services that can be paid by card (they have a Dodo product)
   growthPayable?: string[];
+  // The AI launch assistant is set up (an Anthropic API key is present)
+  aiReady?: boolean;
 }) {
   const freeWeek = freeWeekInfo.number;
   // Every day a launch can land on, including a free day further out
@@ -973,6 +979,19 @@ export function SubmitForm({
                       />
                     </Field>
                     <DescriptionStrength text={form.description} />
+                    {aiReady && (
+                      <AiAssistant
+                        details={{
+                          name: form.name,
+                          website: form.website,
+                          tagline: form.tagline,
+                          description: form.description,
+                          categories: form.categories,
+                        }}
+                        onTagline={(t) => set("tagline", t)}
+                        onDescription={(d) => set("description", d)}
+                      />
+                    )}
                     <div>
                       <Field
                         label="Website"

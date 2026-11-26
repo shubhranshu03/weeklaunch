@@ -3,6 +3,7 @@ import {
   Apple,
   ChevronRight,
   Puzzle,
+  Scale,
   Compass,
   Globe,
   Laptop,
@@ -102,6 +103,7 @@ export function BrowseNav() {
         {[
           { label: "Deals", href: "/deals", icon: Tag },
           { label: "Alternatives", href: "/alternatives", icon: Shuffle },
+          { label: "Compare", href: "/compare", icon: Scale },
           { label: "Blog", href: "/blog", icon: Newspaper },
         ].map((l) => (
           <li key={l.href}>

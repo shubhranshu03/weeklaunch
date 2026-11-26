@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProductLogo } from "@/components/ProductRow";
 import { alternativesHref, alternativesTo } from "@/lib/alternatives";
 import { categoryHref } from "@/lib/categories";
+import { compareHref } from "@/lib/compare";
 import { getHomeFeed } from "@/lib/feed";
 import { getAllProducts, getProduct } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
@@ -133,6 +134,18 @@ async function Page({
           </div>
         ) : (
           <section className="mt-8">
+            <div className="mb-6 flex flex-wrap items-center gap-2">
+              <span className="text-sm text-slate-500">Compare:</span>
+              {alternatives.slice(0, 4).map((p) => (
+                <Link
+                  key={p.slug}
+                  href={compareHref(product.slug, p.slug)}
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-700 hover:border-brand-300 hover:text-brand-700"
+                >
+                  {product.name} vs {p.name}
+                </Link>
+              ))}
+            </div>
             <h2 className="border-b border-slate-200 pb-2 text-xl font-semibold tracking-tight text-slate-900">
               {product.name} alternatives
             </h2>

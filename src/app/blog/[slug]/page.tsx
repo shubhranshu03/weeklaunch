@@ -9,7 +9,14 @@ import {
   BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { JsonLd } from "@/components/JsonLd";
-import { getPost, postDate, posts, type BlogBlock } from "@/lib/blog";
+import {
+  coverUrl,
+  creditLinks,
+  getPost,
+  postDate,
+  posts,
+  type BlogBlock,
+} from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({
@@ -91,6 +98,7 @@ async function Post({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
           description: post.description,
           datePublished: post.date,
           author: { "@type": "Organization", name: post.author },
+          image: coverUrl(post.cover.src, 1200),
           url: `${SITE_URL}/blog/${post.slug}`,
         }}
       />
@@ -117,6 +125,34 @@ async function Post({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
           <p className="mt-3 text-lg leading-relaxed text-slate-600">
             {post.description}
           </p>
+          <figure className="mt-6">
+            {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash resizes it; their guidelines ask to load from their servers */}
+            <img
+              src={coverUrl(post.cover.src, 1400)}
+              alt={post.cover.alt}
+              className="aspect-[16/9] w-full rounded-xl object-cover"
+            />
+            <figcaption className="mt-2 text-xs text-slate-500">
+              Photo by{" "}
+              <a
+                href={creditLinks(post.cover.handle).author}
+                target="_blank"
+                rel="noopener"
+                className="underline hover:text-slate-800"
+              >
+                {post.cover.author}
+              </a>{" "}
+              on{" "}
+              <a
+                href={creditLinks(post.cover.handle).unsplash}
+                target="_blank"
+                rel="noopener"
+                className="underline hover:text-slate-800"
+              >
+                Unsplash
+              </a>
+            </figcaption>
+          </figure>
           <div className="mt-4 border-t border-slate-100 pt-2">
             {post.body.map((b, i) => (
               <Block key={i} b={b} />

@@ -19,6 +19,8 @@ const hrefs: Record<string, string> = {
   "Submit a product": "/submit",
   "Launch badges": "/badges",
   "Help center": "/contact",
+  "API & MCP": "/developers",
+  Compare: "/compare",
   "Launch checklist": "/tools/launch-checklist",
   "Free tools": "/tools",
   About: "/about",
@@ -37,6 +39,7 @@ const columns = [
       "Platforms",
       "Deals",
       "Alternatives",
+      "Compare",
     ],
   },
   {
@@ -51,6 +54,7 @@ const columns = [
       "Launch checklist",
       "Free tools",
       "Help center",
+      "API & MCP",
     ],
   },
   {
@@ -83,10 +87,17 @@ function GitHubIcon() {
   );
 }
 
-export function Footer({ cta = true }: { cta?: boolean }) {
+export function Footer({
+  cta = true,
+  wide = false,
+}: {
+  cta?: boolean;
+  // Full window width, for pages without the sponsor columns (submit, 404)
+  wide?: boolean;
+}) {
   return (
     <footer
-      className={`relative border-t border-slate-200 bg-white ${cta ? "mt-16" : ""}`}
+      className={`relative border-t border-slate-200 bg-white ${cta ? "mt-16" : ""} ${wide ? "" : "min-[1440px]:mx-auto min-[1440px]:max-w-[min(1248px,calc(100vw-424px))] min-[1440px]:rounded-t-2xl min-[1440px]:border-x"}`}
     >
       <FooterScene />
       {/* Bottom padding leaves the street of the scene clear of the text */}

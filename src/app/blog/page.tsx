@@ -7,7 +7,7 @@ import {
   BrowseShell,
   BrowseShellFallback,
 } from "@/components/home/BrowseShell";
-import { postDate, posts } from "@/lib/blog";
+import { coverUrl, postDate, posts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog: launch guides for indie makers",
@@ -15,14 +15,6 @@ export const metadata: Metadata = {
     "Guides for indie makers on launching a product, getting the first users and listing it in the right places.",
   alternates: { canonical: "/blog" },
 };
-
-// Cover colors, used in turn
-const covers = [
-  "from-brand-400 to-fuchsia-500",
-  "from-sky-400 to-indigo-500",
-  "from-emerald-400 to-teal-500",
-  "from-amber-400 to-orange-500",
-];
 
 export default function BlogPage() {
   return (
@@ -41,20 +33,27 @@ export default function BlogPage() {
             </p>
           </section>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-            {posts.map((p, i) => (
+            {posts.map((p) => (
               <li key={p.slug}>
                 <Link
                   href={`/blog/${p.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-lg"
                 >
-                  {/* Cover: a soft color band with the post's type */}
-                  <span
-                    className={`flex h-32 items-end justify-between bg-gradient-to-br p-4 ${covers[i % covers.length]}`}
-                  >
-                    <span className="rounded-full bg-white/80 px-2.5 py-1 text-xs font-semibold text-slate-800 backdrop-blur">
+                  {/* Cover photo, with the post's type on top */}
+                  <span className="relative block aspect-[16/9] overflow-hidden bg-slate-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash resizes it; their guidelines ask to load from their servers */}
+                    <img
+                      src={coverUrl(p.cover.src, 720)}
+                      alt={p.cover.alt}
+                      loading="lazy"
+                      className="size-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-slate-800 backdrop-blur">
                       {p.sponsored ? "Sponsored" : "Guide"}
                     </span>
-                    <Newspaper className="size-8 text-white/80" />
+                    <span className="absolute bottom-2 right-2 rounded bg-black/45 px-1.5 py-0.5 text-[10px] text-white/90">
+                      Photo: {p.cover.author} / Unsplash
+                    </span>
                   </span>
                   <span className="flex flex-1 flex-col p-5">
                     <span className="text-xs text-slate-500">

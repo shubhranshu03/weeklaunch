@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { AskAI } from "@/components/AskAI";
 import { DealBox } from "@/components/DealBox";
+import { TrackedLink, TrackView } from "@/components/TrackLaunch";
 import { Comments } from "@/components/Comments";
 import { AwardBadge } from "@/components/home/LaunchRow";
 import { ProductActions } from "@/components/ProductActions";
@@ -329,7 +330,9 @@ async function ProductDetail({
             </div>
           </div>
           <div className="flex items-center gap-3 sm:flex-col sm:items-end">
-            <a
+            <TrackView slug={product.slug} />
+            <TrackedLink
+              slug={product.slug}
               href={product.website}
               target="_blank"
               rel={
@@ -340,7 +343,7 @@ async function ProductDetail({
               className="btn-pop flex h-11 items-center gap-1.5 rounded-xl bg-amber-300 px-4 text-sm font-bold text-slate-900 hover:bg-amber-200"
             >
               Visit website <ArrowUpRight className="size-4" />
-            </a>
+            </TrackedLink>
             <UpvoteButton
               productId={product.id}
               count={product.upvotes}

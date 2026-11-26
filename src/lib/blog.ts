@@ -16,6 +16,14 @@ export type BlogPost = {
   author: string;
   readMinutes: number;
   sponsored?: boolean;
+  // A free Unsplash photo, loaded from Unsplash and credited on the page
+  cover: {
+    src: string;
+    alt: string;
+    author: string;
+    // Unsplash profile handle, like "karishea"
+    handle: string;
+  };
   body: BlogBlock[];
 };
 
@@ -28,6 +36,12 @@ export const posts: BlogPost[] = [
     date: "2026-11-26",
     author: "IndieShip team",
     readMinutes: 5,
+    cover: {
+      src: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853",
+      alt: "A laptop on a wooden desk next to a small plant",
+      author: "Kari Shea",
+      handle: "karishea",
+    },
     body: [
       {
         type: "p",
@@ -85,6 +99,12 @@ export const posts: BlogPost[] = [
     date: "2026-11-24",
     author: "IndieShip team",
     readMinutes: 4,
+    cover: {
+      src: "https://images.unsplash.com/photo-1620275765334-4ed948bb4502",
+      alt: "An open notebook and pen on a desk between a laptop and a tablet",
+      author: "Justin Morgan",
+      handle: "justin_morgan",
+    },
     body: [
       {
         type: "p",
@@ -134,3 +154,14 @@ export const postDate = (iso: string) =>
     year: "numeric",
     timeZone: "UTC",
   });
+
+// Unsplash photo at a given width (their CDN resizes and compresses it)
+export const coverUrl = (src: string, width: number) =>
+  `${src}?auto=format&fit=crop&w=${width}&q=75`;
+
+// Credit links back to Unsplash, as their guidelines ask
+const utm = "utm_source=indieship&utm_medium=referral";
+export const creditLinks = (handle: string) => ({
+  author: `https://unsplash.com/@${handle}?${utm}`,
+  unsplash: `https://unsplash.com/?${utm}`,
+});

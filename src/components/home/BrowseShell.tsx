@@ -1,24 +1,10 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Award,
-  Newspaper,
-  Send,
-  Tag,
-  TrendingUp,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, Award, Send, TrendingUp } from "lucide-react";
 import { Masthead } from "@/components/paper/Masthead";
 import { ProductLogo } from "@/components/ProductRow";
 import { directoryPackages } from "@/lib/directories";
 import { getHallOfFame, getHomeFeed, type HomeFeed as Feed } from "@/lib/feed";
-import { postDate, posts } from "@/lib/blog";
-import { dealLabel } from "@/lib/deals";
-import type { Product } from "@/lib/data";
-import { getAllProducts } from "@/lib/products";
 import { getSidebarAds } from "@/lib/sidebarAds";
-import { DealCode } from "../DealCode";
-import { toolHref, tools } from "@/lib/tools";
 import { BrowseNav } from "./BrowseNav";
 import { AdvertiseTile, SideTile, SponsorStrip, type Tile } from "./SideTiles";
 
@@ -28,16 +14,11 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 // screens), the top bar, the Browse column on the left and the widgets on the
 // right. The page's own content goes in the middle.
 export async function BrowseShell({ children }: { children: React.ReactNode }) {
-  const [feed, ads, fame, all] = await Promise.all([
+  const [feed, ads, fame] = await Promise.all([
     getHomeFeed(),
     getSidebarAds(),
     getHallOfFame(),
-    getAllProducts(),
   ]);
-  const deals = all
-    .filter((p) => p.deal)
-    .sort((a, b) => (b.deal?.percent ?? 0) - (a.deal?.percent ?? 0))
-    .slice(0, 3);
 
   // Side columns on very wide screens: sponsors first, then featured launches
   const seen = new Set<string>();
@@ -47,8 +28,10 @@ export async function BrowseShell({ children }: { children: React.ReactNode }) {
       .filter((p) => !seen.has(p.slug) && seen.add(p.slug))
       .map((product) => ({ kind: "product" as const, product })),
   ].slice(0, 9);
-  const left = tiles.filter((_, i) => i % 2 === 0).slice(0, 5);
-  const right = tiles.filter((_, i) => i % 2 === 1).slice(0, 4);
+  // Same number on each side (up to 4), each ending with "Advertise here"
+  const perSide = Math.min(4, Math.floor(tiles.length / 2));
+  const left = tiles.filter((_, i) => i % 2 === 0).slice(0, perSide);
+  const right = tiles.filter((_, i) => i % 2 === 1).slice(0, perSide);
 
   return (
     <>
@@ -57,10 +40,17 @@ export async function BrowseShell({ children }: { children: React.ReactNode }) {
       <Masthead />
       <SponsorStrip tiles={[...tiles].reverse()} bottom />
 
-      <div className="min-[1440px]:grid min-[1440px]:grid-cols-[minmax(172px,1fr)_minmax(0,1248px)_minmax(172px,1fr)] min-[1440px]:gap-6">
-        <SideRail tiles={left} label="Sponsors" />
+      <div>
+        {/* Wide screens: sponsor columns pinned to the window on both sides */}
+        <SideRail tiles={left} label="Sponsors" side="left" advertise />
+        <SideRail
+          tiles={right}
+          label="Featured launches"
+          side="right"
+          advertise
+        />
 
-        <div className="w-full min-w-0 px-4 min-[1440px]:px-0">
+        <div className={`min-w-0 ${center}`}>
           <div className="pb-6 pt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-4 lg:pt-6 xl:grid-cols-[200px_minmax(0,1fr)_minmax(240px,250px)]">
             <aside className="hidden xl:col-start-1 xl:row-start-1 xl:block">
               <div className="no-scrollbar sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pb-6">
@@ -75,20 +65,18 @@ export async function BrowseShell({ children }: { children: React.ReactNode }) {
               {children}
             </main>
 
-            <aside className="mt-8 flex flex-col gap-4 lg:col-start-2 lg:row-start-1 lg:mt-0 xl:col-start-3">
-              <div className="hidden lg:block">
-                <Pulse feed={feed} />
+            <aside className="mt-8 lg:col-start-2 lg:row-start-1 lg:mt-0 xl:col-start-3">
+              {/* Stays in view while the feed scrolls; scrolls on its own if taller than the window */}
+              <div className="no-scrollbar flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pb-6">
+                <div className="hidden lg:block">
+                  <Pulse feed={feed} />
+                </div>
+                <DirectoriesCard />
+                <FameCard entries={fame.day.slice(0, 3)} />
               </div>
-              <DirectoriesCard />
-              <BlogCard />
-              <DealsCard deals={deals} />
-              <ToolsCard />
-              <FameCard entries={fame.day.slice(0, 3)} />
             </aside>
           </div>
         </div>
-
-        <SideRail tiles={right} label="Featured launches" advertise />
       </div>
     </>
   );
@@ -108,20 +96,25 @@ export // Width of the middle column, shared by the bar, the page and the footer
 const center =
   "mx-auto w-full px-4 min-[1440px]:max-w-[min(1248px,calc(100vw-424px))] min-[1440px]:px-0";
 
-// The sponsor column on each side of wide screens, centered in the window
+// The sponsor column on each side of wide screens. It's pinned to the window
+// (it never scrolls away) and fills the space beside the middle column.
 function SideRail({
   tiles,
   label,
+  side,
   advertise = false,
 }: {
   tiles: Tile[];
   label: string;
+  side: "left" | "right";
   advertise?: boolean;
 }) {
   return (
     <aside
       aria-label={label}
-      className="sticky top-16 hidden h-[calc(100vh-4rem)] overflow-hidden min-[1440px]:flex"
+      className={`fixed bottom-0 top-16 z-30 hidden w-[max(188px,calc((100vw-1248px)/2-24px))] overflow-hidden min-[1440px]:flex ${
+        side === "left" ? "left-0" : "right-0"
+      }`}
     >
       <div className="mx-auto flex w-full max-w-72 flex-col items-center justify-center gap-2.5 px-2 py-4">
         {tiles.map((t, i) => (
@@ -240,34 +233,6 @@ function DirectoriesCard() {
   );
 }
 
-function ToolsCard() {
-  return (
-    <section className={card}>
-      <h2 className={cardTitle}>
-        <Wrench className="size-4 text-brand-500" />
-        Free launch tools
-      </h2>
-      <ul className="mt-2 space-y-2.5">
-        {tools.slice(0, 3).map((t) => (
-          <li key={t.slug}>
-            <Link href={toolHref(t)} className="group block">
-              <span className="block text-sm font-semibold text-slate-900 group-hover:text-brand-700">
-                {t.name}
-              </span>
-              <span className="line-clamp-1 text-xs text-slate-500">
-                {t.summary}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <Link href="/tools" className={outlineBtn}>
-        View all <ArrowRight className="size-4" />
-      </Link>
-    </section>
-  );
-}
-
 function FameCard({
   entries,
 }: {
@@ -310,84 +275,6 @@ function FameCard({
         </ul>
       )}
       <Link href="/hall-of-fame" className={outlineBtn}>
-        View all <ArrowRight className="size-4" />
-      </Link>
-    </section>
-  );
-}
-
-// The best deals on launches, or an invite to add one
-function DealsCard({ deals }: { deals: Product[] }) {
-  return (
-    <section className={card}>
-      <h2 className={cardTitle}>
-        <Tag className="size-4 text-emerald-600" />
-        Deals
-      </h2>
-      {deals.length === 0 ? (
-        <p className="mt-2 text-sm text-slate-500">
-          Makers can add a discount for IndieShip visitors when they launch.
-        </p>
-      ) : (
-        <ul className="mt-3 space-y-3">
-          {deals.map((p, i) => (
-            <li key={p.slug}>
-              <Link
-                href={`/products/${p.slug}`}
-                className="group flex items-center gap-2.5"
-              >
-                <ProductLogo logo={p.logo} name={p.name} size="sm" />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-slate-900 group-hover:text-brand-700">
-                    {p.name}
-                  </span>
-                  <span className="block truncate text-xs text-slate-500">
-                    {p.deal!.text || p.tagline}
-                  </span>
-                </span>
-                <span className="shrink-0 text-sm font-bold text-emerald-600">
-                  {dealLabel(p.deal!).replace(" OFF", "")}
-                </span>
-              </Link>
-              {i === 0 && p.deal!.code && (
-                <div className="mt-2">
-                  <DealCode code={p.deal!.code} size="sm" />
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-      <Link href={deals.length ? "/deals" : "/submit"} className={outlineBtn}>
-        {deals.length ? "View all" : "Launch with a deal"}{" "}
-        <ArrowRight className="size-4" />
-      </Link>
-    </section>
-  );
-}
-
-// The newest blog post
-function BlogCard() {
-  const post = posts[0];
-  if (!post) return null;
-  return (
-    <section className={card}>
-      <h2 className={cardTitle}>
-        <Newspaper className="size-4 text-brand-500" />
-        Latest from the blog
-      </h2>
-      <Link href={`/blog/${post.slug}`} className="group mt-2 block">
-        <span className="line-clamp-2 text-sm font-semibold text-slate-900 group-hover:text-brand-700">
-          {post.title}
-        </span>
-        <span className="mt-1 line-clamp-2 block text-xs text-slate-500">
-          {post.description}
-        </span>
-        <span className="mt-1.5 block text-xs text-slate-400">
-          {postDate(post.date)} · {post.readMinutes} min read
-        </span>
-      </Link>
-      <Link href="/blog" className={outlineBtn}>
         View all <ArrowRight className="size-4" />
       </Link>
     </section>

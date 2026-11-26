@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/lib/blog";
 import { categoryHref } from "@/lib/categories";
+import { compareHref, comparePairs } from "@/lib/compare";
 import { platformHref, platformPages } from "@/lib/platformPages";
 import { productCategories } from "@/lib/data";
 import { getAllProducts, getMakerHandles } from "@/lib/products";
@@ -38,6 +39,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...allProducts.map((p) => ({
       path: `/alternatives/${p.slug}`,
       priority: 0.6,
+      changeFrequency: "weekly" as const,
+    })),
+    { path: "/compare", priority: 0.6, changeFrequency: "weekly" },
+    { path: "/developers", priority: 0.5, changeFrequency: "monthly" },
+    ...comparePairs(allProducts).map(([a, b]) => ({
+      path: compareHref(a.slug, b.slug),
+      priority: 0.5,
       changeFrequency: "weekly" as const,
     })),
     { path: "/blog", priority: 0.7, changeFrequency: "weekly" },

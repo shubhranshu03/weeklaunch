@@ -45,6 +45,12 @@ IndieShip is a daily launch platform for indie makers. Products launch any day: 
 - [About](${SITE_URL}/about)
 - [Contact](${SITE_URL}/contact)
 
+## For AI assistants and developers
+
+- MCP server: ${SITE_URL}/api/mcp (tools: search_products, get_product, todays_launches, list_categories)
+- JSON API: ${SITE_URL}/api/v1/products?q=&category=&platform=&sort=top|new|rating, ${SITE_URL}/api/v1/products/{slug}, ${SITE_URL}/api/v1/today
+- Docs: ${SITE_URL}/developers
+
 ## Pricing
 
 - Free launch: $0, one product per account (further products need Premium). Launches from a short free queue (about a week), own product page, upvotes, comments and reviews.
