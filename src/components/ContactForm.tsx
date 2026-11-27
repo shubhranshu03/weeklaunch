@@ -54,7 +54,7 @@ export function ContactForm() {
         });
       }}
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="text-sm font-semibold text-slate-900">Name</span>
           <input

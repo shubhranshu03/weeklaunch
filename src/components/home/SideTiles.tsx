@@ -26,6 +26,7 @@ export function SideTile({ tile }: { tile: Tile }) {
           <img
             src={ad.logoUrl}
             alt=""
+            loading="lazy"
             className="size-12 rounded-xl object-cover"
           />
         ) : (
@@ -101,6 +102,7 @@ function Chip({ tile }: { tile: Tile }) {
           <img
             src={tile.ad.logoUrl}
             alt=""
+            loading="lazy"
             className="size-6 rounded-md object-cover"
           />
         ) : (

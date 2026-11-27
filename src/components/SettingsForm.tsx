@@ -190,7 +190,7 @@ export function SettingsForm({
             />
           </label>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Name">
             <input
               className={input}
@@ -224,7 +224,7 @@ export function SettingsForm({
             maxLength={160}
           />
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Website">
             <input
               className={input}

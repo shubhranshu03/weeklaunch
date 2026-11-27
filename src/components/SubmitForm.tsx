@@ -812,7 +812,7 @@ export function SubmitForm({
       </h1>
 
       {/* What kind of listing: a launch, or paid promotion */}
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {(
           [
             {
@@ -967,7 +967,7 @@ export function SubmitForm({
                     </Field>
                     <Field
                       label="Description"
-                      hint={`${form.description.length}/500`}
+                      hint={`${form.description.length}/1000`}
                       error={errors.description}
                     >
                       <textarea
@@ -975,7 +975,7 @@ export function SubmitForm({
                         value={form.description}
                         onChange={(e) => set("description", e.target.value)}
                         placeholder="Who is it for, what problem does it solve, and what makes it different?"
-                        maxLength={500}
+                        maxLength={1000}
                       />
                     </Field>
                     <DescriptionStrength text={form.description} />
@@ -1220,7 +1220,7 @@ export function SubmitForm({
                     <span className="text-sm font-semibold text-slate-900">
                       Choose a plan
                     </span>
-                    <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                    <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {plans.map((p) => {
                         const on = form.plan === p.id;
                         const premium = p.id === "premium";
@@ -1332,7 +1332,7 @@ export function SubmitForm({
                     <p className="text-sm font-semibold text-slate-900">
                       Why go Premium?
                     </p>
-                    <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
                       {reasons.map((r) => (
                         <div key={r.title} className="flex gap-2.5">
                           <span className="badge-pop flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-300 text-slate-900">

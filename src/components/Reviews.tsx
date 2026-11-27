@@ -37,7 +37,7 @@ export function Reviews({
         </p>
       ) : (
         <>
-          <div className="mt-4 grid gap-5 sm:grid-cols-[160px_minmax(0,1fr)] sm:items-center">
+          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-[160px_minmax(0,1fr)] sm:items-center">
             <div>
               <p className="text-4xl font-bold tabular-nums text-slate-900">
                 {(rating?.score ?? 0).toFixed(1)}

@@ -29,7 +29,9 @@ export function publicProduct(p: Product) {
           text: p.deal.text || null,
         }
       : null,
-    logo: p.logo.url ?? null,
+    logo: p.logo.url
+      ? new URL(p.logo.url, SITE_URL).toString()
+      : null,
     premium: !!p.premium,
     maker: { name: p.maker.name, handle: p.maker.handle ?? null },
     sample: !!p.sample,

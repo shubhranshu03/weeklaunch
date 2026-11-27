@@ -209,7 +209,7 @@ function Landing() {
       </section>
 
       <section className="mx-auto max-w-4xl px-4 pb-16">
-        <ol className="grid gap-6 sm:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {howItWorks.map((s, i) => (
             <li key={s.title} className="flex gap-3">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white">

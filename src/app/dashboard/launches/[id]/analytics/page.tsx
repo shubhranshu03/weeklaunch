@@ -173,7 +173,7 @@ async function Stats({ params }: { params: Promise<{ id: string }> }) {
         ))}
       </dl>
 
-      <section className="mt-5 grid gap-4 lg:grid-cols-2">
+      <section className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <h2 className="text-sm font-semibold text-slate-900">Page views</h2>
           <div className="mt-3">

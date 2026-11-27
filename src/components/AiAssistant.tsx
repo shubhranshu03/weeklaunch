@@ -124,7 +124,7 @@ export function AiAssistant({
             </p>
             <button
               type="button"
-              onClick={() => onDescription(copy.description.slice(0, 500))}
+              onClick={() => onDescription(copy.description.slice(0, 1000))}
               className="mt-1.5 text-xs font-semibold text-brand-700 hover:underline"
             >
               Use this description

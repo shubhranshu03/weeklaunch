@@ -66,7 +66,7 @@ async function Categories() {
         </p>
       </section>
 
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {productCategories.map((c) => {
           const count = inCategory(products, c.name).length;
           return (

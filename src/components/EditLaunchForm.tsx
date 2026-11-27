@@ -125,7 +125,7 @@ export function EditLaunchForm({
     >
       <section className="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
         <h2 className="font-semibold text-slate-900">Basics</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Product name">
             <input
               className={input}

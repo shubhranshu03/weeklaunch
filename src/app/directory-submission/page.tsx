@@ -199,7 +199,7 @@ export default function DirectorySubmissionPage() {
       <h2 className="mb-3 mt-10 text-xs font-semibold uppercase tracking-wider text-slate-400">
         Why directory listings work
       </h2>
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {benefits.map((b) => (
           <article
             key={b.title}
@@ -220,7 +220,7 @@ export default function DirectorySubmissionPage() {
       <h2 className="mb-3 mt-10 text-xs font-semibold uppercase tracking-wider text-slate-400">
         Packages
       </h2>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {directoryPackages.map((p) => (
           <article
             key={p.id}
@@ -291,7 +291,7 @@ export default function DirectorySubmissionPage() {
       <h2 className="mb-3 mt-10 text-xs font-semibold uppercase tracking-wider text-slate-400">
         How it works
       </h2>
-      <ol className="grid gap-3 sm:grid-cols-3">
+      <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {steps.map((s, i) => (
           <li
             key={s.title}
@@ -345,7 +345,7 @@ export default function DirectorySubmissionPage() {
       </div>
 
       {/* What the report looks like, plus who it's for */}
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
         <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
           <h2 className="font-semibold text-slate-900">What you get</h2>
           <p className="mt-1 text-sm text-slate-500">

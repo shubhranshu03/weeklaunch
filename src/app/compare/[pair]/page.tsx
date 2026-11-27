@@ -264,7 +264,7 @@ async function Page({ params }: Pick<PageProps<"/compare/[pair]">, "params">) {
           </table>
         </section>
 
-        <section className="mt-6 grid gap-4 sm:grid-cols-2">
+        <section className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {[a, b].map((p) => (
             <div
               key={p.slug}

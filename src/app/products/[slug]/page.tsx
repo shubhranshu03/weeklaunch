@@ -428,7 +428,7 @@ async function ProductDetail({
       )}
 
       {/* About + maker */}
-      <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_240px]">
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_240px]">
         <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
           <h2 className="font-semibold text-slate-900">About {product.name}</h2>
           <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600">
@@ -566,7 +566,7 @@ async function ProductDetail({
           <h2 id="why-title" className="font-semibold text-slate-900">
             Why choose {product.name}?
           </h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {product.highlights.map((h) => (
               <li
                 key={h}

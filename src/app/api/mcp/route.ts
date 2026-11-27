@@ -168,6 +168,11 @@ export async function POST(request: Request) {
       headers,
     });
   }
+  if (Array.isArray(body) && body.length === 0)
+    return Response.json(fail(null, -32600, "Invalid request"), {
+      status: 400,
+      headers,
+    });
   const batch = Array.isArray(body) ? body : [body];
   const out = [];
   for (const m of batch as Rpc[]) {

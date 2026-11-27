@@ -209,7 +209,7 @@ export function Pricing() {
       <h2 className="mb-3 mt-8 text-xs font-semibold uppercase tracking-wider text-slate-400">
         Launch plans
       </h2>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {launchPlans.map((p) => (
           <article
             key={p.name}
@@ -272,7 +272,7 @@ export function Pricing() {
           <Megaphone className="size-3.5" />
           Advertise
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {adPlans.map((p) => (
             <article
               key={p.id}

@@ -165,10 +165,14 @@ export async function rateProduct(
   const supabase = db();
   const { data: product } = await supabase
     .from("products")
-    .select("slug, status, maker_id")
+    .select("slug, status, maker_id, launch_day")
     .eq("id", productId)
     .maybeSingle();
-  if (!product || product.status !== "approved")
+  if (
+    !product ||
+    product.status !== "approved" ||
+    product.launch_day > dayNumber(new Date())
+  )
     return { ok: false, error: "This launch isn't live." };
   if (product.maker_id === user.id)
     return { ok: false, error: "You can't rate your own launch." };

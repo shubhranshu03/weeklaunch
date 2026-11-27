@@ -218,7 +218,7 @@ export function MetaTagGenerator() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-3xl border border-slate-200 bg-white p-4">
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 X (Twitter)

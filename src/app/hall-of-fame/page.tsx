@@ -93,7 +93,7 @@ async function Winners() {
                 <h2 className="text-lg font-semibold tracking-tight text-slate-900">
                   {s.title}
                 </h2>
-                <div className="mt-3 grid gap-3 md:grid-cols-2">
+                <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
                   {groups(s.entries).map((g) => (
                     <div
                       key={g.label}

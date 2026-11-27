@@ -36,7 +36,7 @@ export default function AboutPage() {
       title="About IndieShip"
       intro="A daily launch platform that gives indie makers and small teams a fair shot at getting seen."
     >
-      <div className="not-prose grid gap-3 sm:grid-cols-3">
+      <div className="not-prose grid grid-cols-1 gap-3 sm:grid-cols-3">
         {values.map((v) => (
           <div key={v.title} className="rounded-2xl bg-slate-50 p-4">
             <span className="badge-pop flex size-9 items-center justify-center rounded-xl bg-amber-300 text-slate-900">

@@ -48,7 +48,7 @@ async function List() {
           Similar products from indie makers, side by side.
         </p>
       </section>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {pairs.map(([a, b]) => (
           <li key={`${a.slug}-${b.slug}`}>
             <Link
