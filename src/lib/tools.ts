@@ -1,5 +1,8 @@
 import { toolkit } from "./toolkit";
 
+// When the free tools' pages last changed (for the sitemap)
+export const TOOLS_UPDATED = "2026-11-27";
+
 export type ToolCategory =
   "launch" | "copy" | "seo" | "calculators" | "branding" | "developer";
 

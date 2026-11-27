@@ -62,6 +62,8 @@ export type ProductRowDb = {
   is_sample?: boolean | null;
   // Missing until migration 014 has run
   featured_until?: number | null;
+  // Missing until migration 015 has run
+  updated_at?: string | null;
   // Missing until migration 012 has run
   deal_percent?: number | null;
   deal_code?: string | null;
@@ -134,6 +136,7 @@ export function toProduct(r: ProductRowDb): Product {
     badgeVerified: !!r.badge_verified_at,
     sample: !!r.is_sample,
     ...(r.featured_until != null && { featuredUntil: r.featured_until }),
+    ...(r.updated_at && { updatedAt: r.updated_at }),
   };
 }
 

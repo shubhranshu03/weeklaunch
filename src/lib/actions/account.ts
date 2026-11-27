@@ -4,6 +4,8 @@ import { revalidateTag } from "next/cache";
 import { logAdmin } from "../adminData";
 import { adminForAction } from "../adminGuard";
 import { getCurrentUser } from "../auth";
+import { dayNumber } from "../days";
+import { pingLaunch } from "../indexnow";
 import { ownMedia } from "../media";
 import { supabaseAdmin } from "../supabase/server";
 import { db } from "@/lib/db";
@@ -112,12 +114,15 @@ export async function reviewLaunch(
     .update({ status: decision })
     .eq("id", productId)
     .eq("status", "pending_review")
-    .select("slug")
+    .select("slug, launch_day")
     .maybeSingle();
   if (error || !data) return { ok: false, error: "Already reviewed." };
 
   revalidateTag("products", "max");
   revalidateTag(`product:${data.slug}`, "max");
+  // Approved on or after its launch day: it's live now
+  if (decision === "approved" && data.launch_day <= dayNumber(new Date()))
+    pingLaunch(data.slug);
   await logAdmin(user, decision === "approved" ? "approve" : "reject", data.slug);
   return { ok: true };
 }

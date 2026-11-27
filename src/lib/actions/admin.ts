@@ -5,6 +5,7 @@ import { adminStore, logAdmin } from "../adminData";
 import { adminForAction } from "../adminGuard";
 import { productCategories } from "../data";
 import { dayNumber } from "../days";
+import { pingLaunch } from "../indexnow";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -22,13 +23,27 @@ const missingColumn = (e: { code?: string; message?: string }) =>
 // Every check in adminGuard: admin email, confirmed account, authenticator code
 const admin = adminForAction;
 
-async function slugOf(productId: string) {
+async function launchOf(productId: string) {
   const { data } = await adminStore()
     .from("products")
-    .select("slug")
+    .select("*")
     .eq("id", productId)
     .maybeSingle();
-  return (data?.slug as string | undefined) ?? null;
+  return data as {
+    slug: string;
+    status: string;
+    launch_day: number;
+    updated_at?: string | null;
+  } | null;
+}
+
+async function slugOf(productId: string) {
+  return (await launchOf(productId))?.slug ?? null;
+}
+
+// Tell search engines about a launch whose page is (or was) live
+function pingIfLive(l: { slug: string; launch_day: number } | null) {
+  if (l && l.launch_day <= dayNumber(new Date())) pingLaunch(l.slug);
 }
 
 function refresh(slug: string | null) {
@@ -79,6 +94,8 @@ export async function setLaunchVisible(
     .in("status", visible ? ["rejected"] : ["approved", "pending_review"]);
   if (error) return { ok: false, error: "Couldn't save that." };
   refresh(await slugOf(productId));
+  // Removed pages answer "not found": search engines should drop them
+  pingIfLive(await launchOf(productId));
   await logAdmin(
     me,
     visible ? "restore launch" : "remove launch",
@@ -121,6 +138,8 @@ export async function adminEditLaunch(
   if (input.plan !== "free" && input.plan !== "premium")
     return { ok: false, error: "Pick a plan." };
 
+  const before = await launchOf(productId);
+  if (!before) return { ok: false, error: "Launch not found." };
   const { error } = await adminStore()
     .from("products")
     .update({
@@ -131,9 +150,12 @@ export async function adminEditLaunch(
       tags,
       plan: input.plan,
       logo_glyph: name.slice(0, 2).replace(/\s/g, "").toUpperCase() || "W",
+      // The sitemap's "last changed" date (once migration 015 has run)
+      ...("updated_at" in before && { updated_at: new Date().toISOString() }),
     })
     .eq("id", productId);
   if (error) return { ok: false, error: "Couldn't save the changes." };
+  if (before.status === "approved") pingIfLive(before);
   refresh(await slugOf(productId));
   await logAdmin(
     me,

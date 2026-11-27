@@ -33,6 +33,8 @@ export type Product = {
   sample?: boolean;
   // Last day an admin made this launch Featured on the home page
   featuredUntil?: number;
+  // When the listing was last edited (ISO), if ever
+  updatedAt?: string;
   // The maker's optional discount for IndieShip visitors
   deal?: Deal;
   maker: { name: string; handle?: string; avatar?: string; verified?: boolean };

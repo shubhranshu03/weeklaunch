@@ -12,6 +12,7 @@ import {
 } from "../platforms";
 import { boostTakenFor, dayLoad, nextFreeDay, premiumLeft } from "../products";
 import { cleanDeal, dealColumns, type Deal } from "../deals";
+import { pingLaunch } from "../indexnow";
 import { ownMedia } from "../media";
 import { db } from "@/lib/db";
 import { dayLabel, dayKey, dayNumber, daysAround } from "../days";
@@ -504,6 +505,8 @@ export async function updateLaunch(
     // The badge was checked on the old site
     ...(websiteChanged &&
       "badge_verified_at" in current && { badge_verified_at: null }),
+    // The sitemap's "last changed" date (once migration 015 has run)
+    ...("updated_at" in current && { updated_at: new Date().toISOString() }),
   };
   const save = (p: typeof patch) =>
     admin.from("products").update(p).eq("id", current.id);
@@ -519,6 +522,13 @@ export async function updateLaunch(
 
   revalidateTag("products", "max");
   revalidateTag(`product:${current.slug}`, "max");
+  // A live page changed: ask search engines to look again
+  if (
+    current.status === "approved" &&
+    !backToReview &&
+    current.launch_day <= dayNumber(new Date())
+  )
+    pingLaunch(current.slug);
   return {
     ok: true,
     slug: current.slug,

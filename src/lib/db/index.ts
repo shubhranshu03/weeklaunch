@@ -57,6 +57,7 @@ const tables: Record<string, TableInfo> = {
   reviews: { key: ["product_id", "user_id"] },
   launch_events: { key: ["id"] },
   admin_log: { key: ["id"] },
+  indexnow_pings: { key: ["day"] },
   comments: { key: ["id"] },
   payments: { key: ["id"], bool: ["premium", "boost"] },
   directory_orders: { key: ["id"] },

@@ -1,7 +1,9 @@
 import "server-only";
 import { revalidateTag } from "next/cache";
 import type { Payment } from "dodopayments/resources/payments";
+import { dayNumber } from "./days";
 import { growthServices } from "./growth";
+import { pingLaunch } from "./indexnow";
 import { applyFullRefund } from "./refunds";
 import { db } from "@/lib/db";
 
@@ -55,7 +57,7 @@ export async function applyDodoPayment(p: Payment) {
   if (order.product_id) {
     const { data: product } = await admin
       .from("products")
-      .select("status, slug")
+      .select("status, slug, launch_day")
       .eq("id", order.product_id)
       .maybeSingle();
     if (product) {
@@ -71,6 +73,9 @@ export async function applyDodoPayment(p: Payment) {
         })
         .eq("id", order.product_id);
       revalidateTag(`product:${product.slug}`, "max");
+      // A paid Premium launch on today's date is live right away
+      if (order.premium && product.launch_day <= dayNumber(new Date()))
+        pingLaunch(product.slug);
     }
   }
 

@@ -1,4 +1,5 @@
 import { isBot, recordEvent, sourceOf, type EventKind } from "@/lib/analytics";
+import { pingTodaysLaunches } from "@/lib/indexnow";
 import { getProduct } from "@/lib/products";
 
 // Counts a product page view or a click to the maker's website (sent by the
@@ -6,6 +7,8 @@ import { getProduct } from "@/lib/products";
 // gets in a visitor's way.
 export async function POST(request: Request) {
   const done = new Response(null, { status: 204 });
+  // The first visit of a launch day sends that day's launches to IndexNow
+  pingTodaysLaunches();
   if (isBot(request.headers.get("user-agent"))) return done;
   let body: { slug?: unknown; kind?: unknown; referrer?: unknown };
   try {

@@ -1,5 +1,6 @@
 import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { pingTodaysLaunches } from "@/lib/indexnow";
 
 const ids = (rows: unknown) =>
   ((rows ?? []) as { product_id: string }[]).map((r) => r.product_id);
@@ -7,6 +8,8 @@ const ids = (rows: unknown) =>
 // The signed-in visitor's name, photo, upvotes, follows and saves, for the
 // header and the card buttons (the database is only reachable from the server)
 export async function GET() {
+  // The first visit of a launch day sends that day's launches to IndexNow
+  pingTodaysLaunches();
   const user = await getCurrentUser();
   if (!user)
     return Response.json({ user: null, votes: [], follows: [], saves: [] });
