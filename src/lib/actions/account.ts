@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidateTag } from "next/cache";
-import { getCurrentUser, isAdmin } from "../auth";
+import { logAdmin } from "../adminData";
+import { adminForAction } from "../adminGuard";
+import { getCurrentUser } from "../auth";
 import { ownMedia } from "../media";
 import { supabaseAdmin } from "../supabase/server";
 import { db } from "@/lib/db";
@@ -101,9 +103,9 @@ export async function reviewLaunch(
   productId: string,
   decision: "approved" | "rejected",
 ): Promise<Result> {
-  const user = await getCurrentUser();
-  if (!user || !isAdmin(user.email))
-    return { ok: false, error: "Admins only." };
+  // Every admin check: email, confirmed account, authenticator code
+  const user = await adminForAction();
+  if (!user) return { ok: false, error: "Admins only." };
 
   const { data, error } = await db()
     .from("products")
@@ -116,5 +118,6 @@ export async function reviewLaunch(
 
   revalidateTag("products", "max");
   revalidateTag(`product:${data.slug}`, "max");
+  await logAdmin(user, decision === "approved" ? "approve" : "reject", data.slug);
   return { ok: true };
 }

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Clock, Flame, Rocket, Trophy } from "lucide-react";
+import { ArrowRight, Clock, Crown, Flame, Rocket, Trophy } from "lucide-react";
 import type { HomeFeed as Feed } from "@/lib/feed";
+import { isFeatured as featured } from "@/lib/featured";
 import { voteRanks } from "@/lib/ranks";
 import { ProductLogo } from "../ProductRow";
 import { bestAward, LaunchRow } from "./LaunchRow";
@@ -15,12 +16,9 @@ const tabs = [
 ] as const;
 type Tab = (typeof tabs)[number]["id"];
 
-const featuredDays = 7;
-
 export function HomeFeed({ feed }: { feed: Feed }) {
   const [tab, setTab] = useState<Tab>("top");
-  const isFeatured = (p: Feed["launches"][number]) =>
-    !!p.premium && feed.today - p.day < featuredDays && p.day <= feed.today;
+  const isFeatured = (p: Feed["launches"][number]) => featured(p, feed.today);
   const award = (slug: string) => bestAward(feed.awards[slug]);
   const todayRanks = voteRanks(feed.launches);
   const hot = new Set(feed.trending.slice(0, 3).map((p) => p.slug));
@@ -52,6 +50,39 @@ export function HomeFeed({ feed }: { feed: Feed }) {
           ))}
         </div>
       </div>
+
+      {/* Premium launches stay on the home page for their first 7 days */}
+      {feed.featured.length > 0 && (
+        <section aria-labelledby="featured-week" className="mb-8 mt-4">
+          <div className="flex items-baseline justify-between gap-3 border-b border-slate-200 pb-2">
+            <h2
+              id="featured-week"
+              className="flex items-center gap-1.5 text-xl font-semibold tracking-tight text-slate-900"
+            >
+              <Crown className="size-5 text-amber-500" />
+              Featured this week
+            </h2>
+            <Link
+              href="/pricing"
+              className="truncate text-xs font-medium text-slate-500 hover:text-brand-700"
+            >
+              Premium launches, 7 days here
+            </Link>
+          </div>
+          <ol className="mt-4 space-y-3">
+            {feed.featured.map((p) => (
+              <LaunchRow
+                key={p.slug}
+                product={p}
+                rank={null}
+                award={award(p.slug)}
+                featured
+                trending={hot.has(p.slug)}
+              />
+            ))}
+          </ol>
+        </section>
+      )}
 
       {tab === "top" && (
         <div className="mt-4 space-y-8">

@@ -57,7 +57,42 @@ export async function proxy(request: NextRequest) {
   if (signedOut && isPrivate(request.nextUrl.pathname))
     return toSignIn(request);
 
+  if (isAdminPath(request.nextUrl.pathname)) {
+    // Only admin emails get past here; everyone else sees the normal "not
+    // found" page, as if the admin area didn't exist. The pages and actions
+    // then run the full checks (confirmed account, authenticator code).
+    const email = String(data?.claims?.email ?? "").toLowerCase();
+    if (!signedOut && !adminEmails().includes(email)) {
+      const notFound = NextResponse.rewrite(
+        new URL("/_admin-not-found", request.url),
+        { status: 404 },
+      );
+      lockDown(notFound);
+      return notFound;
+    }
+    lockDown(response);
+  }
   return response;
+}
+
+const adminEmails = () =>
+  (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+
+const isAdminPath = (pathname: string) =>
+  pathname === "/admin" || pathname.startsWith("/admin/");
+
+// Admin pages: never stored by browsers or caches, never indexed, never shown
+// inside another site's frame (so no one can trick a click on an admin button),
+// and the address isn't passed on to sites the admin opens from there
+function lockDown(response: NextResponse) {
+  response.headers.set("cache-control", "private, no-store, max-age=0");
+  response.headers.set("x-robots-tag", "noindex, nofollow");
+  response.headers.set("x-frame-options", "DENY");
+  response.headers.set("content-security-policy", "frame-ancestors 'none'");
+  response.headers.set("referrer-policy", "no-referrer");
 }
 
 export const config = {

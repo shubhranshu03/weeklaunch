@@ -28,8 +28,8 @@ export default function TermsPage() {
         <ul>
           <li>You own what you submit and are responsible for it.</li>
           <li>
-            Each person gets one free product. Further products need a paid
-            Premium launch.
+            Each person gets one free product. After a paid Premium launch, you
+            can list as many free products as you like.
           </li>
           <li>
             You give us permission to show your product name, logo, images and

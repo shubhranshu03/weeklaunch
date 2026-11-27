@@ -10,6 +10,7 @@ import {
   type Period,
   type Range,
 } from "./days";
+import { isFeatured } from "./featured";
 import { getAllProducts } from "./products";
 
 // ─── Awards ─────────────────────────────────────────────────
@@ -71,9 +72,7 @@ export function computeAwards(products: Product[], today: number) {
 // ─── Home feed ──────────────────────────────────────────────
 
 // A paid launch is featured (pinned, marked "Featured") for its first 7 days
-export const FEATURE_DAYS = 7;
-export const isFeatured = (p: Product, today: number) =>
-  !!p.premium && today - p.day < FEATURE_DAYS && p.day <= today;
+export { FEATURE_DAYS, isFeatured } from "./featured";
 
 export type FeedSection = { title: string; hint: string; products: Product[] };
 
@@ -152,7 +151,10 @@ async function getHomeFeedUncached(): Promise<HomeFeed> {
     top: sections,
     recent,
     trending,
-    featured: all.filter((p) => isFeatured(p, today)),
+    // Premium launches for their first 7 days, newest first
+    featured: all
+      .filter((p) => isFeatured(p, today))
+      .sort((a, b) => b.day - a.day || byVotes(a, b)),
     // A Boost shows for 7 days from its launch day
     boosted:
       all

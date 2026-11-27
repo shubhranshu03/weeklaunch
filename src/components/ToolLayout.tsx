@@ -2,8 +2,14 @@ import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
+  Calculator,
   CalendarRange,
   ClipboardCheck,
+  Clock,
+  Code2,
+  Megaphone,
+  Palette,
+  Search,
   Lightbulb,
   ChevronDown,
   ChevronRight,
@@ -14,8 +20,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
-import { toolHref, tools, type Tool } from "@/lib/tools";
+import { toolCategories, toolHref, tools, type Tool } from "@/lib/tools";
 import { JsonLd } from "./JsonLd";
+import { plain, Rich } from "./toolkit/Rich";
 import { SiteShell } from "./SiteShell";
 
 export const toolIcons: Record<Tool["icon"], LucideIcon> = {
@@ -26,7 +33,15 @@ export const toolIcons: Record<Tool["icon"], LucideIcon> = {
   name: Lightbulb,
   checker: ClipboardCheck,
   planner: CalendarRange,
+  calculator: Calculator,
+  search: Search,
+  megaphone: Megaphone,
+  palette: Palette,
+  code: Code2,
+  clock: Clock,
 };
+
+export const categoryHref = (id: Tool["category"]) => `/tools/category/${id}`;
 
 export type Faq = { q: string; a: string };
 
@@ -37,6 +52,7 @@ export function ToolLayout({
   steps,
   guide,
   faqs,
+  related: relatedSlugs = [],
   children,
 }: {
   tool: Tool;
@@ -44,11 +60,21 @@ export function ToolLayout({
   steps: string[];
   guide: React.ReactNode;
   faqs: Faq[];
+  // Tools to suggest first; the rest of the category fills up the list
+  related?: string[];
   children: React.ReactNode;
 }) {
   const Icon = toolIcons[tool.icon];
   const url = `${SITE_URL}/tools/${tool.slug}`;
-  const related = tools.filter((t) => t.slug !== tool.slug);
+  const category = toolCategories.find((c) => c.id === tool.category)!;
+  const related = [
+    ...relatedSlugs
+      .map((slug) => tools.find((t) => t.slug === slug))
+      .filter((t): t is Tool => !!t),
+    ...tools.filter((t) => t.category === tool.category),
+  ]
+    .filter((t, i, all) => t.slug !== tool.slug && all.indexOf(t) === i)
+    .slice(0, 8);
 
   return (
     <SiteShell sidebars={false}>
@@ -85,6 +111,12 @@ export function ToolLayout({
                 {
                   "@type": "ListItem",
                   position: 3,
+                  name: category.name,
+                  item: `${SITE_URL}${categoryHref(tool.category)}`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 4,
                   name: tool.name,
                   item: url,
                 },
@@ -95,7 +127,7 @@ export function ToolLayout({
               mainEntity: faqs.map((f) => ({
                 "@type": "Question",
                 name: f.q,
-                acceptedAnswer: { "@type": "Answer", text: f.a },
+                acceptedAnswer: { "@type": "Answer", text: plain(f.a) },
               })),
             },
           ],
@@ -113,6 +145,15 @@ export function ToolLayout({
           <li>
             <Link href="/tools" className="hover:text-slate-900">
               Free tools
+            </Link>
+          </li>
+          <ChevronRight className="size-3.5 text-slate-300" aria-hidden />
+          <li>
+            <Link
+              href={categoryHref(tool.category)}
+              className="hover:text-slate-900"
+            >
+              {category.name}
             </Link>
           </li>
           <ChevronRight className="size-3.5 text-slate-300" aria-hidden />
@@ -175,7 +216,7 @@ export function ToolLayout({
                     <ChevronDown className="size-4 shrink-0 text-slate-400 transition group-open:rotate-180" />
                   </summary>
                   <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                    {f.a}
+                    <Rich text={f.a} />
                   </p>
                 </details>
               ))}
@@ -200,7 +241,7 @@ export function ToolLayout({
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5">
             <p className="text-sm font-semibold text-slate-900">
-              More free tools
+              Related free tools
             </p>
             <ul className="mt-3 space-y-1">
               {related.map((t) => {
@@ -222,6 +263,22 @@ export function ToolLayout({
                 );
               })}
             </ul>
+            <div className="mt-3 space-y-1 border-t border-slate-100 pt-3 text-sm">
+              <Link
+                href={categoryHref(tool.category)}
+                className="flex items-center justify-between rounded-lg px-2 py-1.5 font-medium text-brand-700 hover:bg-brand-50"
+              >
+                All {category.name.toLowerCase()}
+                <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                href="/tools"
+                className="flex items-center justify-between rounded-lg px-2 py-1.5 font-medium text-slate-600 hover:bg-slate-50"
+              >
+                All {tools.length} free tools
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
           </div>
         </aside>
       </div>

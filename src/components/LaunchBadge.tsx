@@ -3,53 +3,30 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 
-import type { BadgeTheme } from "@/lib/badge";
-import { dayLabel } from "@/lib/days";
+import {
+  BADGE_HEIGHT,
+  BADGE_WIDTH,
+  badgeSrc,
+  type BadgeTheme,
+} from "@/lib/badge";
 
-const themes: Record<BadgeTheme, { box: string; sub: string }> = {
-  light: { box: "bg-white text-slate-900", sub: "text-slate-500" },
-  dark: { box: "bg-slate-900 text-white", sub: "text-slate-400" },
-  brand: {
-    box: "bg-gradient-to-br from-brand-500 to-indigo-600 text-white",
-    sub: "text-white/70",
-  },
-};
-
-// Visual badge makers put on their site
+// The exact image makers embed, with its live upvote count
 export function BadgePreview({
+  slug,
   theme = "light",
-  label = "Launched on",
-  day: week,
 }: {
+  slug: string;
   theme?: BadgeTheme;
-  label?: string;
-  day?: number;
 }) {
-  const t = themes[theme];
   return (
-    <span
-      className={`badge-pop inline-flex items-center gap-2.5 rounded-xl py-2 pl-2.5 pr-4 ${t.box}`}
-    >
-      <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
-        <rect
-          width="32"
-          height="32"
-          rx="10"
-          fill={theme === "brand" ? "#fff" : "#7c5cff"}
-        />
-        <path
-          d="M16.5 6.5v12h8.2zM14.5 9.5v9H9zM6.5 21h19l-2.8 4.5H9.3z"
-          fill={theme === "brand" ? "#7c5cff" : "#fff"}
-        />
-      </svg>
-      <span className="text-left leading-tight">
-        <span className={`block text-[10px] font-semibold uppercase ${t.sub}`}>
-          {label}
-          {week ? ` · ${dayLabel(week, { weekday: false })}` : ""}
-        </span>
-        <span className="block text-sm font-bold">IndieShip</span>
-      </span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element -- the exact image makers embed
+    <img
+      src={badgeSrc(slug, theme, "")}
+      alt="Featured on IndieShip"
+      width={BADGE_WIDTH}
+      height={BADGE_HEIGHT}
+      className="max-w-full"
+    />
   );
 }
 

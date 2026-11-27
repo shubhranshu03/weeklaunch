@@ -20,6 +20,8 @@ export type Profile = {
   notify: { launch: boolean; comments: boolean; newsletter: boolean };
   verified: boolean;
   created_at: string;
+  // Set when an admin banned the account (migration 0006)
+  banned_at?: string | null;
 };
 
 export type CurrentUser = { id: string; email: string; profile: Profile };
@@ -59,6 +61,9 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     profile = await findProfile();
     if (!profile) return null;
   }
+
+  // A banned account works like a signed-out visitor
+  if (profile.banned_at) return null;
 
   return { id: claims.sub, email: claims.email ?? "", profile };
 });

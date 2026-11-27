@@ -1,5 +1,6 @@
 "use client";
 
+import { isFeatured as featured } from "@/lib/featured";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -30,8 +31,6 @@ export type CategorySignals = {
   reviews: number;
   deals: number;
 };
-
-const FEATURE_DAYS = 7;
 
 // One category: heading with search, numbers, a sponsor spot, then its launches
 export function CategoryView({
@@ -80,8 +79,7 @@ export function CategoryView({
   }, [products, query, tab]);
 
   const ranks = voteRanks(products);
-  const isFeatured = (p: Product) =>
-    !!p.premium && today - p.day < FEATURE_DAYS && p.day <= today;
+  const isFeatured = (p: Product) => featured(p, today);
 
   // Recent: grouped by launch day, newest first
   const groups =

@@ -1,27 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowUpRight, BadgeCheck, Crown, Zap } from "lucide-react";
+import { AdminNav } from "@/components/admin/AdminNav";
 import { ProductLogo } from "@/components/ProductRow";
 import { DirectoryOrderButtons } from "@/components/DirectoryOrderButtons";
 import { MessageButton } from "@/components/MessageButton";
 import { ReviewButtons } from "@/components/ReviewButtons";
 import { SiteShell } from "@/components/SiteShell";
-import { isAdmin, requireUser } from "@/lib/auth";
+import { adminLog } from "@/lib/adminData";
+import { requireAdmin } from "@/lib/adminGuard";
 import { getDirectoryPackage } from "@/lib/directories";
 import { toProduct, type ProductRowDb } from "@/lib/products";
 import { db } from "@/lib/db";
 import { dayLabel } from "@/lib/days";
 
 export const metadata: Metadata = {
-  title: "Review launches",
+  title: "Admin: inbox",
   robots: { index: false, follow: false },
 };
 
 export default function AdminPage() {
   return (
     <SiteShell>
+      <AdminNav active="/admin" />
       <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
         Review launches
       </h1>
@@ -65,13 +67,26 @@ export default function AdminPage() {
       >
         <Messages />
       </Suspense>
+
+      <h2 className="mt-10 text-lg font-semibold tracking-tight text-slate-900">
+        Admin activity
+      </h2>
+      <p className="mt-0.5 text-sm text-slate-500">
+        Everything done in the admin area, and blocked attempts to open it.
+      </p>
+      <Suspense
+        fallback={
+          <div className="mt-4 h-40 animate-pulse rounded-3xl bg-slate-200/60" />
+        }
+      >
+        <Activity />
+      </Suspense>
     </SiteShell>
   );
 }
 
 async function Queue() {
-  const user = await requireUser("/admin");
-  if (!isAdmin(user.email)) notFound();
+  await requireAdmin("/admin");
 
   const { data } = await db()
     .from("products")
@@ -183,8 +198,7 @@ async function Queue() {
 }
 
 async function DirectoryOrders() {
-  const user = await requireUser("/admin");
-  if (!isAdmin(user.email)) notFound();
+  await requireAdmin("/admin");
 
   const { data } = await db()
     .from("directory_orders")
@@ -267,8 +281,7 @@ type Message = {
 };
 
 async function Messages() {
-  const user = await requireUser("/admin");
-  if (!isAdmin(user.email)) notFound();
+  await requireAdmin("/admin");
 
   const { data, error } = await db()
     .from("contact_messages")
@@ -327,6 +340,56 @@ async function Messages() {
           <p className="mt-3 whitespace-pre-line break-words text-sm text-slate-700">
             {m.message}
           </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+async function Activity() {
+  await requireAdmin("/admin");
+  const { available, entries } = await adminLog(50);
+  if (!available)
+    return (
+      <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        The activity log needs database migration 014 (admin tools) first.
+      </p>
+    );
+  if (entries.length === 0)
+    return (
+      <p className="mt-4 rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-8 text-center text-sm text-slate-500">
+        Nothing yet.
+      </p>
+    );
+  return (
+    <ul className="mt-4 divide-y divide-slate-100 overflow-hidden rounded-3xl border border-slate-200 bg-white text-sm">
+      {entries.map((e) => (
+        <li
+          key={e.id}
+          className={`flex flex-wrap items-baseline gap-x-2 gap-y-0.5 px-4 py-2.5 ${
+            e.action === "blocked" ? "bg-rose-50/60" : ""
+          }`}
+        >
+          <span
+            className={`font-semibold ${
+              e.action === "blocked" ? "text-rose-700" : "text-slate-900"
+            }`}
+          >
+            {e.action === "blocked" ? "Blocked" : e.action}
+          </span>
+          <span className="min-w-0 truncate text-slate-600">
+            {e.target}
+            {e.detail && ` · ${e.detail}`}
+          </span>
+          <span className="ml-auto text-xs text-slate-400">
+            {e.email} ·{" "}
+            {new Date(e.created_at).toLocaleString("en-US", {
+              dateStyle: "medium",
+              timeStyle: "short",
+              timeZone: "UTC",
+            })}{" "}
+            UTC
+          </span>
         </li>
       ))}
     </ul>

@@ -1,7 +1,9 @@
 "use server";
 
 import { headers } from "next/headers";
-import { getCurrentUser, isAdmin } from "../auth";
+import { logAdmin } from "../adminData";
+import { adminForAction } from "../adminGuard";
+import { getCurrentUser } from "../auth";
 import { contactTopics } from "../contact";
 import { db } from "@/lib/db";
 
@@ -71,12 +73,14 @@ export async function setMessageHandled(
   id: string,
   handled: boolean,
 ): Promise<Result> {
-  const user = await getCurrentUser();
-  if (!user || !isAdmin(user.email))
-    return { ok: false, error: "Admins only." };
+  // Every admin check: email, confirmed account, authenticator code
+  const user = await adminForAction();
+  if (!user) return { ok: false, error: "Admins only." };
   const { error } = await db()
     .from("contact_messages")
     .update({ handled })
     .eq("id", id);
-  return error ? { ok: false, error: "Couldn't update it." } : { ok: true };
+  if (error) return { ok: false, error: "Couldn't update it." };
+  await logAdmin(user, handled ? "message done" : "message reopened", id);
+  return { ok: true };
 }

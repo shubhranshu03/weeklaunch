@@ -6,7 +6,7 @@ import { platformHref, platformPages } from "@/lib/platformPages";
 import { productCategories } from "@/lib/data";
 import { getAllProducts, getMakerHandles } from "@/lib/products";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
-import { tools } from "@/lib/tools";
+import { toolCategories, tools } from "@/lib/tools";
 
 // Reads the database (Cloudflare D1), which only exists while serving a
 // request; the data itself is cached (see src/lib/products.ts)
@@ -75,6 +75,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
         changeFrequency: "monthly" as const,
       })),
+    ...toolCategories.map((c) => ({
+      path: `/tools/category/${c.id}`,
+      priority: 0.7,
+      changeFrequency: "monthly" as const,
+    })),
     { path: "/badges", priority: 0.5, changeFrequency: "monthly" },
     { path: "/about", priority: 0.5, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.4, changeFrequency: "yearly" },

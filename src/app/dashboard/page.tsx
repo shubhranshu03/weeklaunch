@@ -219,6 +219,13 @@ async function Launches({
           becomes a dofollow backlink.
         </p>
       )}
+      {badge === "skipped" && (
+        <p className="mt-4 flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-700">
+          <CircleCheck className="size-4 shrink-0 text-emerald-600" />
+          Your launch is in the review queue. Add the badge any time below to
+          turn your link into a dofollow backlink.
+        </p>
+      )}
 
       {/* Dodo sends people back here with ?paid=<launch>&status=<result> */}
       {paid &&
@@ -293,7 +300,7 @@ async function Launches({
             const st = statusStyle[ph];
             // In review or coming up: worth sharing before launch day
             const canShare = ph === "pending_review" || ph === "scheduled";
-            // Free launches still waiting for the badge on their site
+            // Free launches without the badge (optional: it makes their link dofollow)
             const needsBadge =
               !p.premium &&
               !p.badgeVerified &&
@@ -372,14 +379,11 @@ async function Launches({
                   ) : null}
                 </div>
                 {needsBadge && (
-                  <details
-                    open
-                    className="group w-full rounded-2xl border border-amber-300 bg-amber-50/60 px-4 py-3"
-                  >
+                  <details className="group w-full rounded-2xl border border-amber-300 bg-amber-50/60 px-4 py-3">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
                       <span className="flex items-center gap-2">
                         <BadgeCheck className="size-4 text-amber-600" />
-                        Add our badge to your site to get reviewed
+                        Optional: add our badge for a dofollow backlink
                       </span>
                       <ChevronDown className="size-4 shrink-0 text-slate-400 transition group-open:rotate-180" />
                     </summary>

@@ -617,10 +617,11 @@ async function ProductDetail({
           <div>
             <h2 className="font-semibold text-slate-900">Launch badge</h2>
             <p className="mt-1 text-sm text-slate-500">
-              Maker? Add this to your website to show off your launch.
+              Maker? Add this to your website. It shows your live upvotes, so
+              visitors can come and vote.
             </p>
           </div>
-          <BadgePreview day={product.day} />
+          <BadgePreview slug={product.slug} />
         </div>
         <div className="mt-4">
           <CopyCode code={badgeCode(product.slug, "light")} />

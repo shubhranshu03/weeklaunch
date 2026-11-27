@@ -1,6 +1,8 @@
 "use server";
 
-import { getCurrentUser, isAdmin } from "../auth";
+import { logAdmin } from "../adminData";
+import { adminForAction } from "../adminGuard";
+import { getCurrentUser } from "../auth";
 import { getDirectoryPackage } from "../directories";
 import { createDirectoryCheckout } from "../dodo";
 import { db } from "@/lib/db";
@@ -97,9 +99,9 @@ export async function setDirectoryOrderStatus(
   orderId: string,
   status: "in_progress" | "done",
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  const user = await getCurrentUser();
-  if (!user || !isAdmin(user.email))
-    return { ok: false, error: "Admins only." };
+  // Every admin check: email, confirmed account, authenticator code
+  const user = await adminForAction();
+  if (!user) return { ok: false, error: "Admins only." };
   const { error } = await db()
     .from("directory_orders")
     .update({ status, updated_at: new Date().toISOString() })
@@ -108,7 +110,7 @@ export async function setDirectoryOrderStatus(
       "status",
       status === "in_progress" ? ["paid"] : ["paid", "in_progress"],
     );
-  return error
-    ? { ok: false, error: "Couldn't update the order." }
-    : { ok: true };
+  if (error) return { ok: false, error: "Couldn't update the order." };
+  await logAdmin(user, `order ${status.replace("_", " ")}`, orderId);
+  return { ok: true };
 }

@@ -31,6 +31,8 @@ export type Product = {
   badgeVerified?: boolean;
   // A made-up demo launch, shown with a "Sample" tag
   sample?: boolean;
+  // Last day an admin made this launch Featured on the home page
+  featuredUntil?: number;
   // The maker's optional discount for IndieShip visitors
   deal?: Deal;
   maker: { name: string; handle?: string; avatar?: string; verified?: boolean };

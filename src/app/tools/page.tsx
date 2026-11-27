@@ -3,14 +3,13 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/SiteShell";
-import { toolIcons } from "@/components/ToolLayout";
+import { categoryHref, toolIcons } from "@/components/ToolLayout";
 import { SITE_URL } from "@/lib/site";
-import { toolHref, tools } from "@/lib/tools";
+import { toolCategories, toolHref, tools, toolsIn } from "@/lib/tools";
 
 export const metadata: Metadata = {
-  title: "Free tools for founders and indie makers",
-  description:
-    "Free tools for founders: startup name generator, tagline generator, launch copy checker, launch date planner, launch checklist and meta tag generator.",
+  title: `${tools.length} free tools for founders and indie makers`,
+  description: `${tools.length} free tools for founders: SaaS calculators (MRR, churn, LTV), SEO and AI search tools, launch post generators, name and color tools, and developer utilities. No sign-up.`,
   alternates: { canonical: "/tools" },
 };
 
@@ -38,6 +37,10 @@ const faqs = [
   {
     q: "Will you add more free tools?",
     a: "Yes, we add new tools for founders over time. If there's a tool you'd like to see, tell us on the contact page.",
+  },
+  {
+    q: "Are these tools good for SEO and AI search?",
+    a: "Yes. The SEO and AI search tools help you write titles and descriptions, add structured data, create robots.txt, sitemap and llms.txt files, and check if your pages are easy for AI assistants like ChatGPT and Claude to quote.",
   },
 ];
 
@@ -80,41 +83,81 @@ export default function ToolsPage() {
           100% free · No sign-up
         </span>
         <h1 className="relative mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Free tools for founders
+          {tools.length} free tools for founders
         </h1>
         <p className="relative mt-2 max-w-xl text-white/80">
-          Everything you need to get your product ready for launch day — from
-          your tagline to how your links look when people share them.
+          Calculators, generators and checkers for every step: plan your launch,
+          write your posts, get found on Google and in AI answers, and track the
+          numbers that matter.
         </p>
+        <nav
+          aria-label="Tool categories"
+          className="relative mt-5 flex flex-wrap gap-2"
+        >
+          {toolCategories.map((c) => (
+            <a
+              key={c.id}
+              href={`#${c.id}`}
+              className="rounded-full bg-white/15 px-3 py-1 text-sm font-medium text-white hover:bg-white/25"
+            >
+              {c.name} · {toolsIn(c.id).length}
+            </a>
+          ))}
+        </nav>
       </div>
 
-      <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {tools.map((t) => {
-          const Icon = toolIcons[t.icon];
-          return (
-            <li key={t.slug}>
-              <Link
-                href={toolHref(t)}
-                className="group flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgb(15_23_42/0.18)]"
+      {toolCategories.map((c) => (
+        <section
+          key={c.id}
+          id={c.id}
+          aria-labelledby={`${c.id}-title`}
+          className="mt-10 scroll-mt-24"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2
+                id={`${c.id}-title`}
+                className="text-xl font-semibold tracking-tight text-slate-900"
               >
-                <span className="badge-pop flex size-12 items-center justify-center rounded-xl bg-amber-300 text-slate-900">
-                  <Icon className="size-6" />
-                </span>
-                <h2 className="mt-4 text-lg font-semibold text-slate-900 group-hover:text-brand-700">
-                  {t.name}
-                </h2>
-                <p className="mt-1 flex-1 text-sm text-slate-500">
-                  {t.summary}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-                  Open tool
-                  <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+                {c.name}
+              </h2>
+              <p className="mt-0.5 text-sm text-slate-500">{c.blurb}</p>
+            </div>
+            <Link
+              href={categoryHref(c.id)}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+            >
+              All {toolsIn(c.id).length}
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {toolsIn(c.id).map((t) => {
+              const Icon = toolIcons[t.icon];
+              return (
+                <li key={t.slug}>
+                  <Link
+                    href={toolHref(t)}
+                    className="group flex h-full gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgb(15_23_42/0.18)]"
+                  >
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-slate-900 group-hover:text-brand-700">
+                        {t.name}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-slate-500">
+                        {t.summary}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
 
       <section aria-labelledby="tools-faq" className="mt-10">
         <h2

@@ -18,7 +18,7 @@ const launchPlans = [
     blurb: "Join the free queue and launch in about a week.",
     icon: Rocket,
     features: [
-      "One free product per account",
+      "One free product per account (unlimited after a Premium launch)",
       "Goes live from the free queue after a quick review",
       "Your own product page",
       "Upvotes, comments and reviews",
@@ -36,7 +36,8 @@ const launchPlans = [
     icon: Crown,
     features: [
       "Live right away: launch today or pick your day",
-      "Featured at the top of the home page for 7 days",
+      "Featured on the home page for a full week (7 days)",
+      "Unlimited free listings for all your other products",
       "PREMIUM tag and a Visit button",
       "Blue verified tick on your profile and launches",
       "Permanent dofollow backlink",

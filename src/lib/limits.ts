@@ -3,7 +3,7 @@ import { PREMIUM_PRICE } from "./data";
 import { db } from "@/lib/db";
 import { dayNumber } from "./days";
 
-export const FREE_USED = `You've used your one free product. Choose Premium ($${PREMIUM_PRICE}) to launch another.`;
+export const FREE_USED = `You've used your one free product. Choose Premium ($${PREMIUM_PRICE}) to launch another, and every product after it is free to list.`;
 
 async function activeLaunches(userId: string, exceptId?: string) {
   const { data, error } = await db()
@@ -18,10 +18,17 @@ async function activeLaunches(userId: string, exceptId?: string) {
 
 // Each account gets one free product. A rejected one doesn't use it up, and nor
 // does an unpaid one whose week has started, as it can't be paid for any more.
+// Makers who have paid for a Premium launch list as many free products as they like.
 export async function freeLaunchUsed(userId: string, exceptId?: string) {
   const now = dayNumber(new Date());
-  return (await activeLaunches(userId, exceptId)).some(
+  const launches = await activeLaunches(userId);
+  if (
+    launches.some((p) => p.plan === "premium" && p.status !== "pending_payment")
+  )
+    return false;
+  return launches.some(
     (p) =>
+      p.id !== exceptId &&
       p.plan === "free" &&
       (p.status !== "pending_payment" || p.launch_day > now),
   );

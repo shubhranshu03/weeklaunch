@@ -5,12 +5,12 @@ import { useState, useTransition } from "react";
 import { BadgeCheck, Code2, Loader2, Sparkles } from "lucide-react";
 import { verifyBadge } from "@/lib/actions/badge";
 import { badgeCode, badgePrompt, type BadgeTheme } from "@/lib/badge";
-import { CopyCode } from "./LaunchBadge";
+import { BadgePreview, CopyCode } from "./LaunchBadge";
 
 const themes: { id: BadgeTheme; label: string }[] = [
   { id: "light", label: "Light" },
   { id: "dark", label: "Dark" },
-  { id: "brand", label: "Red" },
+  { id: "brand", label: "Violet" },
 ];
 
 // Free launches: copy the badge (or an AI prompt that adds it), then we check the site
@@ -71,13 +71,7 @@ export function BadgeStep({
             theme === "dark" ? "bg-slate-800" : "bg-slate-50"
           }`}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- the exact image makers embed */}
-          <img
-            src={`/badges/${slug}.svg?theme=${theme}`}
-            alt="Launched on IndieShip"
-            width={200}
-            height={54}
-          />
+          <BadgePreview slug={slug} theme={theme} />
         </div>
         <div>
           <span className="text-sm font-semibold text-slate-900">Style</span>

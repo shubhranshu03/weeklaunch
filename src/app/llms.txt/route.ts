@@ -1,7 +1,7 @@
 import { productCategories } from "@/lib/data";
 import { getAllProducts } from "@/lib/products";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
-import { toolHref, tools } from "@/lib/tools";
+import { toolCategories, toolHref, tools, toolsIn } from "@/lib/tools";
 
 // Reads the database (Cloudflare D1), which only exists while serving a
 // request; the data itself is cached (see src/lib/products.ts)
@@ -40,7 +40,7 @@ IndieShip is a daily launch platform for indie makers. Products launch any day: 
 - [Submit a product](${SITE_URL}/submit): launch for free or with Premium
 - [Pricing](${SITE_URL}/pricing): plans for launches and ads
 - [Directory submission](${SITE_URL}/directory-submission): we submit your product to 30, 50 or 100+ directories for you
-- [Launch badges](${SITE_URL}/badges): embeddable "Launched on IndieShip" badges
+- [Launch badges](${SITE_URL}/badges): embeddable "Featured on IndieShip" badges with live upvotes
 - [Free tools](${SITE_URL}/tools): free tools for founders
 - [About](${SITE_URL}/about)
 - [Contact](${SITE_URL}/contact)
@@ -53,15 +53,24 @@ IndieShip is a daily launch platform for indie makers. Products launch any day: 
 
 ## Pricing
 
-- Free launch: $0, one product per account (further products need Premium). Launches from a short free queue (about a week), own product page, upvotes, comments and reviews.
-- Premium launch: $29 one-time. Goes live today or on a chosen day, featured at the top of the home page for 7 days, PREMIUM tag, a verified maker tick, dofollow backlink and a Monday newsletter mention.
+- Free launch: $0, one product per account, and unlimited free listings after a Premium launch. Launches from a short free queue (about a week), own product page, upvotes, comments and reviews.
+- Premium launch: $29 one-time. Goes live today or on a chosen day, featured on the home page for 7 days, unlimited free listings for the maker's other products, PREMIUM tag, a verified maker tick, dofollow backlink and a Monday newsletter mention.
 - Center feed ad: $19 per week. A sponsor card near the top of the home page feed.
 - Directory submission: $49 for 30+ directories, $99 for 50+, $149 for 100+. Done for you, strongest sites first, with a report of every live link.
 - Right sidebar ad: $49 per month. One of two promo boxes in the right column on every page.
 
 ## Free tools
 
-${tools.map((t) => `- [${t.name}](${SITE_URL}${toolHref(t)}): ${t.summary}`).join("\n")}
+${tools.length} free tools, no sign-up, all at ${SITE_URL}/tools
+
+${toolCategories
+  .map(
+    (c) =>
+      `### ${c.name}\n\n${toolsIn(c.id)
+        .map((t) => `- [${t.name}](${SITE_URL}${toolHref(t)}): ${t.summary}`)
+        .join("\n")}`,
+  )
+  .join("\n\n")}
 
 ## Products
 

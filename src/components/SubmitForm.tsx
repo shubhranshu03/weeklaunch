@@ -115,7 +115,8 @@ const plans = [
       ["Upvotes, comments and reviews", true],
       ["Backlink after you add our badge", true],
       ["Launch today or pick your day", false],
-      ["Featured at the top for 7 days", false],
+      ["Featured on the home page for 7 days", false],
+      ["Unlimited listings for your other products", false],
       ["PREMIUM tag and Visit button", false],
       ["Blue verified tick on your profile", false],
       ["Mention in the Monday newsletter", false],
@@ -134,7 +135,8 @@ const plans = [
       ["Upvotes, comments and reviews", true],
       ["Dofollow backlink, no badge needed", true],
       ["Launch today or pick your day", true],
-      ["Featured at the top for 7 days", true],
+      ["Featured on the home page for 7 days", true],
+      ["Unlimited listings for your other products", true],
       ["PREMIUM tag and Visit button", true],
       ["Blue verified tick on your profile", true],
       ["Mention in the Monday newsletter", true],
@@ -656,12 +658,13 @@ export function SubmitForm({
             <CheckCircle2 className="size-7" />
           </span>
           <h2 className="mt-5 text-2xl font-semibold tracking-tight text-slate-900">
-            One last step: add our badge
+            {form.name} is saved! Add our badge?
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-slate-500">
-            {form.name} is saved for {dayLabel(done.day)}. Free launches show
-            the IndieShip badge on their site. Once it&apos;s found, we review
-            your launch and your link becomes a dofollow backlink.
+            It goes live on {dayLabel(done.day)}. Add the IndieShip badge to
+            your site and your link becomes a dofollow backlink. The badge shows
+            your live upvotes, so your visitors can come and vote. It&apos;s
+            optional: skip it and your launch is still reviewed.
           </p>
         </div>
         <div className="mx-auto mt-8 max-w-2xl">
@@ -671,15 +674,19 @@ export function SubmitForm({
             website={form.website.trim()}
             next="/dashboard?badge=verified"
           />
-          <p className="mt-5 text-center text-sm text-slate-500">
-            Need more time?{" "}
+          <div className="mt-5 flex flex-col items-center gap-2">
             <Link
-              href="/dashboard"
-              className="font-semibold text-brand-700 hover:underline"
+              href="/dashboard?badge=skipped"
+              className="flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-slate-300 hover:text-slate-900"
             >
-              Do it later from your dashboard
+              Skip the badge
+              <ArrowRight className="size-4" />
             </Link>
-          </p>
+            <p className="text-center text-xs text-slate-500">
+              Your link stays nofollow until you add it. You can add it any time
+              from your dashboard.
+            </p>
+          </div>
         </div>
       </div>
     );
