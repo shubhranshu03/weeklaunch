@@ -313,6 +313,7 @@ export const engines: Registry = {
         id: "growth",
         label: "Monthly revenue growth",
         type: "number",
+        negative: true,
         value: "5",
         suffix: "%",
       },
@@ -324,13 +325,14 @@ export const engines: Registry = {
       const g = num(v.growth) / 100;
       const burn = costs - rev;
       let months = 0;
-      while (cash > 0 && months < 120) {
+      const already = rev >= costs;
+      while (!already && cash > 0 && months < 120) {
         cash -= costs - rev;
         rev *= 1 + g;
         months++;
         if (rev >= costs) break;
       }
-      const profitable = rev >= costs;
+      const profitable = already || rev >= costs;
       const end = new Date();
       end.setMonth(end.getMonth() + months);
       return {
@@ -341,8 +343,12 @@ export const engines: Registry = {
             hint: "Costs minus revenue, per month",
           },
           {
-            label: profitable ? "Profitable in" : "Runway",
-            value: months >= 120 ? "10+ years" : `${months} months`,
+            label: already ? "Status" : profitable ? "Profitable in" : "Runway",
+            value: already
+              ? "Already profitable"
+              : months >= 120
+                ? "10+ years"
+                : `${months} month${months === 1 ? "" : "s"}`,
             tone: profitable
               ? "good"
               : months >= 18
@@ -350,9 +356,11 @@ export const engines: Registry = {
                 : months >= 9
                   ? "ok"
                   : "bad",
-            hint: profitable
-              ? "Revenue covers costs before cash runs out"
-              : `Cash runs out around ${end.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`,
+            hint: already
+              ? "Revenue already covers your costs"
+              : profitable
+                ? "Revenue covers costs before cash runs out"
+                : `Cash runs out around ${end.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`,
           },
           {
             label: "Runway with no growth",
@@ -593,6 +601,8 @@ export const engines: Registry = {
       const post = num(v.pre) + num(v.raise);
       if (!post) return { error: "Enter a valuation." };
       const investor = num(v.raise) / post;
+      if (num(v.pool) >= 100 || num(v.own) > 100)
+        return { error: "Ownership and option pool must be under 100%." };
       const pool = num(v.pool) / 100;
       const you = (num(v.own) / 100) * (1 - investor) * (1 - pool);
       return {
@@ -909,6 +919,7 @@ export const engines: Registry = {
         id: "growth",
         label: "New MRR growth per month",
         type: "number",
+        negative: true,
         value: "10",
         suffix: "%",
       },

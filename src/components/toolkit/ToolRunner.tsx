@@ -10,7 +10,14 @@ import {
   Shuffle,
 } from "lucide-react";
 import type { ToolCategory } from "@/lib/tools";
-import type { Engine, Field, Output, Registry, V } from "./types";
+import {
+  numberIssue,
+  type Engine,
+  type Field,
+  type Output,
+  type Registry,
+  type V,
+} from "./types";
 
 // Each group of tools loads only when one of its pages is opened
 const loaders: Record<ToolCategory, () => Promise<{ engines: Registry }>> = {
@@ -67,6 +74,7 @@ function FieldInput({
   onChange: (v: string) => void;
 }) {
   const id = `f-${f.id}`;
+  const issue = numberIssue(f, value);
   const label = (
     <label htmlFor={id} className="text-sm font-semibold text-slate-900">
       {f.label}
@@ -137,6 +145,8 @@ function FieldInput({
             id={id}
             type={f.type === "number" ? "text" : (f.type ?? "text")}
             inputMode={f.type === "number" ? "decimal" : undefined}
+            aria-invalid={issue ? true : undefined}
+            aria-describedby={issue ? `${id}-issue` : undefined}
             value={value}
             placeholder={f.placeholder}
             onChange={(e) => onChange(e.target.value)}
@@ -149,7 +159,16 @@ function FieldInput({
           </span>
         )}
       </div>
-      {f.hint && <p className="mt-1 text-xs text-slate-500">{f.hint}</p>}
+      {issue ? (
+        <p
+          id={`${id}-issue`}
+          className="mt-1 text-xs font-medium text-rose-700"
+        >
+          {issue}
+        </p>
+      ) : (
+        f.hint && <p className="mt-1 text-xs text-slate-500">{f.hint}</p>
+      )}
     </div>
   );
 }
@@ -231,7 +250,7 @@ function Results({ out }: { out: Output }) {
   return (
     <div className="space-y-4" aria-live="polite">
       {out.stats && out.stats.length > 0 && (
-        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <dl className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3">
           {out.stats.map((s) => (
             <div
               key={s.label}
@@ -427,8 +446,15 @@ export function ToolRunner({
 
   const out = useMemo(() => {
     if (!engine) return null;
+    // Numbers that can't be used count as 0; the field shows why
+    const usable = Object.fromEntries(
+      engine.fields.map((f) => {
+        const v = values[f.id] ?? "";
+        return [f.id, numberIssue(f, v) ? "0" : v];
+      }),
+    );
     try {
-      return engine.run(values, seed);
+      return engine.run(usable, seed);
     } catch {
       return {
         error:

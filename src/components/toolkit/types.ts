@@ -26,6 +26,8 @@ export type Field = {
   // Takes the full width of the form
   wide?: boolean;
   step?: string;
+  // Number fields: allow values below 0 (like a shrinking growth rate)
+  negative?: boolean;
 };
 
 export type Stat = {
@@ -56,6 +58,15 @@ export type Engine = {
 };
 
 export type Registry = Record<string, Engine>;
+
+// What's wrong with a number field's value, if anything
+export function numberIssue(f: Field, value: string) {
+  if (f.type !== "number" || !value.trim()) return "";
+  const n = Number(value.replace(/[, ]/g, ""));
+  if (!Number.isFinite(n)) return "Enter a number, like 1200";
+  if (n < 0 && !f.negative) return "Can't be below 0";
+  return "";
+}
 
 // ─── Helpers for engines ─────────────────────────────────────
 

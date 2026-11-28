@@ -216,6 +216,13 @@ export const engines: Registry = {
       const make = () =>
         Array.from(rand(len), (x) => set[x % set.length]).join("");
       const bits = Math.round(len * Math.log2(set.length));
+      const asked = Number(v.length) || 20;
+      const note =
+        asked < 8
+          ? "Passwords here are at least 8 characters, so these are 8 long."
+          : asked > 128
+            ? "Passwords here are at most 128 characters, so these are 128 long."
+            : null;
       return {
         items: Array.from({ length: 5 }, () => ({ text: make() })),
         stats: [
@@ -232,6 +239,7 @@ export const engines: Registry = {
           },
         ],
         notes: [
+          ...(note ? [note] : []),
           "Made in your browser with a secure random generator; nothing is sent anywhere. Store passwords in a password manager.",
         ],
       };

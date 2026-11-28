@@ -528,7 +528,7 @@ export const engines: Registry = {
       const checks: [boolean, string][] = [
         [
           w.length >= 6 && w.length <= 12,
-          `${w.length} words (6–12 works best)`,
+          `${w.length} word${w.length === 1 ? "" : "s"} (6–12 works best)`,
         ],
         [h.length <= 70, `${h.length} characters (under 70 fits Google)`],
         [

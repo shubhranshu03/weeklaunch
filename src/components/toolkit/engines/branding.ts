@@ -295,16 +295,14 @@ export const engines: Registry = {
               : [h, h + 30, h - 30, h + 60];
       const palette = [
         { hex: toHex(rgb), label: "Primary" },
-        ...hues
-          .slice(1)
-          .map((x, i) => ({
-            hex: hsl(
-              x + jitter,
-              Math.min(90, s),
-              v.scheme === "mono" ? 20 + i * 25 : l,
-            ),
-            label: ["Secondary", "Accent", "Highlight"][i],
-          })),
+        ...hues.slice(1).map((x, i) => ({
+          hex: hsl(
+            x + jitter,
+            Math.min(90, s),
+            v.scheme === "mono" ? 20 + i * 25 : l,
+          ),
+          label: ["Secondary", "Accent", "Highlight"][i],
+        })),
         { hex: hsl(h, Math.min(20, s), 97), label: "Background" },
       ];
       const shades = [95, 85, 70, 55, 45, 35, 25, 15].map((L, i) => ({

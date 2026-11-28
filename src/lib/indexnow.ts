@@ -23,6 +23,12 @@ export const launchPaths = (slug: string) => [
   `/alternatives/${slug}`,
 ];
 
+const indexNowEndpoints = [
+  "https://api.indexnow.org/indexnow",
+  "https://www.bing.com/indexnow",
+  "https://yandex.com/indexnow",
+];
+
 // Sends pages to IndexNow. Only from the real site: never from localhost.
 export async function notifyIndexNow(paths: string[]) {
   let site: URL;
@@ -40,24 +46,34 @@ export async function notifyIndexNow(paths: string[]) {
     .map((p) => `${site.origin}${p}`)
     .slice(0, 10000);
   if (!urlList.length) return false;
-  try {
-    const res = await fetch("https://api.indexnow.org/indexnow", {
-      method: "POST",
-      headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({
-        host: site.host,
-        key: INDEXNOW_KEY,
-        keyLocation: `${site.origin}/${INDEXNOW_KEY}.txt`,
-        urlList,
-      }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) console.error(`IndexNow answered ${res.status}`);
-    return res.ok;
-  } catch (e) {
-    console.error("IndexNow didn't answer", e);
-    return false;
+  const body = JSON.stringify({
+    host: site.host,
+    key: INDEXNOW_KEY,
+    keyLocation: `${site.origin}/${INDEXNOW_KEY}.txt`,
+    urlList,
+  });
+  // Any one of these shares the pages with all the others. The shared
+  // address limits busy servers (ours share their outgoing addresses), so if
+  // it says "busy" we ask the search engines directly.
+  for (const endpoint of indexNowEndpoints) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "content-type": "application/json; charset=utf-8" },
+        body,
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) return true;
+      console.error(
+        `IndexNow (${new URL(endpoint).host}) answered ${res.status}`,
+      );
+      // Wrong key or addresses: another engine would say the same
+      if (res.status !== 429 && res.status < 500) return false;
+    } catch (e) {
+      console.error(`IndexNow (${new URL(endpoint).host}) didn't answer`, e);
+    }
   }
+  return false;
 }
 
 // After the response is sent, so visitors never wait for it

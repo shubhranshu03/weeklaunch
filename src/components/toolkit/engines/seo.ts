@@ -66,12 +66,16 @@ export const engines: Registry = {
           { label: "Paragraphs", value: int(paras) },
           {
             label: "Reading time",
-            value: `${Math.max(1, Math.round(w.length / 238))} min`,
+            value: w.length
+              ? `${Math.max(1, Math.round(w.length / 238))} min`
+              : "0 min",
             hint: "At 238 words a minute",
           },
           {
             label: "Speaking time",
-            value: `${Math.max(1, Math.round(w.length / 150))} min`,
+            value: w.length
+              ? `${Math.max(1, Math.round(w.length / 150))} min`
+              : "0 min",
           },
         ],
       };
