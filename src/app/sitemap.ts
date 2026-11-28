@@ -7,6 +7,7 @@ import { productCategories, type Product } from "@/lib/data";
 import { dayStart } from "@/lib/days";
 import { platformHref, platformPages } from "@/lib/platformPages";
 import { getAllProducts } from "@/lib/products";
+import { alternativesIndexable, compareIndexable } from "@/lib/quality";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
 import { toolCategories, tools, TOOLS_UPDATED } from "@/lib/tools";
 
@@ -115,24 +116,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: latest,
     },
     // Alternatives pages change when the product or one of its alternatives does
-    ...all.map((p) => ({
-      path: `/alternatives/${p.slug}`,
-      priority: 0.6,
-      changeFrequency: weekly,
-      lastModified: newest([p, ...alternativesTo(p, all)]),
-    })),
+    ...all
+      .filter((p) => alternativesIndexable(p, all))
+      .map((p) => ({
+        path: `/alternatives/${p.slug}`,
+        priority: 0.6,
+        changeFrequency: weekly,
+        lastModified: newest([p, ...alternativesTo(p, all)]),
+      })),
     {
       path: "/compare",
       priority: 0.6,
       changeFrequency: weekly,
       lastModified: latest,
     },
-    ...comparePairs(all).map(([a, b]) => ({
-      path: compareHref(a.slug, b.slug),
-      priority: 0.5,
-      changeFrequency: weekly,
-      lastModified: newest([a, b]),
-    })),
+    ...comparePairs(all)
+      .filter(([a, b]) => compareIndexable(a, b, all))
+      .map(([a, b]) => ({
+        path: compareHref(a.slug, b.slug),
+        priority: 0.5,
+        changeFrequency: weekly,
+        lastModified: newest([a, b]),
+      })),
     {
       path: "/blog",
       priority: 0.7,

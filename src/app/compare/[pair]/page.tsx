@@ -19,19 +19,24 @@ import { dealLabel } from "@/lib/deals";
 import { awardTitle, getHomeFeed, type Award } from "@/lib/feed";
 import { platformLabel, priceLabel } from "@/lib/platforms";
 import { getAllProducts } from "@/lib/products";
+import { compareIndexable, notIndexed } from "@/lib/quality";
 import { SITE_URL } from "@/lib/site";
+
 
 export async function generateMetadata({
   params,
 }: PageProps<"/compare/[pair]">): Promise<Metadata> {
-  const found = parseCompare((await params).pair, await getAllProducts());
+  const all = await getAllProducts();
+  const found = parseCompare((await params).pair, all);
   if (!found) return {};
   const [a, b] = found;
   return {
     title: `${a.name} vs ${b.name}: which should you use?`,
     description: `${a.name} vs ${b.name} side by side: what each does, platform, pricing, community upvotes and ratings on IndieShip.`,
     alternates: { canonical: compareHref(a.slug, b.slug) },
-    ...((a.sample || b.sample) && { robots: { index: false } }),
+    // Thin comparisons stay visible but out of search until both sides have
+    // a real description and a few alternatives
+    ...(!compareIndexable(a, b, all) && notIndexed),
   };
 }
 

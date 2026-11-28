@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CategoryView } from "@/components/CategoryView";
 import { Footer } from "@/components/Footer";
+import { GuideView } from "@/components/GuideView";
 import {
   BrowseShell,
   BrowseShellFallback,
@@ -16,7 +17,9 @@ import {
   platformPages,
 } from "@/lib/platformPages";
 import { getAllProducts } from "@/lib/products";
+import { platformGuides } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
+
 
 const introFor = (noun: string) =>
   `Discover new ${noun} launched by indie makers and startups. Compare them, read what the community says, and find the best ones, ranked by upvotes on IndieShip.`;
@@ -27,8 +30,9 @@ export async function generateMetadata({
   const p = platformBySlug((await params).slug);
   if (!p) return {};
   return {
-    title: `Best new ${p.noun} from indie makers`,
-    description: introFor(p.noun),
+    title:
+      platformGuides[p.id]?.title ?? `Best new ${p.noun} from indie makers`,
+    description: platformGuides[p.id]?.description ?? introFor(p.noun),
     alternates: { canonical: platformHref(p) },
   };
 }
@@ -68,7 +72,7 @@ async function Page({
       <BrowseShell>
         <CategoryView
           name={p.name}
-          intro={introFor(p.noun)}
+          intro={platformGuides[p.id]?.intro ?? introFor(p.noun)}
           noun={p.noun}
           parent={{ label: "Platforms", href: "/platforms" }}
           products={products}
@@ -83,6 +87,9 @@ async function Page({
             deals: products.filter((x) => x.deal).length,
           }}
         />
+        {platformGuides[p.id] && (
+          <GuideView guide={platformGuides[p.id]} name={p.name} />
+        )}
       </BrowseShell>
     </>
   );

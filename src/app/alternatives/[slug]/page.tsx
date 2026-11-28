@@ -16,18 +16,24 @@ import { categoryHref } from "@/lib/categories";
 import { compareHref } from "@/lib/compare";
 import { getHomeFeed } from "@/lib/feed";
 import { getAllProducts, getProduct } from "@/lib/products";
+import { alternativesIndexable, notIndexed } from "@/lib/quality";
 import { SITE_URL } from "@/lib/site";
+
 
 export async function generateMetadata({
   params,
 }: PageProps<"/alternatives/[slug]">): Promise<Metadata> {
-  const product = await getProduct((await params).slug);
+  const [product, all] = await Promise.all([
+    getProduct((await params).slug),
+    getAllProducts(),
+  ]);
   if (!product) return {};
   return {
     title: `Best ${product.name} alternatives`,
     description: `Looking for an alternative to ${product.name}? Compare similar ${product.tags[0] ?? ""} products launched by indie makers, ranked by the IndieShip community.`,
     alternates: { canonical: alternativesHref(product.slug) },
-    ...(product.sample && { robots: { index: false } }),
+    // Too few real alternatives yet: visible, but kept out of search
+    ...(!alternativesIndexable(product, all) && notIndexed),
   };
 }
 
