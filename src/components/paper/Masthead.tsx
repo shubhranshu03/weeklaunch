@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { categoryHref } from "@/lib/categories";
 import { productCategories } from "@/lib/data";
-import { toolHref, tools } from "@/lib/tools";
+import { toolCategories, tools, toolsIn } from "@/lib/tools";
 import { useAuth } from "@/lib/useAuth";
 import { LogoMark } from "../Logo";
 import { EditionToggle } from "./EditionToggle";
@@ -110,6 +111,20 @@ function MastheadView({ pathname }: { pathname: string | null }) {
   const [open, setOpen] = useState(false);
   const next = encodeURIComponent(pathname ?? "/");
 
+  // While the phone menu is open the page behind it doesn't scroll, and
+  // Escape closes it
+  useEffect(() => {
+    if (!open) return;
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = before;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-card/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full items-center gap-3 px-4 min-[1440px]:max-w-[min(1248px,calc(100vw-424px))] min-[1440px]:px-0">
@@ -189,11 +204,21 @@ function MastheadView({ pathname }: { pathname: string | null }) {
           </Dropdown>
           <Dropdown label="Grow" width="w-[300px]">
             <p className={menuHead}>Free tools</p>
-            {tools.map((t) => (
-              <Link key={t.slug} href={toolHref(t)} className={menuLink}>
-                {t.name}
+            {toolCategories.map((c) => (
+              <Link
+                key={c.id}
+                href={`/tools/category/${c.id}`}
+                className={`${menuLink} justify-between`}
+              >
+                {c.name}
+                <span className="text-xs text-slate-400">
+                  {toolsIn(c.id).length}
+                </span>
               </Link>
             ))}
+            <Link href="/tools" className={`${menuLink} font-semibold`}>
+              All {tools.length} free tools
+            </Link>
             <p className={`${menuHead} mt-3`}>Services</p>
             <Link href="/directory-submission" className={menuLink}>
               Submit to 100+ directories
@@ -282,86 +307,122 @@ function MastheadView({ pathname }: { pathname: string | null }) {
         </div>
       </div>
 
-      {open && (
-        <div className="fixed inset-0 z-50 2xl:hidden">
+      {open &&
+        createPortal(
           <div
-            className="absolute inset-0 bg-slate-950/40"
-            onClick={() => setOpen(false)}
-          />
-          <div
-            onClick={(e) => {
-              if ((e.target as HTMLElement).closest("a")) setOpen(false);
-            }}
-            className="absolute inset-y-0 left-0 w-[290px] max-w-[85vw] overflow-y-auto bg-white p-5 shadow-xl"
+            className="fixed inset-0 z-50 xl:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
           >
-            <div className="mb-4 flex items-center justify-between">
-              <span className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                <LogoMark className="size-7" />
-                IndieShip
-              </span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="flex size-9 items-center justify-center rounded-lg hover:bg-slate-100"
-                aria-label="Close menu"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-            <form action="/products" role="search" className="mb-3 lg:hidden">
-              <label htmlFor="menu-search" className="sr-only">
-                Search products
-              </label>
-              <input
-                id="menu-search"
-                name="q"
-                placeholder="Search products…"
-                className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-brand-400"
-              />
-            </form>
-            <Link href="/" className={menuLink}>
-              Today
-            </Link>
-            <Link href="/products" className={menuLink}>
-              All products
-            </Link>
-            {links.map((l) => (
-              <Link key={l.href} href={l.href} className={menuLink}>
-                {l.label}
+            <div
+              className="absolute inset-0 bg-slate-950/40"
+              onClick={() => setOpen(false)}
+            />
+            <div
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest("a")) setOpen(false);
+              }}
+              className="absolute inset-y-0 left-0 w-[290px] max-w-[85vw] overflow-y-auto bg-white p-5 shadow-xl"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <span className="flex items-center gap-2 text-lg font-bold text-slate-900">
+                  <LogoMark className="size-7" />
+                  IndieShip
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="flex size-9 items-center justify-center rounded-lg hover:bg-slate-100"
+                  aria-label="Close menu"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
+              {!user && (
+                <div className="mb-4 grid grid-cols-2 gap-2">
+                  <Link
+                    href={`/signin?next=${next}`}
+                    className="flex h-10 items-center justify-center rounded-lg border border-slate-300 text-sm font-semibold text-slate-900"
+                  >
+                    Log in
+                  </Link>
+                  <Link
+                    href={`/signin?next=${next}`}
+                    className="flex h-10 items-center justify-center rounded-lg bg-slate-900 text-sm font-semibold text-white"
+                  >
+                    Sign up
+                  </Link>
+                </div>
+              )}
+              <form action="/products" role="search" className="mb-3 lg:hidden">
+                <label htmlFor="menu-search" className="sr-only">
+                  Search products
+                </label>
+                <input
+                  id="menu-search"
+                  name="q"
+                  placeholder="Search products…"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-brand-400"
+                />
+              </form>
+              <Link href="/" className={menuLink}>
+                Today
               </Link>
-            ))}
-            <Link href="/directory-submission" className={menuLink}>
-              Directory submission
-            </Link>
-            <Link href="/tools" className={menuLink}>
-              Free tools
-            </Link>
-            <p className={`${menuHead} mt-4`}>Platforms</p>
-            {browsePlatforms.map((p) => (
-              <Link key={p.id} href={p.href} className={menuLink}>
-                <p.icon className="size-4 text-slate-400" />
-                {p.label}
+              <Link href="/products" className={menuLink}>
+                All products
               </Link>
-            ))}
-            <p className={`${menuHead} mt-4`}>Categories</p>
-            {productCategories.map((c) => (
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} className={menuLink}>
+                  {l.label}
+                </Link>
+              ))}
+              <Link href="/directory-submission" className={menuLink}>
+                Directory submission
+              </Link>
+              <Link href="/tools" className={menuLink}>
+                Free tools
+              </Link>
+              <Link href="/pricing#ads" className={menuLink}>
+                Advertise
+              </Link>
               <Link
-                key={c.name}
-                href={categoryHref(c.name)}
-                className={menuLink}
+                href="/submit"
+                className="mt-1 flex items-center gap-2 rounded-lg bg-brand-50 px-2 py-1.5 text-sm font-semibold text-brand-700 hover:bg-brand-100"
               >
-                {c.name}
+                Launch your product
               </Link>
-            ))}
-            <p className={`${menuHead} mt-4`}>Account</p>
-            {account.map((a) => (
-              <Link key={a.href} href={a.href} className={menuLink}>
-                {a.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
+              <p className={`${menuHead} mt-4`}>Platforms</p>
+              {browsePlatforms.map((p) => (
+                <Link key={p.id} href={p.href} className={menuLink}>
+                  <p.icon className="size-4 text-slate-400" />
+                  {p.label}
+                </Link>
+              ))}
+              <p className={`${menuHead} mt-4`}>Categories</p>
+              {productCategories.map((c) => (
+                <Link
+                  key={c.name}
+                  href={categoryHref(c.name)}
+                  className={menuLink}
+                >
+                  {c.name}
+                </Link>
+              ))}
+              {user && (
+                <>
+                  <p className={`${menuHead} mt-4`}>Account</p>
+                  {account.map((a) => (
+                    <Link key={a.href} href={a.href} className={menuLink}>
+                      {a.label}
+                    </Link>
+                  ))}
+                </>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
     </header>
   );
 }
