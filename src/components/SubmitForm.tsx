@@ -37,7 +37,9 @@ import { autofillFromSite, type AutofillFields } from "@/lib/actions/autofill";
 import { createLaunch } from "@/lib/actions/launches";
 import {
   BOOST_PRICE,
+  LAUNCH_OFFER,
   PREMIUM_CAPACITY,
+  PREMIUM_PAY,
   PREMIUM_PRICE,
   productCategories,
 } from "@/lib/data";
@@ -53,7 +55,6 @@ import {
   type Deal,
 } from "@/lib/deals";
 import { AdvertiseOptions } from "./AdvertiseOptions";
-import { AiAssistant } from "./AiAssistant";
 import { DealFields } from "./DealFields";
 import { BadgeStep } from "./BadgeStep";
 import { PlatformFields, platformIncomplete } from "./PlatformFields";
@@ -383,7 +384,6 @@ export function SubmitForm({
   siteUrl,
   initialUrl = "",
   growthPayable = [],
-  aiReady = false,
 }: {
   // The days a Premium launch can pick (today and the next 30)
   upcoming: Day[];
@@ -402,8 +402,6 @@ export function SubmitForm({
   initialUrl?: string;
   // Promotion services that can be paid by card (they have a Dodo product)
   growthPayable?: string[];
-  // The AI launch assistant is set up (an Anthropic API key is present)
-  aiReady?: boolean;
 }) {
   const freeWeek = freeWeekInfo.number;
   // Every day a launch can land on, including a free day further out
@@ -648,7 +646,7 @@ export function SubmitForm({
     (w, i) => allWeeksOpen || i < 14 || w.number === form.day,
   );
   const total =
-    (form.plan === "premium" ? PREMIUM_PRICE : 0) + (boost ? BOOST_PRICE : 0);
+    (form.plan === "premium" ? PREMIUM_PAY : 0) + (boost ? BOOST_PRICE : 0);
 
   if (done && form.plan === "free") {
     return (
@@ -986,19 +984,6 @@ export function SubmitForm({
                       />
                     </Field>
                     <DescriptionStrength text={form.description} />
-                    {aiReady && (
-                      <AiAssistant
-                        details={{
-                          name: form.name,
-                          website: form.website,
-                          tagline: form.tagline,
-                          description: form.description,
-                          categories: form.categories,
-                        }}
-                        onTagline={(t) => set("tagline", t)}
-                        onDescription={(d) => set("description", d)}
-                      />
-                    )}
                     <div>
                       <Field
                         label="Website"
@@ -1286,13 +1271,24 @@ export function SubmitForm({
                               </span>
                             </span>
                             <span className="mt-3 flex items-baseline gap-1">
+                              {premium && LAUNCH_OFFER && (
+                                <span className="mr-1 text-lg font-semibold text-slate-400 line-through">
+                                  ${PREMIUM_PRICE}
+                                </span>
+                              )}
                               <span className="text-3xl font-bold tracking-tight text-slate-900">
-                                ${p.price}
+                                ${premium ? PREMIUM_PAY : p.price}
                               </span>
                               <span className="text-xs text-slate-500">
                                 {premium ? "one-time" : "forever"}
                               </span>
                             </span>
+                            {premium && LAUNCH_OFFER && (
+                              <span className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">
+                                <Check className="size-3" strokeWidth={3} />
+                                Launch offer: code {LAUNCH_OFFER.code} applied
+                              </span>
+                            )}
                             <span className="mt-3 block space-y-1.5 border-t border-slate-200/70 pt-3">
                               {p.features.map(([text, yes]) => (
                                 <span
@@ -1330,7 +1326,7 @@ export function SubmitForm({
                     {freeUsed && (
                       <p className="mt-2 text-xs font-medium text-slate-700">
                         Your free product is used. Launch this one with Premium
-                        for ${PREMIUM_PRICE}.
+                        for ${PREMIUM_PAY}.
                       </p>
                     )}
                   </div>
@@ -1495,7 +1491,7 @@ export function SubmitForm({
                     [
                       "Plan",
                       form.plan === "premium"
-                        ? "Premium launch · $29"
+                        ? `Premium launch · $${PREMIUM_PAY}`
                         : "Free launch",
                     ],
                     ["Launch day", week.label],
@@ -1530,6 +1526,16 @@ export function SubmitForm({
                         ${form.plan === "premium" ? PREMIUM_PRICE : 0}
                       </span>
                     </li>
+                    {form.plan === "premium" && LAUNCH_OFFER && (
+                      <li className="flex justify-between gap-3">
+                        <span className="text-emerald-700">
+                          Launch offer · code {LAUNCH_OFFER.code}
+                        </span>
+                        <span className="font-medium tabular-nums text-emerald-700">
+                          −${PREMIUM_PRICE - PREMIUM_PAY}
+                        </span>
+                      </li>
+                    )}
                     {boost && (
                       <li className="flex justify-between gap-3">
                         <span className="text-slate-600">

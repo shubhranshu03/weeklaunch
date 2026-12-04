@@ -15,7 +15,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { launchStats } from "@/lib/analytics";
 import { requireUser } from "@/lib/auth";
 import { dayLabel, dayNumber } from "@/lib/days";
-import { PREMIUM_PRICE } from "@/lib/data";
+import { PREMIUM_PAY } from "@/lib/data";
 import { PayButton } from "@/components/PayButton";
 import { db } from "@/lib/db";
 
@@ -299,7 +299,7 @@ function Locked({
                 className="mx-auto mt-4 flex h-10 items-center gap-1.5 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-700"
               >
                 <Crown className="size-4" />
-                Upgrade {name} for ${PREMIUM_PRICE}
+                Upgrade {name} for ${PREMIUM_PAY}
               </PayButton>
             ) : (
               <>

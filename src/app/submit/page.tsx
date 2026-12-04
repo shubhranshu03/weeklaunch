@@ -120,7 +120,6 @@ async function Step({ searchParams }: { searchParams: Search }) {
           freeUsed={await freeLaunchUsed(user.id)}
           siteUrl={SITE_URL}
           initialUrl={url}
-          aiReady={Boolean(process.env.ANTHROPIC_API_KEY)}
           growthPayable={
             process.env.DODO_PAYMENTS_API_KEY
               ? Object.entries(growthProductIds())

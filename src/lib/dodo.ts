@@ -1,6 +1,6 @@
 import "server-only";
 import DodoPayments from "dodopayments";
-import { BOOST_PRICE, PREMIUM_PRICE } from "./data";
+import { BOOST_PRICE, LAUNCH_OFFER, PREMIUM_PAY } from "./data";
 import { db } from "@/lib/db";
 import { SITE_URL } from "./site";
 
@@ -50,13 +50,13 @@ export async function createCheckout({
       premium,
       boost,
       amount_cents:
-        ((premium ? PREMIUM_PRICE : 0) + (boost ? BOOST_PRICE : 0)) * 100,
+        ((premium ? PREMIUM_PAY : 0) + (boost ? BOOST_PRICE : 0)) * 100,
     })
     .select("id")
     .single();
   if (error || !payment) throw new Error("Could not start the payment");
 
-  const session = await dodo().checkoutSessions.create({
+  const params = {
     product_cart: cart,
     customer: { email: user.email, name: user.name || user.email },
     // Checks the payment with Dodo, marks the launch paid, then shows My launches
@@ -66,7 +66,20 @@ export async function createCheckout({
       product_id: productId,
       product_name: productName.slice(0, 40),
     },
-  });
+  };
+  // The launch offer's code is already applied when the checkout opens. If Dodo
+  // turns it down (ended, used up), the checkout still opens at the full price.
+  const session = await (premium && LAUNCH_OFFER
+    ? dodo()
+        .checkoutSessions.create({
+          ...params,
+          discount_codes: [LAUNCH_OFFER.code],
+        })
+        .catch((e) => {
+          console.error("Launch offer code not applied:", e);
+          return dodo().checkoutSessions.create(params);
+        })
+    : dodo().checkoutSessions.create(params));
 
   await admin
     .from("payments")

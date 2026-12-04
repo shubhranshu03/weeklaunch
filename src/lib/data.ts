@@ -45,6 +45,15 @@ export type LaunchStatus =
 
 // Pricing, in US dollars
 export const PREMIUM_PRICE = 29;
+// Launch offer: Premium for less with a Dodo discount code. The code is set up in
+// Dodo (Sales → Discounts) and only works on the Premium product; checkout
+// applies it for the buyer. Set to null to end the offer.
+export const LAUNCH_OFFER: { code: string; price: number } | null = {
+  code: "LAUNCH19",
+  price: 19,
+};
+// What a Premium launch costs today
+export const PREMIUM_PAY = LAUNCH_OFFER?.price ?? PREMIUM_PRICE;
 export const BOOST_PRICE = 19;
 // Launches allowed in one day, free and Premium together
 export const DAY_CAPACITY = 10;
@@ -64,4 +73,8 @@ export const productCategories = [
   { name: "Analytics", blurb: "Understand your numbers" },
   { name: "Finance", blurb: "Money, budgets and subscriptions" },
   { name: "Social Media", blurb: "Post, schedule and engage" },
+  { name: "No-Code", blurb: "Build sites, apps and automations without code" },
+  { name: "E-commerce", blurb: "Run and grow your online store" },
+  { name: "Education", blurb: "Learn, teach and study better" },
+  { name: "Health & Fitness", blurb: "Habits, workouts, sleep and wellbeing" },
 ];

@@ -22,7 +22,7 @@ const tools = [
         category: {
           type: "string",
           description:
-            "AI, Productivity, DevTool, Design, Marketing, Analytics, Finance or Social Media",
+            "AI, Productivity, DevTool, Design, Marketing, Analytics, Finance, Social Media, No-Code, E-commerce, Education or Health & Fitness",
         },
         platform: {
           type: "string",

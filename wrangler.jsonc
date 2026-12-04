@@ -4,6 +4,13 @@
   "name": "weeklaunch",
   "compatibility_date": "2026-11-20",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // indieship.app is the site; www redirects to it (see src/proxy.ts)
+  // Keep the old address answering: payment webhooks may still point at it
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "indieship.app", "custom_domain": true },
+    { "pattern": "www.indieship.app", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

@@ -33,7 +33,7 @@ import { isAdmin, requireUser } from "@/lib/auth";
 import { getDirectoryPackage } from "@/lib/directories";
 import { SITE_URL } from "@/lib/site";
 import { db } from "@/lib/db";
-import { PREMIUM_PRICE, type LaunchStatus, type Product } from "@/lib/data";
+import { PREMIUM_PAY, type LaunchStatus, type Product } from "@/lib/data";
 import { getCurrentDay, getMakerLaunches } from "@/lib/products";
 import { dayLabel } from "@/lib/days";
 
@@ -474,7 +474,7 @@ async function Launches({
               Upgrade {upgrade.product.name} to Premium
             </span>
             <span className="block text-sm text-white/75">
-              Go live today and get featured for 7 days for ${PREMIUM_PRICE}.
+              Go live today and get featured for 7 days for ${PREMIUM_PAY}.
             </span>
           </span>
           <PayButton

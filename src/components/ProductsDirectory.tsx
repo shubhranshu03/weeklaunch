@@ -5,13 +5,17 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   BarChart3,
+  Blocks,
   Code,
+  GraduationCap,
+  HeartPulse,
   LayoutGrid,
   Megaphone,
   MessageCircle,
   Palette,
   Search,
   SearchX,
+  ShoppingCart,
   Sparkles,
   Wallet,
   Zap,
@@ -34,6 +38,10 @@ const icons: Record<string, { icon: LucideIcon; tint: string }> = {
     icon: MessageCircle,
     tint: "bg-indigo-100 text-indigo-700",
   },
+  "No-Code": { icon: Blocks, tint: "bg-cyan-100 text-cyan-700" },
+  "E-commerce": { icon: ShoppingCart, tint: "bg-lime-100 text-lime-800" },
+  Education: { icon: GraduationCap, tint: "bg-yellow-100 text-yellow-800" },
+  "Health & Fitness": { icon: HeartPulse, tint: "bg-rose-100 text-rose-700" },
 };
 
 // Every product is listed once, under its main (first) category

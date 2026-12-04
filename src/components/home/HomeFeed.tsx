@@ -91,7 +91,11 @@ export function HomeFeed({ feed }: { feed: Feed }) {
             <section key={s.title} className="space-y-8">
               <div>
                 <SectionHeading
-                  title={`${s.title} top ${s.products.length}`}
+                  title={
+                    s.ranked && !s.title.startsWith("Top")
+                      ? `${s.title} top ${s.products.length}`
+                      : s.title
+                  }
                   hint={s.hint}
                 />
                 <ol className="mt-4 space-y-3">
@@ -99,7 +103,7 @@ export function HomeFeed({ feed }: { feed: Feed }) {
                     <LaunchRow
                       key={p.slug}
                       product={p}
-                      rank={p.upvotes > 0 ? i + 1 : null}
+                      rank={s.ranked && p.upvotes > 0 ? i + 1 : null}
                       award={award(p.slug)}
                       featured={isFeatured(p)}
                       trending={hot.has(p.slug)}
@@ -119,7 +123,7 @@ export function HomeFeed({ feed }: { feed: Feed }) {
               hint={`${feed.todayLabel} · ${feed.launches.length} launched`}
             />
             {feed.launches.length === 0 ? (
-              <NoLaunches />
+              <QuietToday />
             ) : (
               <ol className="mt-4 space-y-3">
                 {feed.launches.map((p) => (
@@ -157,10 +161,7 @@ export function HomeFeed({ feed }: { feed: Feed }) {
 
       {tab === "trending" && (
         <section className="mt-6">
-          <SectionHeading
-            title="Trending"
-            hint="Most upvoted launches of the last 7 days"
-          />
+          <SectionHeading title="Trending" hint={feed.trendingHint} />
           {feed.trending.length === 0 ? (
             <NoLaunches />
           ) : (
@@ -240,6 +241,27 @@ function SectionHeading({ title, hint }: { title: string; hint: string }) {
       <span className="truncate text-xs font-medium text-slate-500">
         {hint}
       </span>
+    </div>
+  );
+}
+
+// No launches yet today, under lists that are already full: a short note
+function QuietToday() {
+  return (
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-4">
+      <p className="text-sm text-slate-600">
+        <span className="font-semibold text-slate-900">
+          Today&apos;s launches are on their way.
+        </span>{" "}
+        Launch days start at midnight UTC, and Premium launches go live right
+        away.
+      </p>
+      <Link
+        href="/submit"
+        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-brand-500 px-3.5 text-sm font-semibold text-white hover:bg-brand-600"
+      >
+        Launch yours <ArrowRight className="size-4" />
+      </Link>
     </div>
   );
 }

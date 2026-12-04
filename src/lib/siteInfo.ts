@@ -111,6 +111,22 @@ const categoryWords: [string, RegExp][] = [
     /\b(social media|instagram|tiktok|twitter|linkedin|schedul\w+ posts?|followers|creators?)\b/i,
   ],
   [
+    "No-Code",
+    /\b(no-?code|low-?code|without (writing )?code|drag[- ]and[- ]drop|(website|site|app) builders?|visual builder)\b/i,
+  ],
+  [
+    "E-commerce",
+    /\b(e-?commerce|online stores?|storefronts?|shopping carts?|checkout|dropshipping|merchants?|sell(ing)? online|product catalogs?)\b/i,
+  ],
+  [
+    "Education",
+    /\b(education|courses?|students?|teachers?|tutor\w*|lessons?|quiz\w*|flashcards?|classrooms?|learn (to|how)|study)\b/i,
+  ],
+  [
+    "Health & Fitness",
+    /\b(health|fitness|workouts?|exercise|sleep|meditat\w+|mental health|nutrition|calories|wellness|habit tracker)\b/i,
+  ],
+  [
     "Productivity",
     /\b(productivity|tasks?|to-?do|notes?|calendar|focus|workflow|automat\w+|organi[sz]e|teams?)\b/i,
   ],

@@ -1,9 +1,11 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { connection } from "next/server";
+import { after, connection } from "next/server";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { db } from "./db";
+import { emailConfigured, sendEmail } from "./email";
+import { welcomeEmail } from "./emails/welcome";
 import { createProfile } from "./profiles";
 import { supabaseConfigured } from "./supabase/env";
 import { supabaseServer } from "./supabase/server";
@@ -60,6 +62,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     });
     profile = await findProfile();
     if (!profile) return null;
+    sendWelcomeLater(live.user.email ?? "", profile);
   }
 
   // A banned account works like a signed-out visitor
@@ -67,6 +70,27 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
   return { id: claims.sub, email: claims.email ?? "", profile };
 });
+
+// A new maker gets a welcome email 5 minutes after their first sign-in.
+// Resend holds it until then; the key makes sure it's sent once per account.
+const WELCOME_DELAY_MS = 5 * 60_000;
+
+function sendWelcomeLater(email: string, profile: Profile) {
+  if (!email || !emailConfigured()) return;
+  // After the page is sent, so signing in never waits on email
+  after(async () => {
+    try {
+      await sendEmail({
+        to: email,
+        ...welcomeEmail(profile.name),
+        sendAt: new Date(Date.now() + WELCOME_DELAY_MS),
+        idempotencyKey: `welcome-${profile.id}`,
+      });
+    } catch (e) {
+      console.error("Welcome email failed:", e);
+    }
+  });
+}
 
 // For pages and actions that need an account
 export async function requireUser(next: string) {

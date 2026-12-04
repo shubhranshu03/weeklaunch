@@ -1,9 +1,9 @@
 import "server-only";
-import { PREMIUM_PRICE } from "./data";
+import { PREMIUM_PAY } from "./data";
 import { db } from "@/lib/db";
 import { dayNumber } from "./days";
 
-export const FREE_USED = `You've used your one free product. Choose Premium ($${PREMIUM_PRICE}) to launch another, and every product after it is free to list.`;
+export const FREE_USED = `You've used your one free product. Choose Premium ($${PREMIUM_PAY}) to launch another, and every product after it is free to list.`;
 
 async function activeLaunches(userId: string, exceptId?: string) {
   const { data, error } = await db()

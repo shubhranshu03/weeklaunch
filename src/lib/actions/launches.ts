@@ -200,6 +200,8 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
     status: paid ? "pending_payment" : "pending_review",
     launch_year: week.year,
     launch_day: week.number,
+    // The table still requires the old week number; it follows from the day
+    launch_week: Math.floor((week.number - 1) / 7) + 1,
   };
   const insert = (r: typeof row) =>
     db().from("products").insert(r).select("id").single();
@@ -210,8 +212,10 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
       ...row,
       ...dealColumnsOff,
     }));
-  if (error || !product)
+  if (error || !product) {
+    console.error("Launch not saved:", error);
     return { ok: false, error: "Couldn't save your launch. Please try again." };
+  }
 
   // Check again now it's saved, so requests sent at the same moment can't both
   // get through. If this check fails, the launch mustn't stay either.

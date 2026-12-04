@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LAUNCH_OFFER, PREMIUM_PAY, PREMIUM_PRICE } from "@/lib/data";
 import {
   ArrowRight,
   Check,
@@ -30,7 +31,7 @@ const launchPlans = [
   },
   {
     name: "Premium launch",
-    price: "$29",
+    price: `$${PREMIUM_PAY}`,
     period: "one-time",
     blurb: "Go live today and be featured for a week.",
     icon: Crown,
@@ -86,7 +87,7 @@ const adPlans = [
 export const faqs = [
   {
     q: "Is the free launch really free?",
-    a: "Yes, for one product per account. Every product after that needs Premium ($29). You get a launch day, your own product page, upvotes, comments and reviews, with no card needed. Free launches join a queue, so your day is usually about a week out.",
+    a: `Yes, for one product per account. Every product after that needs Premium ($${PREMIUM_PAY}). You get a launch day, your own product page, upvotes, comments and reviews, with no card needed. Free launches join a queue, so your day is usually about a week out.`,
   },
   {
     q: "What's the difference between Free and Premium?",
@@ -110,7 +111,7 @@ export const faqs = [
   },
   {
     q: "Can I upgrade from Free to Premium later?",
-    a: "Yes, any time before your launch day. You only pay the $29 Premium price and keep everything you've already set up.",
+    a: `Yes, any time before your launch day. You only pay the $${PREMIUM_PAY} Premium price and keep everything you've already set up.`,
   },
   {
     q: "Can I launch the same product again?",
@@ -237,6 +238,11 @@ export function Pricing() {
               {p.blurb}
             </p>
             <p className="mt-5 flex items-baseline gap-1.5">
+              {p.featured && LAUNCH_OFFER && (
+                <span className="text-xl font-semibold text-white/60 line-through">
+                  ${PREMIUM_PRICE}
+                </span>
+              )}
               <span className="text-4xl font-bold tracking-tight">
                 {p.price}
               </span>
@@ -246,6 +252,11 @@ export function Pricing() {
                 {p.period}
               </span>
             </p>
+            {p.featured && LAUNCH_OFFER && (
+              <p className="mt-2 w-fit rounded-lg bg-amber-300 px-2 py-1 text-xs font-bold text-slate-900">
+                Launch offer: code {LAUNCH_OFFER.code}, applied at checkout
+              </p>
+            )}
             <ul className="mt-5 flex-1 space-y-2.5">
               {p.features.map((f) => (
                 <Feature key={f} light={p.featured}>

@@ -6,6 +6,7 @@ import {
   SUPABASE_URL,
   supabaseConfigured,
 } from "./lib/supabase/env";
+import { SITE_URL } from "./lib/site";
 
 // Pages that need an account; signed-out visitors go to sign-in first
 const privatePaths = ["/dashboard", "/profile", "/settings", "/admin"];
@@ -21,8 +22,23 @@ function toSignIn(request: NextRequest) {
   return NextResponse.redirect(url);
 }
 
+// The one public address: www and the old workers.dev address move there
+const canonicalHost = new URL(SITE_URL).host;
+
+function toCanonical(request: NextRequest) {
+  const host = request.headers.get("host") ?? request.nextUrl.host;
+  if (host === canonicalHost) return null;
+  if (!host.startsWith("www.") && !host.endsWith(".workers.dev")) return null;
+  // Only page visits; anything that posts data keeps working where it is
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const { pathname, search } = request.nextUrl;
+  return NextResponse.redirect(`${SITE_URL}${pathname}${search}`, 301);
+}
+
 // Keeps the Supabase session fresh and guards the account pages
 export async function proxy(request: NextRequest) {
+  const moved = toCanonical(request);
+  if (moved) return moved;
   if (!supabaseConfigured) return NextResponse.next();
 
   // Signed-out visitors have no session to refresh: no call to Supabase at all

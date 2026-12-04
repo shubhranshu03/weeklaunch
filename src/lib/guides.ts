@@ -389,6 +389,202 @@ export const categoryGuides: Record<string, Guide> = {
       },
     ],
   },
+  "No-Code": {
+    title: "Best no-code tools from indie makers (2026)",
+    description:
+      "New no-code and low-code tools from indie makers: website, app and automation builders, forms and databases, ranked by community upvotes and reviews.",
+    intro:
+      "Website builders, app builders, automations, forms and databases you can use without writing code, from independent makers.",
+    sections: [
+      {
+        h: "How to choose a no-code tool",
+        list: [
+          "Start small: build one real page, form or automation during the free trial.",
+          "Check the limits: records, runs, pages or users per plan. That's where costs grow.",
+          "Make sure you can export your data, and your site or app, if you outgrow the tool.",
+          "Look for a custom domain, SEO settings and fast pages if it's for your website.",
+          "See how it connects to the tools you already use.",
+        ],
+      },
+      {
+        h: "Launch faster without code",
+        p: [
+          "Many makers launch their first product with no-code tools, then rebuild later only if they need to. Plan your launch with the [launch checklist](/tools/launch-checklist), write your page title with the [meta tag generator](/tools/meta-tag-generator), then [launch on IndieShip](/submit).",
+        ],
+      },
+      {
+        h: "Built something with no-code?",
+        p: [
+          "Launches made with no-code tools are welcome. Your product page, upvotes and backlink work the same as any other launch.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is a no-code tool?",
+        a: "Software that lets you build websites, apps, forms or automations with visual editors instead of writing code.",
+      },
+      {
+        q: "What's the difference between no-code and low-code?",
+        a: "No-code tools need no programming at all. Low-code tools are mostly visual but let developers add code for custom parts.",
+      },
+      {
+        q: "Can I launch a real business on no-code?",
+        a: "Yes. Many products start that way. Check each tool's limits and pricing as you grow, and make sure you can export your data.",
+      },
+      {
+        q: "How do I list my no-code tool?",
+        a: "[Submit it for free](/submit) and pick No-Code as a category.",
+      },
+    ],
+  },
+  "E-commerce": {
+    title: "Best e-commerce tools from indie makers (2026)",
+    description:
+      "New e-commerce tools from indie makers: store builders, checkout, inventory, shipping, reviews and marketing apps for online sellers, ranked by the community.",
+    intro:
+      "Store builders, checkout, inventory, shipping, reviews and marketing tools for online sellers, from independent makers.",
+    sections: [
+      {
+        h: "What online sellers should check",
+        list: [
+          "Does it work with your store platform and payment provider?",
+          "Fees: monthly price, plus any cut of each sale.",
+          "Will it slow down your store? Speed affects sales and SEO.",
+          "Support when something breaks during a busy sale.",
+          "How it handles taxes, currencies and shipping for your countries.",
+        ],
+      },
+      {
+        h: "Know your numbers",
+        p: [
+          "Check your margins with the [profit margin calculator](/tools/profit-margin-calculator), payment costs with the [payment fee calculator](/tools/payment-fee-calculator), sale prices with the [discount calculator](/tools/discount-calculator) and campaign results with the [ROI calculator](/tools/roi-calculator).",
+        ],
+      },
+      {
+        h: "Launching a tool for sellers?",
+        p: [
+          "Show a real store using it, and say which platforms you support. Offer a launch discount: it shows on your launch and on the [deals page](/deals). Then [launch on IndieShip](/submit).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What are the best e-commerce tools for small stores?",
+        a: "Ones that save you time or raise sales without slowing your store. Sort this page by Top rated to see what other sellers like.",
+      },
+      {
+        q: "Do these tools work with my store platform?",
+        a: "Each product page says what it works with. Check the maker's website for the full list of integrations.",
+      },
+      {
+        q: "Are there free e-commerce tools?",
+        a: "Many launches have free plans or trials, and IndieShip's [calculators](/tools/category/calculators) are free.",
+      },
+      {
+        q: "How do I launch my e-commerce tool?",
+        a: "[Submit it for free](/submit) and pick E-commerce as a category.",
+      },
+    ],
+  },
+  Education: {
+    title: "Best education and learning apps from indie makers (2026)",
+    description:
+      "New education apps from indie makers: courses, language learning, study tools, flashcards, tutoring and teaching tools, ranked by community upvotes.",
+    intro:
+      "Courses, language learning, study tools, flashcards, tutoring and classroom tools from independent makers.",
+    sections: [
+      {
+        h: "Choosing a learning app",
+        list: [
+          "Is it built for your level and goal: a beginner, an exam, a new skill?",
+          "Does it help you practise, not just watch or read?",
+          "Can you track progress and pick up where you left off?",
+          "For schools: privacy rules for student data, and simple sign-in for classes.",
+          "Try the free version for a week before paying.",
+        ],
+      },
+      {
+        h: "Small teams, focused learning",
+        p: [
+          "Many education apps here are built by teachers, students or self-taught makers who solved their own learning problem. Read the maker's comment on each launch to see who it's made for.",
+        ],
+      },
+      {
+        h: "Launching an education product?",
+        p: [
+          "Show a real lesson or study session in your screenshots, and say who it's for (age, level, subject). Write a clear one-liner with the [tagline generator](/tools/tagline-generator), then [launch on IndieShip](/submit).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What are the best learning apps for adults?",
+        a: "Ones that fit your goal and give you regular practice. Sort this page by Top rated and read the reviews from other learners.",
+      },
+      {
+        q: "Are there free education apps here?",
+        a: "Yes, many have free plans or free lessons. Check each product's price.",
+      },
+      {
+        q: "Are these apps safe for children?",
+        a: "Check each app's privacy policy and age rating. Apps for children should say clearly how they handle data.",
+      },
+      {
+        q: "How do I launch my education app?",
+        a: "[Submit it for free](/submit) and pick Education as a category.",
+      },
+    ],
+  },
+  "Health & Fitness": {
+    title: "Best health and fitness apps from indie makers (2026)",
+    description:
+      "New health and fitness apps from indie makers: workouts, habits, sleep, meditation, nutrition and mental health, ranked by community upvotes and reviews.",
+    intro:
+      "Workout, habit, sleep, meditation, nutrition and wellbeing apps from independent makers.",
+    sections: [
+      {
+        h: "Choosing a health or fitness app",
+        list: [
+          "Pick one goal: move more, sleep better, eat better, or build a habit.",
+          "Check where your health data goes, and whether you can delete it.",
+          "Does it work with your phone's health app or your watch?",
+          "Simple daily use beats lots of features you won't open.",
+          "Look for a free trial before a yearly plan.",
+        ],
+      },
+      {
+        h: "A note on health advice",
+        p: [
+          "Apps can help you build good habits, but they're not a doctor. For medical questions, talk to a health professional. IndieShip lists products; it doesn't give medical advice.",
+        ],
+      },
+      {
+        h: "Launching a health app?",
+        p: [
+          "Be clear and honest about what your app does, and how you protect people's data. Get your store listing right with the [app store description generator](/tools/app-store-description-generator), then [launch on IndieShip](/submit).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What are the best habit and fitness apps?",
+        a: "The ones you'll actually use every day. Sort this page by Top rated and read reviews from people with the same goal.",
+      },
+      {
+        q: "Is my health data safe in these apps?",
+        a: "Check each app's privacy policy: what it collects, where it's stored, and whether it's shared. Prefer apps that let you export and delete your data.",
+      },
+      {
+        q: "Are there free health apps here?",
+        a: "Yes, many have free versions. Check each product's price and in-app purchases.",
+      },
+      {
+        q: "How do I launch my health or fitness app?",
+        a: "[Submit it for free](/submit) and pick Health & Fitness as a category.",
+      },
+    ],
+  },
 };
 
 // ─── Platforms (by platform id) ──────────────────────────────

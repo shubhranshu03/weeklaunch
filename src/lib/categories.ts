@@ -23,6 +23,10 @@ const nouns: Record<string, string> = {
   Analytics: "analytics tools",
   Finance: "finance tools",
   "Social Media": "social media tools",
+  "No-Code": "no-code tools",
+  "E-commerce": "e-commerce tools",
+  Education: "education apps",
+  "Health & Fitness": "health and fitness apps",
 };
 export const categoryNoun = (name: string) =>
   nouns[name] ?? `${name.toLowerCase()} products`;

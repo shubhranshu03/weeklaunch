@@ -74,7 +74,13 @@ export function computeAwards(products: Product[], today: number) {
 // A paid launch is featured (pinned, marked "Featured") for its first 7 days
 export { FEATURE_DAYS, isFeatured } from "./featured";
 
-export type FeedSection = { title: string; hint: string; products: Product[] };
+export type FeedSection = {
+  title: string;
+  hint: string;
+  products: Product[];
+  // A ranking by votes (Today, This week…), shown as "top 4" with numbers
+  ranked?: boolean;
+};
 
 export type HomeFeed = {
   today: number;
@@ -84,6 +90,8 @@ export type HomeFeed = {
   top: FeedSection[];
   recent: Product[];
   trending: Product[];
+  // What the Trending list covers (it widens on quiet weeks)
+  trendingHint: string;
   featured: Product[];
   // Today's Boost: the sponsor card in the feed
   boosted: Product | null;
@@ -133,13 +141,39 @@ async function getHomeFeedUncached(): Promise<HomeFeed> {
       hint: month.label,
       products: top(inRange(all, month), 3),
     },
-  ].filter((s) => s.products.length > 0);
+  ]
+    .filter((s) => s.products.length > 0)
+    .map((s) => ({ ...s, ranked: true }));
 
-  // Most votes among launches of the last 7 days
-  const trending = top(
-    all.filter((p) => today - p.day < 7),
-    8,
-  );
+  // A quiet day (or the first days of a new week or month) shouldn't leave
+  // the home page empty: show the newest launches and the all-time best
+  const live = all.filter((p) => p.day <= today);
+  const newest = [...live]
+    .sort((a, b) => b.day - a.day || byVotes(a, b))
+    .slice(0, 5);
+  if (!sections.some((s) => s.title === "Today") && newest.length)
+    sections.splice(Math.min(1, sections.length), 0, {
+      title: "Latest launches",
+      hint: "Newest first",
+      products: newest,
+    });
+  if (sections.length < 3 && live.length)
+    sections.push({
+      title: "Top launches of all time",
+      hint: "Most upvoted ever",
+      products: top(live, 5),
+      ranked: true,
+    });
+
+  // Most votes among launches of the last 7 days; on a quiet week, the last
+  // 30 days, then all time, so the list is never empty
+  const within = (days: number) => all.filter((p) => today - p.day < days);
+  const [trending, trendingHint] =
+    within(7).length >= 3
+      ? [top(within(7), 8), "Most upvoted launches of the last 7 days"]
+      : within(30).length >= 3
+        ? [top(within(30), 8), "Most upvoted launches of the last 30 days"]
+        : [top(all, 8), "Most upvoted launches"];
   const recent = [...all]
     .sort((a, b) => b.day - a.day || byVotes(a, b))
     .slice(0, 30);
@@ -151,6 +185,7 @@ async function getHomeFeedUncached(): Promise<HomeFeed> {
     top: sections,
     recent,
     trending,
+    trendingHint,
     // Premium launches for their first 7 days, newest first
     featured: all
       .filter((p) => isFeatured(p, today))
