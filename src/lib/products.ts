@@ -88,7 +88,9 @@ export function toProduct(r: ProductRowDb): Product {
     description: r.description,
     website: r.website,
     tags: r.tags,
-    upvotes: r.upvotes_count,
+    // Sample launches are made-up demo data: they show no votes, so they
+    // never rank, trend or win an award over real launches
+    upvotes: r.is_sample ? 0 : r.upvotes_count,
     comments: r.comments_count,
     followers: r.followers_count ?? 0,
     rating:

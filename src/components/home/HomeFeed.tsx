@@ -25,7 +25,8 @@ export function HomeFeed({ feed }: { feed: Feed }) {
 
   return (
     <div className="min-w-0">
-      <div className="sticky top-16 z-20 -mx-1 flex justify-end px-1 py-2">
+      {/* Sticks below the header on wider screens; on phones it would cover the cards */}
+      <div className="z-20 -mx-1 flex justify-end px-1 py-2 md:sticky md:top-16">
         <div
           role="tablist"
           aria-label="Launch feeds"

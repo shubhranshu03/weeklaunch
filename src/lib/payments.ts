@@ -1,10 +1,12 @@
 import "server-only";
 import { revalidateTag } from "next/cache";
 import type { Payment } from "dodopayments/resources/payments";
-import { dayNumber } from "./days";
+import { dayLabel, dayNumber } from "./days";
+import { sendOrderAlert, sendOrderThanks } from "./emails/orderAlert";
 import { growthServices } from "./growth";
 import { pingLaunch } from "./indexnow";
 import { applyFullRefund } from "./refunds";
+import { SITE_URL } from "./site";
 import { db } from "@/lib/db";
 
 // Records a Dodo payment against our order. Used by both the webhook and the
@@ -57,7 +59,7 @@ export async function applyDodoPayment(p: Payment) {
   if (order.product_id) {
     const { data: product } = await admin
       .from("products")
-      .select("status, slug, launch_day")
+      .select("status, slug, launch_day, name, website")
       .eq("id", order.product_id)
       .maybeSingle();
     if (product) {
@@ -76,6 +78,41 @@ export async function applyDodoPayment(p: Payment) {
       // A paid Premium launch on today's date is live right away
       if (order.premium && product.launch_day <= dayNumber(new Date()))
         pingLaunch(product.slug);
+      const bought = [
+        order.premium && "Premium launch",
+        order.boost && "In-feed ad (Boost)",
+      ].filter(Boolean);
+      await sendOrderAlert({
+        payment: p,
+        what: `${bought.join(" + ")}: ${product.name}`,
+        lines: [
+          `${bought.join(" + ")} for ${product.name} (${product.website})`,
+          `Launch page: ${SITE_URL}/products/${product.slug}`,
+        ],
+        adminPath: "/admin/payments",
+      });
+      const liveNow = product.launch_day <= dayNumber(new Date());
+      const page = `${SITE_URL}/products/${product.slug}`;
+      await sendOrderThanks({
+        payment: p,
+        title: `Thanks! ${product.name} is all set`,
+        intro: `your ${bought.join(" and ").replace("In-feed ad (Boost)", "in-feed ad")} for ${product.name} is paid.`,
+        steps: [
+          order.premium
+            ? liveNow
+              ? `${product.name} is live now, with the PREMIUM tag and a featured spot on the home page for 7 days.`
+              : `${product.name} goes live on ${dayLabel(product.launch_day)} (00:00 UTC), then stays featured on the home page for 7 days.`
+            : `Your launch keeps its day: ${dayLabel(product.launch_day)}.`,
+          ...(order.boost
+            ? [
+                `Your in-feed ad runs for 7 days from ${dayLabel(product.launch_day)}.`,
+              ]
+            : []),
+          "Share your launch page and ask friends to upvote: it helps you win Product of the Day.",
+          "Add the IndieShip badge to your site from My launches.",
+        ],
+        cta: { label: "See your launch", url: page },
+      });
     }
   }
 
@@ -107,7 +144,7 @@ async function applyDirectoryPayment(p: Payment) {
   const succeeded = p.status === "succeeded";
   if (!succeeded && p.status !== "failed" && p.status !== "cancelled")
     return null;
-  await db()
+  const { data: order } = await db()
     .from("directory_orders")
     .update({
       ...(succeeded && { status: "paid" }),
@@ -117,7 +154,32 @@ async function applyDirectoryPayment(p: Payment) {
       updated_at: new Date().toISOString(),
     })
     .eq("id", id)
-    .eq("status", "pending_payment");
+    .eq("status", "pending_payment")
+    .select("package, product_name, website")
+    .maybeSingle();
+  // Only the call that marked it paid sends the alert
+  if (succeeded && order)
+    await sendOrderAlert({
+      payment: p,
+      what: `Directory submission (${order.package}): ${order.product_name}`,
+      lines: [
+        `Directory submission, ${order.package} package`,
+        `Product: ${order.product_name} (${order.website})`,
+      ],
+      adminPath: "/admin",
+    });
+  if (succeeded && order)
+    await sendOrderThanks({
+      payment: p,
+      title: `Thanks! Your directory submission for ${order.product_name} is booked`,
+      intro: `your ${order.package} directory package for ${order.product_name} is paid.`,
+      steps: [
+        "We start submitting your product by hand within 2 working days, strongest directories first.",
+        "We write the listing copy for you from the details you sent.",
+        "When it's done, you get a report with every live link.",
+      ],
+      cta: { label: "See your orders", url: `${SITE_URL}/dashboard` },
+    });
   return null;
 }
 
@@ -153,6 +215,27 @@ async function applyGrowthPayment(p: Payment) {
     topic: "Advertising",
     message: message.slice(0, 4000),
     user_id: m.growth_user || null,
+  });
+  await sendOrderAlert({
+    payment: p,
+    what: `${picked.map((s) => s.name).join(" + ")}: ${m.growth_product}`,
+    lines: [
+      `Promotion for ${m.growth_product} (${m.growth_website})`,
+      ...picked.map((s) => `- ${s.name}: $${s.price} ${s.unit}`),
+      ...(m.growth_notes ? ["", `Notes: ${m.growth_notes}`] : []),
+    ],
+    adminPath: "/admin",
+  });
+  await sendOrderThanks({
+    payment: p,
+    title: `Thanks! Your promotion for ${m.growth_product} is booked`,
+    intro: `your order is paid: ${picked.map((s) => s.name).join(", ")}.`,
+    steps: [
+      "We email you within one working day to confirm dates and anything we need, like your logo or headline.",
+      "Reply to this email any time to send details or ask a question.",
+      "Once it's live, we send you the link and your stats.",
+    ],
+    cta: { label: "Visit IndieShip", url: SITE_URL },
   });
   return null;
 }

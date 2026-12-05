@@ -21,9 +21,11 @@ export async function toggleUpvote(
   // decided when those periods end.
   const { data: product } = await supabase
     .from("products")
-    .select("launch_day, status")
+    .select("launch_day, status, is_sample")
     .eq("id", productId)
     .maybeSingle();
+  if (product?.is_sample)
+    return { ok: false, error: "Sample launches can't be upvoted." };
   if (
     !product ||
     product.status !== "approved" ||

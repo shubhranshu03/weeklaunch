@@ -43,7 +43,9 @@ function inRange(products: Product[], r: Range) {
   return products.filter((p) => p.day >= r.from && p.day <= r.to);
 }
 
-export function computeAwards(products: Product[], today: number) {
+export function computeAwards(all: Product[], today: number) {
+  // Sample launches never win an award
+  const products = all.filter((p) => !p.sample);
   const awards = new Map<string, Award[]>();
   const add = (p: Product, a: Award) =>
     awards.set(p.slug, [...(awards.get(p.slug) ?? []), a]);
@@ -167,13 +169,14 @@ async function getHomeFeedUncached(): Promise<HomeFeed> {
 
   // Most votes among launches of the last 7 days; on a quiet week, the last
   // 30 days, then all time, so the list is never empty
-  const within = (days: number) => all.filter((p) => today - p.day < days);
+  const within = (days: number) =>
+    all.filter((p) => !p.sample && p.upvotes > 0 && today - p.day < days);
   const [trending, trendingHint] =
     within(7).length >= 3
       ? [top(within(7), 8), "Most upvoted launches of the last 7 days"]
       : within(30).length >= 3
         ? [top(within(30), 8), "Most upvoted launches of the last 30 days"]
-        : [top(all, 8), "Most upvoted launches"];
+        : [top(within(Infinity), 8), "Most upvoted launches"];
   const recent = [...all]
     .sort((a, b) => b.day - a.day || byVotes(a, b))
     .slice(0, 30);

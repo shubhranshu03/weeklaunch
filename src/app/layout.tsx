@@ -54,9 +54,13 @@ export const metadata: Metadata = {
     },
   },
   // Paste the code from Google Search Console's "HTML tag" method into this env var
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    }),
+    // Bing Webmaster Tools ownership check (not a secret)
+    other: { "msvalidate.01": "3D65633D5547C542DFF586A3938C2931" },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -132,7 +132,7 @@ export function LaunchRow({
                 <h3 className="min-w-0 truncate text-base font-semibold text-slate-900">
                   <Link
                     href={`/products/${p.slug}`}
-                    className="inline-flex min-h-6 max-w-full items-center truncate after:absolute after:inset-0 after:rounded-xl group-hover:text-brand-700"
+                    className="block min-h-6 truncate leading-6 after:absolute after:inset-0 after:rounded-xl group-hover:text-brand-700"
                   >
                     {p.name}
                   </Link>
@@ -159,8 +159,11 @@ export function LaunchRow({
             </div>
           </div>
           {/* Above the card link, so these don't open the product */}
-          <div className="relative z-10 flex flex-row items-center gap-2">
-            <FollowBell productId={p.id} count={p.followers ?? 0} />
+          <div className="relative z-10 flex shrink-0 flex-row items-center gap-2">
+            {/* On phones the follow bell lives on the product page, to leave room for the name */}
+            <span className="hidden sm:contents">
+              <FollowBell productId={p.id} count={p.followers ?? 0} />
+            </span>
             <UpvoteButton
               productId={p.id}
               count={p.upvotes}
@@ -186,24 +189,20 @@ export function LaunchRow({
             ))}
           </div>
           <div className="relative z-10 min-w-0 flex-1">
-            <div className="no-scrollbar flex flex-row-reverse flex-nowrap gap-2 overflow-x-auto">
-              {featured && <FeaturedTag />}
-              {p.deal && (
-                <span
-                  title={p.deal.text || "Discount for IndieShip visitors"}
-                  className={`${chip} border border-emerald-200 bg-emerald-50 text-emerald-700 ring-0`}
-                >
-                  <Tag className="size-3.5" />
-                  {dealLabel(p.deal)}
-                </span>
-              )}
-              {award && <AwardBadge award={award} />}
-              {p.rating && (
-                <span
-                  className={`${chip} border border-amber-200 bg-amber-50 text-amber-700 ring-0`}
-                >
-                  <Star className="size-3.5 fill-amber-400 text-amber-400" />
-                  Rating {p.rating.score.toFixed(1)}
+            {/* Comments and save stay together on the first line; badges wrap
+                below them on narrow screens */}
+            <div className="flex flex-row flex-wrap items-center justify-end gap-2">
+              <Link
+                href={`/products/${p.slug}#comments`}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-600 hover:border-slate-400"
+              >
+                <MessageSquare className="size-3.5" />
+                {p.comments}
+              </Link>
+              <SaveChip productId={p.id} />
+              {showDay && (
+                <span className={`${chip} bg-white text-slate-500 ring-0`}>
+                  {dayLabel(p.day)}
                 </span>
               )}
               {trending && (
@@ -214,19 +213,25 @@ export function LaunchRow({
                   Trending
                 </span>
               )}
-              {showDay && (
-                <span className={`${chip} bg-white text-slate-500 ring-0`}>
-                  {dayLabel(p.day)}
+              {p.rating && (
+                <span
+                  className={`${chip} border border-amber-200 bg-amber-50 text-amber-700 ring-0`}
+                >
+                  <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                  Rating {p.rating.score.toFixed(1)}
                 </span>
               )}
-              <SaveChip productId={p.id} />
-              <Link
-                href={`/products/${p.slug}#comments`}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-600 hover:border-slate-400"
-              >
-                <MessageSquare className="size-3.5" />
-                {p.comments}
-              </Link>
+              {award && <AwardBadge award={award} />}
+              {p.deal && (
+                <span
+                  title={p.deal.text || "Discount for IndieShip visitors"}
+                  className={`${chip} border border-emerald-200 bg-emerald-50 text-emerald-700 ring-0`}
+                >
+                  <Tag className="size-3.5" />
+                  {dealLabel(p.deal)}
+                </span>
+              )}
+              {featured && <FeaturedTag />}
             </div>
           </div>
         </div>
