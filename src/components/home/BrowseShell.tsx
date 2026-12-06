@@ -4,7 +4,7 @@ import { Masthead } from "@/components/paper/Masthead";
 import { ProductLogo } from "@/components/ProductRow";
 import { directoryPackages } from "@/lib/directories";
 import { getHallOfFame, getHomeFeed, type HomeFeed as Feed } from "@/lib/feed";
-import { getSidebarAds } from "@/lib/sidebarAds";
+import { getSidebarAds, type SidebarAd } from "@/lib/sidebarAds";
 import { BrowseNav } from "./BrowseNav";
 import { AdvertiseTile, SideTile, SponsorStrip, type Tile } from "./SideTiles";
 
@@ -29,9 +29,14 @@ export async function BrowseShell({ children }: { children: React.ReactNode }) {
       .map((product) => ({ kind: "product" as const, product })),
   ].slice(0, 9);
   // Same number on each side (up to 4), each ending with "Advertise here"
+  // A lone sponsor goes on the right
   const perSide = Math.min(4, Math.floor(tiles.length / 2));
   const left = tiles.filter((_, i) => i % 2 === 0).slice(0, perSide);
-  const right = tiles.filter((_, i) => i % 2 === 1).slice(0, perSide);
+  const right =
+    tiles.length === 1
+      ? tiles
+      : tiles.filter((_, i) => i % 2 === 1).slice(0, perSide);
+  const sponsor = Object.values(ads)[0];
 
   return (
     <>
@@ -68,6 +73,7 @@ export async function BrowseShell({ children }: { children: React.ReactNode }) {
             <aside className="mt-8 lg:col-start-2 lg:row-start-1 lg:mt-0 xl:col-start-3">
               {/* Stays in view while the feed scrolls; scrolls on its own if taller than the window */}
               <div className="no-scrollbar flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pb-6">
+                {sponsor && <SponsorCard ad={sponsor} />}
                 <div className="hidden lg:block">
                   <Pulse feed={feed} />
                 </div>
@@ -210,6 +216,54 @@ function Pulse({ feed }: { feed: Feed }) {
         {fmt(votes)} upvotes on these launches
       </p>
     </section>
+  );
+}
+
+// The first sponsor, at the top of the right column
+function SponsorCard({ ad }: { ad: SidebarAd }) {
+  return (
+    <a
+      href={ad.link}
+      target="_blank"
+      rel="sponsored noopener"
+      className="group block rounded-2xl border border-amber-200 bg-gradient-to-b from-amber-50/70 to-white p-4 transition hover:border-amber-300 hover:shadow-[0_8px_24px_-16px_rgb(15_23_42/0.35)]"
+    >
+      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-700">
+        {ad.sample ? "Sample ad" : "Sponsored"}
+      </p>
+      <div className="mt-3 flex items-center gap-3">
+        {ad.logoUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- advertiser logo from storage
+          <img
+            src={ad.logoUrl}
+            alt=""
+            loading="lazy"
+            className="size-11 shrink-0 rounded-xl object-cover"
+          />
+        ) : (
+          <span
+            className="flex size-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white"
+            style={{ backgroundColor: ad.color }}
+          >
+            {ad.brand.charAt(0)}
+          </span>
+        )}
+        <span className="min-w-0">
+          <span className="block truncate text-[15px] font-semibold text-slate-900 group-hover:text-brand-700">
+            {ad.brand}
+          </span>
+          <span className="line-clamp-2 text-xs leading-snug text-slate-600">
+            {ad.tagline}
+          </span>
+        </span>
+      </div>
+      {ad.details && (
+        <p className="mt-2 text-xs text-slate-500">{ad.details}</p>
+      )}
+      <span className="mt-3 flex h-9 items-center justify-center gap-1 rounded-lg bg-slate-900 text-sm font-semibold text-white">
+        Visit {ad.brand} <ArrowRight className="size-4" />
+      </span>
+    </a>
   );
 }
 

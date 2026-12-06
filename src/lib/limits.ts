@@ -1,9 +1,9 @@
 import "server-only";
-import { PREMIUM_PAY } from "./data";
+import { FREE_PRODUCTS, PREMIUM_PAY } from "./data";
 import { db } from "@/lib/db";
 import { dayNumber } from "./days";
 
-export const FREE_USED = `You've used your one free product. Choose Premium ($${PREMIUM_PAY}) to launch another, and every product after it is free to list.`;
+export const FREE_USED = `You've used your ${FREE_PRODUCTS} free products. Choose Premium ($${PREMIUM_PAY}) to launch another, and every product after it is free to list.`;
 
 async function activeLaunches(userId: string, exceptId?: string) {
   const { data, error } = await db()
@@ -16,8 +16,8 @@ async function activeLaunches(userId: string, exceptId?: string) {
   return (data ?? []).filter((p) => p.id !== exceptId);
 }
 
-// Each account gets one free product. A rejected one doesn't use it up, and nor
-// does an unpaid one whose week has started, as it can't be paid for any more.
+// Each account gets FREE_PRODUCTS free products. A rejected one doesn't count, and
+// nor does an unpaid one whose day has started, as it can't be paid for any more.
 // Makers who have paid for a Premium launch list as many free products as they like.
 export async function freeLaunchUsed(userId: string, exceptId?: string) {
   const now = dayNumber(new Date());
@@ -26,12 +26,13 @@ export async function freeLaunchUsed(userId: string, exceptId?: string) {
     launches.some((p) => p.plan === "premium" && p.status !== "pending_payment")
   )
     return false;
-  return launches.some(
+  const free = launches.filter(
     (p) =>
       p.id !== exceptId &&
       p.plan === "free" &&
       (p.status !== "pending_payment" || p.launch_day > now),
   );
+  return free.length >= FREE_PRODUCTS;
 }
 
 // Why this account can't take a spot, or null when it can

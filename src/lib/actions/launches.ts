@@ -13,6 +13,7 @@ import {
 import { boostTakenFor, dayLoad, nextFreeDay, premiumLeft } from "../products";
 import { cleanDeal, dealColumns, type Deal } from "../deals";
 import { pingLaunch } from "../indexnow";
+import { sendSubmissionAlert } from "../emails/submissionAlert";
 import { ownMedia } from "../media";
 import { db } from "@/lib/db";
 import { dayLabel, dayKey, dayNumber, daysAround } from "../days";
@@ -232,7 +233,19 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
   }
 
   revalidateTag("products", "max");
-  if (!paid) return { ok: true, slug, id: product.id, day: week.number };
+  if (!paid) {
+    // Free launch: let the founder know it's waiting for review
+    await sendSubmissionAlert({
+      id: product.id,
+      slug,
+      name,
+      tagline,
+      website,
+      day: week.number,
+      maker: { name: user.profile.name, email: user.email },
+    });
+    return { ok: true, slug, id: product.id, day: week.number };
+  }
 
   try {
     const checkoutUrl = await createCheckout({
@@ -357,7 +370,7 @@ export async function submitWithoutBoost(
   const admin = db();
   const { data: product } = await admin
     .from("products")
-    .select("id, launch_year, launch_day")
+    .select("id, slug, name, tagline, website, launch_year, launch_day")
     .eq("id", productId)
     .eq("maker_id", user.id)
     .eq("plan", "free")
@@ -402,6 +415,15 @@ export async function submitWithoutBoost(
 
   revalidateTag("products", "max");
   revalidatePath("/dashboard");
+  await sendSubmissionAlert({
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+    tagline: product.tagline,
+    website: product.website,
+    day: week.number,
+    maker: { name: user.profile.name, email: user.email },
+  });
   return { ok: true };
 }
 

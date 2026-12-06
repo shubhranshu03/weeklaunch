@@ -110,10 +110,11 @@ const plans = [
     blurb: "A good way to get started",
     icon: Rocket,
     features: [
-      ["One free product per account", true],
+      ["Up to 5 free products per account", true],
       ["Waits in the free queue (about a week)", true],
       ["Your own product page", true],
       ["Upvotes, comments and reviews", true],
+      ["On the home page after you add our badge", true],
       ["Backlink after you add our badge", true],
       ["Launch today or pick your day", false],
       ["Featured on the home page for 7 days", false],
@@ -394,7 +395,7 @@ export function SubmitForm({
   // Where a free launch goes: a week out, or later if those days are full
   freeWeek: Day;
   paymentsReady: boolean;
-  // Each account gets one free product
+  // Each account gets FREE_PRODUCTS free products
   freeUsed: boolean;
   // The live address, for share links
   siteUrl: string;
@@ -656,13 +657,14 @@ export function SubmitForm({
             <CheckCircle2 className="size-7" />
           </span>
           <h2 className="mt-5 text-2xl font-semibold tracking-tight text-slate-900">
-            {form.name} is saved! Add our badge?
+            {form.name} is saved! Add our badge to reach the home page
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-slate-500">
-            It goes live on {dayLabel(done.day)}. Add the IndieShip badge to
-            your site and your link becomes a dofollow backlink. The badge shows
-            your live upvotes, so your visitors can come and vote. It&apos;s
-            optional: skip it and your launch is still reviewed.
+            It goes live on {dayLabel(done.day)}. Free launches show on the
+            IndieShip home page once the badge is on your site, and your link
+            becomes a dofollow backlink. The badge shows your live upvotes, so
+            your visitors can come and vote. Skip it and your launch still gets
+            its own page, but it stays off the home page.
           </p>
         </div>
         <div className="mx-auto mt-8 max-w-2xl">
@@ -681,8 +683,8 @@ export function SubmitForm({
               <ArrowRight className="size-4" />
             </Link>
             <p className="text-center text-xs text-slate-500">
-              Your link stays nofollow until you add it. You can add it any time
-              from your dashboard.
+              Until you add it, your launch stays off the home page and your
+              link stays nofollow. Add it any time from your dashboard.
             </p>
           </div>
         </div>
@@ -1254,7 +1256,7 @@ export function SubmitForm({
                                 </span>
                                 <span className="mt-0.5 block text-xs text-slate-500">
                                   {!premium && freeUsed
-                                    ? "You've used your one free product"
+                                    ? "You've used your 5 free products"
                                     : p.blurb}
                                 </span>
                               </span>
@@ -1325,8 +1327,8 @@ export function SubmitForm({
                     </div>
                     {freeUsed && (
                       <p className="mt-2 text-xs font-medium text-slate-700">
-                        Your free product is used. Launch this one with Premium
-                        for ${PREMIUM_PAY}.
+                        Your 5 free products are used. Launch this one with
+                        Premium for ${PREMIUM_PAY}.
                       </p>
                     )}
                   </div>

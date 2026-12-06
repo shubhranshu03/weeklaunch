@@ -300,7 +300,7 @@ async function Launches({
             const st = statusStyle[ph];
             // In review or coming up: worth sharing before launch day
             const canShare = ph === "pending_review" || ph === "scheduled";
-            // Free launches without the badge (optional: it makes their link dofollow)
+            // Free launches without the badge: it puts them on the home page and makes their link dofollow
             const needsBadge =
               !p.premium &&
               !p.badgeVerified &&
@@ -383,7 +383,7 @@ async function Launches({
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
                       <span className="flex items-center gap-2">
                         <BadgeCheck className="size-4 text-amber-600" />
-                        Optional: add our badge for a dofollow backlink
+                        Add our badge to show on the home page
                       </span>
                       <ChevronDown className="size-4 shrink-0 text-slate-400 transition group-open:rotate-180" />
                     </summary>

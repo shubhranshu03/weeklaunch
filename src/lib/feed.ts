@@ -104,6 +104,10 @@ export type HomeFeed = {
   pulse: { byDay: number[]; launches: number; votes: number };
 };
 
+// Premium launches, and free ones whose badge is verified
+export const onHomePage = (p: Product) =>
+  p.premium || !!p.badgeVerified || p.sample;
+
 export async function getHomeFeed(): Promise<HomeFeed> {
   return unstable_cache(getHomeFeedUncached, ["getHomeFeed"], {
     revalidate: 60,
@@ -111,8 +115,11 @@ export async function getHomeFeed(): Promise<HomeFeed> {
   })();
 }
 async function getHomeFeedUncached(): Promise<HomeFeed> {
-  const all = await getAllProducts();
+  const everything = await getAllProducts();
   const today = dayNumber(new Date());
+  // Free launches join the home page lists once their IndieShip badge is
+  // verified; until then they're on their own page, categories and search
+  const all = everything.filter(onHomePage);
 
   const day = (n: number) => all.filter((p) => p.day === n);
   const week = weekRange(today);
@@ -198,9 +205,9 @@ async function getHomeFeedUncached(): Promise<HomeFeed> {
       all
         .filter((p) => p.boosted && p.day <= today && today - p.day < 7)
         .sort((a, b) => b.day - a.day)[0] ?? null,
-    awards: Object.fromEntries(computeAwards(all, today)),
+    awards: Object.fromEntries(computeAwards(everything, today)),
     pulse: (() => {
-      const real = all.filter(
+      const real = everything.filter(
         (p) => !p.sample && p.day <= today && today - p.day < 30,
       );
       return {
@@ -214,7 +221,7 @@ async function getHomeFeedUncached(): Promise<HomeFeed> {
     })(),
     // Real numbers only: sample launches (made-up demo data) are left out
     stats: (() => {
-      const real = all.filter((p) => !p.sample);
+      const real = everything.filter((p) => !p.sample);
       return {
         launches: real.length,
         makers: new Set(real.map((p) => p.maker.handle ?? p.maker.name)).size,

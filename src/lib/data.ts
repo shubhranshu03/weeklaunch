@@ -53,6 +53,9 @@ export const LAUNCH_OFFER: { code: string; price: number } | null = {
   price: 19,
 };
 // What a Premium launch costs today
+// Free products each account can list (unlimited after a Premium launch)
+export const FREE_PRODUCTS = 5;
+
 export const PREMIUM_PAY = LAUNCH_OFFER?.price ?? PREMIUM_PRICE;
 export const BOOST_PRICE = 19;
 // Launches allowed in one day, free and Premium together

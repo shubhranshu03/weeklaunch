@@ -1,7 +1,7 @@
 import "server-only";
 import { revalidateTag } from "next/cache";
 import type { Payment } from "dodopayments/resources/payments";
-import { FREE_QUEUE_DAYS, DAY_CAPACITY } from "./data";
+import { FREE_PRODUCTS, FREE_QUEUE_DAYS, DAY_CAPACITY } from "./data";
 import { dayLoad } from "./products";
 import { db } from "@/lib/db";
 import { dayKey, dayNumber, daysAround } from "./days";
@@ -139,8 +139,8 @@ async function removeFromLaunch(
     change.plan = "free";
     change.verified = false;
 
-    // It becomes the maker's free product. If they already have one, it comes
-    // off the site, or pay-then-refund would be a way to get free launches.
+    // It becomes one of the maker's free products. If they've used them all, it
+    // comes off the site, or pay-then-refund would be a way to get free launches.
     const free = check(
       await admin
         .from("products")
@@ -150,7 +150,7 @@ async function removeFromLaunch(
         .in("status", ["pending_review", "approved"])
         .neq("id", productId),
     );
-    if (free?.length) change.status = "rejected";
+    if ((free?.length ?? 0) >= FREE_PRODUCTS) change.status = "rejected";
     else if (!product.shared_at && product.launch_day > dayNumber(new Date())) {
       // Picking the week was part of Premium: back to where the free queue puts it
       const due = dayNumber(new Date(product.created_at)) + FREE_QUEUE_DAYS;
