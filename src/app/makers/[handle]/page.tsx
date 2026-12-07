@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { MakerProfile } from "@/components/MakerProfile";
@@ -48,13 +47,9 @@ export default async function MakerPage({
         <ArrowLeft className="size-4" />
         All products
       </Link>
-      <Suspense
-        fallback={
-          <div className="h-96 animate-pulse rounded-3xl bg-slate-200/60" />
-        }
-      >
+      <>
         <Maker params={params} />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }

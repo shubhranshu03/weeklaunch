@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import {
   ArrowLeft,
   Crown,
@@ -36,13 +35,9 @@ export default function AnalyticsPage({
         <ArrowLeft className="size-4" />
         My launches
       </Link>
-      <Suspense
-        fallback={
-          <div className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-200/60" />
-        }
-      >
+      <>
         <Stats params={params} />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }

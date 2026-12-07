@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { SettingsForm } from "@/components/SettingsForm";
 import { SiteShell } from "@/components/SiteShell";
 import { requireUser } from "@/lib/auth";
@@ -23,13 +22,9 @@ export default function SettingsPage() {
           Manage your profile, account and emails.
         </p>
       </div>
-      <Suspense
-        fallback={
-          <div className="h-96 animate-pulse rounded-3xl bg-slate-200/60" />
-        }
-      >
+      <>
         <Settings />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }

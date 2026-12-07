@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { Scale } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import {
   BrowseShell,
-  BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { ProductLogo } from "@/components/ProductRow";
 import { compareHref, comparePairs } from "@/lib/compare";
@@ -21,11 +19,11 @@ export const metadata: Metadata = {
 export default function CompareIndex() {
   return (
     <div className="flex flex-1 flex-col">
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <BrowseShell>
           <List />
         </BrowseShell>
-      </Suspense>
+      </>
       <Footer cta={false} />
     </div>
   );

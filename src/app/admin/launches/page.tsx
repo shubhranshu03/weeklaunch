@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Crown, Pencil, Search, Sparkles, Zap } from "lucide-react";
+import { Crown, Home, Pencil, Search, Sparkles, Zap } from "lucide-react";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { AdminNav, Chip } from "@/components/admin/AdminNav";
 import { ProductLogo } from "@/components/ProductRow";
 import { SiteShell } from "@/components/SiteShell";
-import { setFeatured, setLaunchVisible } from "@/lib/actions/admin";
+import {
+  setFeatured,
+  setLaunchVisible,
+  setOnHome,
+} from "@/lib/actions/admin";
 import { adminLaunches, type LaunchFilter } from "@/lib/adminData";
 import { requireAdmin } from "@/lib/adminGuard";
 import { dayLabel, dayNumber } from "@/lib/days";
@@ -198,6 +202,27 @@ async function List({
                       >
                         <Sparkles className="size-3.5" />
                         Feature 7 days
+                      </ActionButton>
+                    ))}
+                  {/* Free launches reach the home page through their badge, or this */}
+                  {!p.premium &&
+                    !p.sample &&
+                    (status === "approved" || status === "pending_review") &&
+                    (p.badgeVerified && live ? (
+                      <ActionButton
+                        action={setOnHome.bind(null, p.id, false)}
+                        confirm={`Take ${p.name} off the home page? It stays on its own page.`}
+                      >
+                        Hide from home
+                      </ActionButton>
+                    ) : (
+                      <ActionButton
+                        tone="primary"
+                        action={setOnHome.bind(null, p.id, true)}
+                        confirm={`Put ${p.name} on the home page now, without its badge?`}
+                      >
+                        <Home className="size-3.5" />
+                        Show on home
                       </ActionButton>
                     ))}
                   <Link

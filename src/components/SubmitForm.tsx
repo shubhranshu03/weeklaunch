@@ -111,7 +111,7 @@ const plans = [
     icon: Rocket,
     features: [
       ["Up to 5 free products per account", true],
-      ["Waits in the free queue (about a week)", true],
+      ["Goes live today after a quick review", true],
       ["Your own product page", true],
       ["Upvotes, comments and reviews", true],
       ["On the home page after you add our badge", true],
@@ -392,7 +392,7 @@ export function SubmitForm({
   premiumSpots: Record<number, number>;
   // Days whose one Boost is already sold, by day number
   boostTaken: Record<number, boolean>;
-  // Where a free launch goes: a week out, or later if those days are full
+  // Where a free launch goes: the first day with room (FREE_QUEUE_DAYS out)
   freeWeek: Day;
   paymentsReady: boolean;
   // Each account gets FREE_PRODUCTS free products
@@ -1427,11 +1427,11 @@ export function SubmitForm({
                       </>
                     ) : (
                       <p className="mt-2 rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-600">
-                        Free launches wait in the queue. Yours goes live on{" "}
+                        Your free launch goes live on{" "}
                         <strong className="text-slate-900">
                           {freeWeekInfo.label}
                         </strong>{" "}
-                        after a quick review. Go Premium to launch today.
+                        after a quick review. Go Premium to be featured at the top for a week.
                       </p>
                     )}
                   </div>

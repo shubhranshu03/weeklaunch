@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { Rich } from "@/components/toolkit/Rich";
 import { ToolRunner } from "@/components/toolkit/ToolRunner";
 import { ToolLayout } from "@/components/ToolLayout";
@@ -31,11 +30,9 @@ export default async function ToolPage({
   // Unknown tools get a real 404 before anything streams
   if (!getToolEntry((await params).slug)) notFound();
   return (
-    <Suspense
-      fallback={<div className="mx-auto h-screen max-w-5xl animate-pulse" />}
-    >
+    <>
       <Tool params={params} />
-    </Suspense>
+    </>
   );
 }
 

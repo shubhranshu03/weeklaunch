@@ -6,7 +6,6 @@ import { ArrowRight, Check, Minus } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import {
   BrowseShell,
-  BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductLogo } from "@/components/ProductRow";
@@ -43,9 +42,9 @@ export async function generateMetadata({
 export default function ComparePage({ params }: PageProps<"/compare/[pair]">) {
   return (
     <div className="flex flex-1 flex-col">
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <Page params={params} />
-      </Suspense>
+      </>
       <Footer cta={false} />
     </div>
   );

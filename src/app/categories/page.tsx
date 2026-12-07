@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { FolderOpen } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import {
   BrowseShell,
-  BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { JsonLd } from "@/components/JsonLd";
 import { categoryHref, categoryNoun, inCategory } from "@/lib/categories";
@@ -36,11 +34,11 @@ export default function CategoriesPage() {
           })),
         }}
       />
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <BrowseShell>
           <Categories />
         </BrowseShell>
-      </Suspense>
+      </>
       <Footer cta={false} />
     </div>
   );

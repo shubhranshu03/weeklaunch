@@ -6,7 +6,6 @@ import { ArrowRight, Shuffle } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import {
   BrowseShell,
-  BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { bestAward, LaunchRow } from "@/components/home/LaunchRow";
 import { JsonLd } from "@/components/JsonLd";
@@ -42,9 +41,9 @@ export default function AlternativesPage({
 }: PageProps<"/alternatives/[slug]">) {
   return (
     <div className="flex flex-1 flex-col">
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <Page params={params} />
-      </Suspense>
+      </>
       <Footer cta={false} />
     </div>
   );

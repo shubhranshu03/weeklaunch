@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
 import {
   BarChart3,
   Lock,
@@ -95,13 +94,9 @@ export default function DashboardPage(props: PageProps<"/dashboard">) {
           New launch
         </Link>
       </div>
-      <Suspense
-        fallback={
-          <div className="mt-4 h-96 animate-pulse rounded-3xl bg-slate-200/60" />
-        }
-      >
+      <>
         <Launches searchParams={props.searchParams} />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }

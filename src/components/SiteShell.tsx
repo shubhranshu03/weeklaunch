@@ -1,6 +1,5 @@
-import { Suspense } from "react";
 import { Footer } from "./Footer";
-import { BrowseShell, BrowseShellFallback } from "./home/BrowseShell";
+import { BrowseShell } from "./home/BrowseShell";
 
 // The frame every page shares with the home page: sponsor tiles (or strips on
 // smaller screens), the top bar, the Browse column on the left and the widgets
@@ -19,9 +18,9 @@ export function SiteShell({
   void sidebars;
   return (
     <div className="flex flex-1 flex-col">
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <BrowseShell>{children}</BrowseShell>
-      </Suspense>
+      </>
       {after}
       <Footer />
     </div>

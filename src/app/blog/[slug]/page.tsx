@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import {
   BrowseShell,
-  BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -35,9 +34,9 @@ export async function generateMetadata({
 export default function PostPage({ params }: PageProps<"/blog/[slug]">) {
   return (
     <div className="flex flex-1 flex-col">
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <Post params={params} />
-      </Suspense>
+      </>
       <Footer cta={false} />
     </div>
   );

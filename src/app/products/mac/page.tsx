@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductsDirectory } from "@/components/ProductsDirectory";
 import { SiteShell } from "@/components/SiteShell";
@@ -16,13 +15,9 @@ export const metadata: Metadata = {
 export default function MacAppsPage() {
   return (
     <SiteShell>
-      <Suspense
-        fallback={
-          <div className="h-[600px] animate-pulse rounded-3xl bg-slate-200/60" />
-        }
-      >
+      <>
         <MacApps />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }

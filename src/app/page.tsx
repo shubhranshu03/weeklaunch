@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -15,7 +14,6 @@ import { Footer } from "@/components/Footer";
 import { AiLogos } from "@/components/home/AiLogos";
 import {
   BrowseShell,
-  BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { HomeFeed } from "@/components/home/HomeFeed";
 import { getHomeFeed, type HomeFeed as Feed } from "@/lib/feed";
@@ -42,9 +40,9 @@ export default function Home() {
           isPartOf: { "@id": `${SITE_URL}/#website` },
         }}
       />
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <Front />
-      </Suspense>
+      </>
       <Footer cta={false} />
     </div>
   );

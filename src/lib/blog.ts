@@ -72,7 +72,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "Picking your day" },
       {
         type: "p",
-        text: "Free launches join a short queue, about a week out. Premium launches go live today or on any day you pick in the next 30, and are featured at the top for 7 days. Pick a day when you can be around to reply to comments.",
+        text: "Free launches go live today after a quick review. Premium launches go live today or on any day you pick in the next 30, and are featured at the top for 7 days. Pick a day when you can be around to reply to comments.",
       },
       { type: "h2", text: "On launch day" },
       {

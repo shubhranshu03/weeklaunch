@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { ArrowRight, Tag } from "lucide-react";
 import { DealCode } from "@/components/DealCode";
 import { Footer } from "@/components/Footer";
 import {
   BrowseShell,
-  BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductLogo } from "@/components/ProductRow";
@@ -32,11 +30,11 @@ export default function DealsPage() {
           name: "Deals on IndieShip",
         }}
       />
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <BrowseShell>
           <Deals />
         </BrowseShell>
-      </Suspense>
+      </>
       <Footer cta={false} />
     </div>
   );

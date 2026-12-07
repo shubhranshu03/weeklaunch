@@ -6,7 +6,6 @@ import { Footer } from "@/components/Footer";
 import { GuideView } from "@/components/GuideView";
 import {
   BrowseShell,
-  BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -46,9 +45,9 @@ export default function CategoryPage({
 }: PageProps<"/categories/[slug]">) {
   return (
     <div className="flex flex-1 flex-col">
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <Page params={params} />
-      </Suspense>
+      </>
       <Footer cta={false} />
     </div>
   );

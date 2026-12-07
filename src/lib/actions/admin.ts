@@ -4,7 +4,7 @@ import { revalidateTag, updateTag } from "next/cache";
 import { adminStore, logAdmin } from "../adminData";
 import { adminForAction } from "../adminGuard";
 import { productCategories } from "../data";
-import { dayNumber } from "../days";
+import { currentDay, dayNumber } from "../days";
 import { pingLaunch } from "../indexnow";
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -77,6 +77,44 @@ export async function setFeatured(
     (await slugOf(productId)) ?? productId,
     days ? `${days} days` : "",
   );
+  return { ok: true };
+}
+
+// Put a free launch on the home page without waiting for its badge: it goes
+// live today if it was waiting, and counts as badge-verified. Or take it off
+// the home page again (it stays on its own page and in categories).
+export async function setOnHome(
+  productId: string,
+  on: boolean,
+): Promise<Result> {
+  const me = await admin();
+  if (!me) return denied;
+  const before = await launchOf(productId);
+  if (!before) return { ok: false, error: "Launch not found." };
+  if (before.status !== "approved" && before.status !== "pending_review")
+    return { ok: false, error: "Restore or pay for this launch first." };
+  const today = currentDay(new Date());
+  const { error } = await adminStore()
+    .from("products")
+    .update(
+      on
+        ? {
+            status: "approved",
+            badge_verified_at: new Date().toISOString(),
+            // A launch still waiting for its day goes live now
+            ...(before.launch_day > today.number && {
+              launch_day: today.number,
+              launch_year: today.year,
+              launch_week: Math.floor((today.number - 1) / 7) + 1,
+            }),
+          }
+        : { badge_verified_at: null },
+    )
+    .eq("id", productId);
+  if (error) return { ok: false, error: "Couldn't save that." };
+  refresh(before.slug);
+  if (on) pingLaunch(before.slug);
+  await logAdmin(me, on ? "show on home" : "hide from home", before.slug);
   return { ok: true };
 }
 

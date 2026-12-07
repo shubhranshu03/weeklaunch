@@ -16,11 +16,11 @@ const launchPlans = [
     name: "Free launch",
     price: "$0",
     period: "forever",
-    blurb: "Join the free queue and launch in about a week.",
+    blurb: "Launch today for free, after a quick review.",
     icon: Rocket,
     features: [
       "Up to 5 free products per account (unlimited after a Premium launch)",
-      "Goes live from the free queue after a quick review",
+      "Goes live today after a quick review",
       "Your own product page",
       "Upvotes, comments and reviews",
       "Compete for Product of the Day, Week and Month",
@@ -87,11 +87,11 @@ const adPlans = [
 export const faqs = [
   {
     q: "Is the free launch really free?",
-    a: `Yes, for one product per account. Every product after that needs Premium ($${PREMIUM_PAY}). You get a launch day, your own product page, upvotes, comments and reviews, with no card needed. Free launches join a queue, so your day is usually about a week out.`,
+    a: `Yes, for up to 5 products per account, and unlimited after a Premium launch ($${PREMIUM_PAY}). You get a launch day, your own product page, upvotes, comments and reviews, with no card needed. Free launches go live today after a quick review, and show on the home page once our badge is on your site.`,
   },
   {
     q: "What's the difference between Free and Premium?",
-    a: "Premium skips the queue and the review wait: you go live today or on the day you pick. You're featured at the top of the home page for 7 days, get the PREMIUM tag and Visit button, a blue verified tick on your profile and every launch, a permanent dofollow backlink and a mention in our Monday newsletter.",
+    a: "Premium skips the review wait: you go live right away or on the day you pick. You're featured at the top of the home page for 7 days, get the PREMIUM tag and Visit button, a blue verified tick on your profile and every launch, a permanent dofollow backlink and a mention in our Monday newsletter.",
   },
   {
     q: "When does my Premium launch go live?",

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { MonitorSmartphone } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import {
   BrowseShell,
-  BrowseShellFallback,
 } from "@/components/home/BrowseShell";
 import { JsonLd } from "@/components/JsonLd";
 import { onPlatform, platformHref, platformPages } from "@/lib/platformPages";
@@ -35,11 +33,11 @@ export default function PlatformsPage() {
           })),
         }}
       />
-      <Suspense fallback={<BrowseShellFallback />}>
+      <>
         <BrowseShell>
           <Platforms />
         </BrowseShell>
-      </Suspense>
+      </>
       <Footer cta={false} />
     </div>
   );

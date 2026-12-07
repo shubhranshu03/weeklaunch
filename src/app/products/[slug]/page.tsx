@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -115,9 +114,9 @@ export default async function ProductPage({
         <ArrowLeft className="size-4" />
         All products
       </Link>
-      <Suspense fallback={<ProductSkeleton />}>
+      <>
         <ProductDetail params={params} />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }

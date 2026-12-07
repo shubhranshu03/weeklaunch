@@ -52,7 +52,8 @@ export async function BrowseShell({ children }: { children: React.ReactNode }) {
           tiles={right}
           label="Featured launches"
           side="right"
-          advertise
+          // A lone sponsor stands alone, so each side shows one card
+          advertise={tiles.length !== 1}
         />
 
         <div className={`min-w-0 ${center}`}>

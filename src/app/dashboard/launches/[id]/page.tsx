@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { EditLaunchForm } from "@/components/EditLaunchForm";
 import { SiteShell } from "@/components/SiteShell";
@@ -32,13 +31,9 @@ export default function EditLaunchPage({
       <p className="mt-0.5 mb-5 text-sm text-slate-500">
         Fix details, change your logo and screenshots, or update your FAQ.
       </p>
-      <Suspense
-        fallback={
-          <div className="h-96 animate-pulse rounded-3xl bg-slate-200/60" />
-        }
-      >
+      <>
         <Edit params={params} />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }

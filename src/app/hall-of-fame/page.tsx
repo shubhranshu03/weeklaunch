@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { Medal, Trophy } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductLogo } from "@/components/ProductRow";
@@ -36,13 +35,9 @@ export default function HallOfFamePage() {
           community&apos;s votes once each period ends.
         </p>
       </div>
-      <Suspense
-        fallback={
-          <div className="mt-6 h-96 animate-pulse rounded-3xl bg-slate-200/60" />
-        }
-      >
+      <>
         <Winners />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }

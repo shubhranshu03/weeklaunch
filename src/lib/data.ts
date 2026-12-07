@@ -62,8 +62,8 @@ export const BOOST_PRICE = 19;
 export const DAY_CAPACITY = 10;
 // Of those, how many can be Premium
 export const PREMIUM_CAPACITY = 3;
-// Free launches wait in line: the first day with room, at least this many days out
-export const FREE_QUEUE_DAYS = 7;
+// Free launches take the first day with room, at least this many days out (0 = today)
+export const FREE_QUEUE_DAYS = 0;
 // Premium launches go live today, or on any day up to this many days ahead
 export const PREMIUM_DAYS_AHEAD = 30;
 

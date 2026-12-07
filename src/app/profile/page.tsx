@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink, Settings } from "lucide-react";
-import { Suspense } from "react";
 import { MakerProfile } from "@/components/MakerProfile";
 import { SiteShell } from "@/components/SiteShell";
 import { requireUser } from "@/lib/auth";
@@ -17,13 +16,9 @@ export const metadata: Metadata = {
 export default function ProfilePage() {
   return (
     <SiteShell>
-      <Suspense
-        fallback={
-          <div className="h-96 animate-pulse rounded-3xl bg-slate-200/60" />
-        }
-      >
+      <>
         <ProfileDetail />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }

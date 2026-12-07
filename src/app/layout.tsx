@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { IntentPrefetch } from "@/components/IntentPrefetch";
+import { NavProgress } from "@/components/NavProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -105,12 +107,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             ],
           }}
         />
+        <NavProgress />
         {children}
+        <IntentPrefetch />
         <Script
           src="https://orbit-relay.orbit-relay.workers.dev/t.js"
           data-site="9209229d7b03e5bc2d76"
           strategy="afterInteractive"
         />
+        {/* MetricFast: visitor and revenue analytics (the website id is public) */}
+        <Script
+          src="https://metricfa.st/script.js"
+          data-website-id="mfid_73raPXAlGNPaBWJ1labHL"
+          data-domain="indieship.app"
+          data-mode="cookie"
+          strategy="afterInteractive"
+        />
+        {/* Microsoft Clarity: heatmaps and session recordings (project id is public) */}
+        <Script id="ms-clarity-init" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zowdopzxgx");`}
+        </Script>
       </body>
     </html>
   );

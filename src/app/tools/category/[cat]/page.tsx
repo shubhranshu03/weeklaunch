@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/SiteShell";
@@ -35,13 +34,9 @@ export default async function CategoryPage({
   if (!find((await params).cat)) notFound();
   return (
     <SiteShell>
-      <Suspense
-        fallback={
-          <div className="h-96 animate-pulse rounded-3xl bg-slate-200/60" />
-        }
-      >
+      <>
         <Category params={params} />
-      </Suspense>
+      </>
     </SiteShell>
   );
 }
