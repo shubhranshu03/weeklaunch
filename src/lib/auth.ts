@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { db } from "./db";
 import { emailConfigured, sendEmail } from "./email";
-import { welcomeEmail } from "./emails/welcome";
+import { welcomeEmail, type WelcomeProduct } from "./emails/welcome";
+import { SITE_URL } from "./site";
 import { createProfile } from "./profiles";
 import { supabaseConfigured } from "./supabase/env";
 import { supabaseServer } from "./supabase/server";
@@ -75,6 +76,31 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 // Resend holds it until then; the key makes sure it's sent once per account.
 const WELCOME_DELAY_MS = 5 * 60_000;
 
+// Three live launches to show in the welcome email: today's first, then recent
+async function welcomeProducts(): Promise<WelcomeProduct[]> {
+  try {
+    const { getHomeFeed } = await import("./feed");
+    const feed = await getHomeFeed();
+    const seen = new Set<string>();
+    return [...feed.launches, ...feed.recent]
+      .filter((p) => !p.sample && !seen.has(p.slug) && seen.add(p.slug))
+      .slice(0, 3)
+      .map((p) => ({
+        slug: p.slug,
+        name: p.name,
+        tagline: p.tagline,
+        glyph: p.logo.glyph,
+        color: p.logo.from,
+        logoUrl: p.logo.url
+          ? new URL(p.logo.url, SITE_URL).toString()
+          : undefined,
+      }));
+  } catch {
+    // The email still goes out without the launches
+    return [];
+  }
+}
+
 function sendWelcomeLater(email: string, profile: Profile) {
   if (!email || !emailConfigured()) return;
   // After the page is sent, so signing in never waits on email
@@ -82,7 +108,7 @@ function sendWelcomeLater(email: string, profile: Profile) {
     try {
       await sendEmail({
         to: email,
-        ...welcomeEmail(profile.name),
+        ...welcomeEmail(profile.name, await welcomeProducts()),
         sendAt: new Date(Date.now() + WELCOME_DELAY_MS),
         idempotencyKey: `welcome-${profile.id}`,
       });

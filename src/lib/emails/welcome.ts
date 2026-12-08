@@ -16,7 +16,7 @@ const firstName = (name: string) => name.trim().split(/\s+/)[0] || "there";
 const steps = [
   {
     title: "Launch your product",
-    text: "Paste your link and we fill in the rest. Free launches get a spot in the queue; Premium launches go live on the day you pick.",
+    text: "Paste your link and we fill in the rest. Free launches go live the same day after a quick review; Premium launches are featured at the top for a week.",
   },
   {
     title: "Add your launch badge",
@@ -28,7 +28,19 @@ const steps = [
   },
 ];
 
-export function welcomeEmail(name: string) {
+// A launch shown at the end of the email, so new makers see what a listing looks like
+export type WelcomeProduct = {
+  slug: string;
+  name: string;
+  tagline: string;
+  // Two letters and a colour, used when there's no logo image
+  glyph: string;
+  color: string;
+  // Full address of the logo image, if the maker uploaded one
+  logoUrl?: string;
+};
+
+export function welcomeEmail(name: string, products: WelcomeProduct[] = []) {
   const first = firstName(name);
   const submit = `${SITE_URL}/submit`;
   const settings = `${SITE_URL}/settings`;
@@ -45,6 +57,15 @@ export function welcomeEmail(name: string) {
     "",
     `Launch your product: ${submit}`,
     `See today's launches: ${SITE_URL}`,
+    ...(products.length
+      ? [
+          "",
+          "Live on IndieShip right now:",
+          ...products.map(
+            (p) => `- ${p.name}: ${p.tagline} ${SITE_URL}/products/${p.slug}`,
+          ),
+        ]
+      : []),
     "",
     "Questions? Just reply to this email.",
     "",
@@ -68,6 +89,46 @@ export function welcomeEmail(name: string) {
     )
     .join("");
 
+  const productRows = products
+    .map((p) => {
+      const link = `${SITE_URL}/products/${p.slug}`;
+      const logo = p.logoUrl
+        ? `<img src="${escape(p.logoUrl)}" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border-radius:11px;border:1px solid #eeeaf8;">`
+        : `<div style="width:44px;height:44px;border-radius:11px;background:${escape(p.color)};color:#ffffff;font-weight:700;font-size:15px;line-height:44px;text-align:center;">${escape(p.glyph)}</div>`;
+      return `
+                <tr>
+                  <td style="padding:0 0 10px 0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e9e6f5;border-radius:14px;">
+                      <tr>
+                        <td valign="middle" style="padding:12px 0 12px 12px;width:44px;">
+                          <a href="${link}" style="text-decoration:none;">${logo}</a>
+                        </td>
+                        <td valign="middle" style="padding:12px;">
+                          <a href="${link}" style="text-decoration:none;font-size:15px;font-weight:600;color:${INK};line-height:21px;">${escape(p.name)}</a>
+                          <div style="font-size:13px;color:${MUTED};line-height:19px;margin-top:1px;">${escape(p.tagline)}</div>
+                        </td>
+                        <td valign="middle" align="right" style="padding:12px 14px 12px 0;white-space:nowrap;">
+                          <a href="${link}" style="font-size:13px;font-weight:600;color:${BRAND};text-decoration:none;">View &rarr;</a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>`;
+    })
+    .join("");
+
+  const productBlock = products.length
+    ? `
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 0 0;border-top:1px solid #eeeaf8;">
+                <tr>
+                  <td style="padding:20px 0 4px 0;font-size:15px;font-weight:600;color:${INK};line-height:22px;">Live on IndieShip right now</td>
+                </tr>
+                <tr>
+                  <td style="padding:0 0 12px 0;font-size:14px;color:${MUTED};line-height:21px;">This is how a launch looks. Yours could be next.</td>
+                </tr>${productRows}
+              </table>`
+    : "";
+
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,7 +145,7 @@ export function welcomeEmail(name: string) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
           <tr>
             <td style="padding:0 4px 20px 4px;font-size:20px;font-weight:700;color:${INK};letter-spacing:-0.3px;">
-              <span style="display:inline-block;width:26px;height:26px;border-radius:8px;background:${BRAND};vertical-align:middle;margin-right:8px;"></span><span style="vertical-align:middle;">IndieShip</span>
+              <a href="${SITE_URL}" style="text-decoration:none;color:${INK};"><img src="${SITE_URL}/apple-icon" width="30" height="30" alt="" style="width:30px;height:30px;border-radius:9px;vertical-align:middle;margin-right:9px;border:0;"><span style="vertical-align:middle;">IndieShip</span></a>
             </td>
           </tr>
           <tr>
@@ -100,7 +161,7 @@ export function welcomeEmail(name: string) {
                   </td>
                 </tr>
               </table>
-              <p style="margin:0 0 4px 0;font-size:14px;line-height:21px;color:${MUTED};">Or <a href="${SITE_URL}" style="color:${BRAND};text-decoration:none;font-weight:600;">see today's launches</a> first.</p>
+              <p style="margin:0 0 4px 0;font-size:14px;line-height:21px;color:${MUTED};">Or <a href="${SITE_URL}" style="color:${BRAND};text-decoration:none;font-weight:600;">see today's launches</a> first.</p>${productBlock}
               <p style="margin:20px 0 0 0;font-size:14px;line-height:21px;color:${MUTED};">Questions? Just reply to this email.</p>
               <p style="margin:16px 0 0 0;font-size:14px;line-height:21px;color:${INK};">The IndieShip team</p>
             </td>
