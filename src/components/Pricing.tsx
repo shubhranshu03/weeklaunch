@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdBookButton } from "./AdBookButton";
 import { LAUNCH_OFFER, PREMIUM_PAY, PREMIUM_PRICE } from "@/lib/data";
 import {
   ArrowRight,
@@ -53,7 +54,7 @@ const launchPlans = [
 
 const adPlans = [
   {
-    id: "center",
+    id: "center" as const,
     name: "Center feed ad",
     price: "$19",
     period: "per week",
@@ -68,7 +69,7 @@ const adPlans = [
     cta: "Book a week",
   },
   {
-    id: "sidebar",
+    id: "sidebar" as const,
     name: "Right sidebar ad",
     price: "$49",
     period: "per month",
@@ -307,12 +308,7 @@ export function Pricing() {
                   <Feature key={f}>{f}</Feature>
                 ))}
               </ul>
-              <Link
-                href="/contact?topic=Advertising"
-                className="btn-pop mt-6 flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 text-sm font-bold text-white hover:bg-brand-600"
-              >
-                {p.cta} <ArrowRight className="size-4" />
-              </Link>
+              <AdBookButton service={p.id} label={p.cta} price={p.price} />
             </article>
           ))}
         </div>

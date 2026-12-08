@@ -10,6 +10,7 @@ import {
   platformColumns,
   type PlatformInfo,
 } from "../platforms";
+import { cleanPitch, type Pitch } from "../pitch";
 import { boostTakenFor, dayLoad, nextFreeDay, premiumLeft } from "../products";
 import { cleanDeal, dealColumns, type Deal } from "../deals";
 import { pingLaunch } from "../indexnow";
@@ -34,7 +35,13 @@ export type LaunchInput = {
   faqs: { q: string; a: string }[];
   app: PlatformInfo;
   deal?: Deal;
+  // Who it's for, the problem and the solution
+  pitch?: Pitch;
 };
+
+// The pitch column doesn't exist until migration 0008 has run
+const missingPitchColumn = (e: { message?: string }) =>
+  /pitch/i.test(e.message ?? "");
 
 // Trims the Premium extras and drops empty or oversized entries
 function cleanExtras(input: LaunchInput) {
@@ -197,6 +204,7 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
     // Sent only with a deal, so launches still save before migration 012 runs
     ...(deal.value && dealColumns(deal.value)),
     // A premium launch holds its spot while the maker pays; it stays hidden until paid
+    pitch: cleanPitch(input.pitch) as Pitch | null | undefined,
     plan: premium ? "premium" : "free",
     status: paid ? "pending_payment" : "pending_review",
     launch_year: week.year,
@@ -212,6 +220,12 @@ export async function createLaunch(input: LaunchInput): Promise<Result> {
     ({ data: product, error } = await insert({
       ...row,
       ...dealColumnsOff,
+    }));
+  // Before migration 0008 the pitch column doesn't exist: save the rest
+  if (error && missingPitchColumn(error))
+    ({ data: product, error } = await insert({
+      ...row,
+      pitch: undefined,
     }));
   if (error || !product) {
     console.error("Launch not saved:", error);
@@ -439,6 +453,7 @@ export type LaunchEdit = {
   faqs: { q: string; a: string }[];
   app: PlatformInfo;
   deal?: Deal;
+  pitch?: Pitch;
 };
 
 // A maker updates their own launch. The address (slug), plan and week stay the
@@ -523,6 +538,8 @@ export async function updateLaunch(
     logo_glyph: name.slice(0, 2).replace(/\s/g, "").toUpperCase() || "W",
     screenshots: input.shots.filter((s) => ownFile(s, user.id)).slice(0, 5),
     ...extras,
+    // Once migration 0008 has run the column exists
+    ...("pitch" in current && { pitch: cleanPitch(input.pitch) }),
     // Once migration 007 has run the columns exist; before that only web is kept
     ...(("platform" in current || app.value.platform !== "web") &&
       platformColumns(app.value)),

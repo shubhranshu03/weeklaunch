@@ -557,6 +557,37 @@ async function ProductDetail({
         </dl>
       </section>
 
+      {product.pitch && (
+        <section
+          aria-labelledby="pitch-title"
+          className="mt-4 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6"
+        >
+          <h2 id="pitch-title" className="font-semibold text-slate-900">
+            {product.name} in short
+          </h2>
+          <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {(
+              [
+                ["Who is it for?", product.pitch.audience],
+                ["Problem", product.pitch.problem],
+                ["Solution", product.pitch.solution],
+              ] as const
+            )
+              .filter(([, text]) => text)
+              .map(([term, text]) => (
+                <div key={term} className="rounded-2xl bg-slate-50 px-4 py-3">
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-brand-700">
+                    {term}
+                  </dt>
+                  <dd className="mt-1 whitespace-pre-line break-words text-sm leading-relaxed text-slate-700">
+                    {text}
+                  </dd>
+                </div>
+              ))}
+          </dl>
+        </section>
+      )}
+
       {product.highlights.length > 0 && (
         <section
           aria-labelledby="why-title"

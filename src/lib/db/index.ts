@@ -48,6 +48,7 @@ const tables: Record<string, TableInfo> = {
       "faqs",
       "get_from",
       "share_links",
+      "pitch",
     ],
     bool: ["boosted", "verified", "apple_silicon", "is_sample"],
   },

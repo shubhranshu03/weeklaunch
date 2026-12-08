@@ -1,3 +1,4 @@
+import type { Pitch } from "./pitch";
 import type { Deal } from "./deals";
 import type { PlatformInfo } from "./platforms";
 
@@ -20,6 +21,8 @@ export type Product = {
   // Premium only: "Why choose us" points and the maker's own FAQ
   highlights: string[];
   faqs: { q: string; a: string }[];
+  // Who it's for, the problem and the solution, in the maker's words
+  pitch?: Pitch;
   // Launch day (Day 1 = Nov 2, 2026)
   day: number;
   // People following the launch for updates

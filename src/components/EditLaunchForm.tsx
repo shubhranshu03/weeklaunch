@@ -15,6 +15,8 @@ import { updateLaunch, type LaunchEdit } from "@/lib/actions/launches";
 import { productCategories } from "@/lib/data";
 import { uploadImage } from "@/lib/upload";
 import { emptyDeal } from "@/lib/deals";
+import { emptyPitch } from "@/lib/pitch";
+import { PitchFields } from "./PitchFields";
 import { DealFields } from "./DealFields";
 import { PlatformFields } from "./PlatformFields";
 import { PremiumExtras } from "./SubmitForm";
@@ -67,6 +69,7 @@ export function EditLaunchForm({
     highlights: initial.highlights.length ? initial.highlights : ["", "", ""],
     faqs: initial.faqs.length ? initial.faqs : [{ q: "", a: "" }],
     deal: initial.deal ?? emptyDeal,
+    pitch: initial.pitch ?? emptyPitch,
   });
   const [uploading, setUploading] = useState(0);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(
@@ -165,6 +168,10 @@ export function EditLaunchForm({
             maxLength={1000}
           />
         </Field>
+        <PitchFields
+          value={form.pitch ?? emptyPitch}
+          onChange={(v) => set("pitch", v)}
+        />
         <div>
           <span className="text-sm font-semibold text-slate-900">
             Categories{" "}

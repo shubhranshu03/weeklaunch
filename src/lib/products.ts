@@ -1,3 +1,4 @@
+import { cleanPitch, type Pitch } from "./pitch";
 import "server-only";
 import { unstable_cache } from "next/cache";
 import {
@@ -38,6 +39,8 @@ export type ProductRowDb = {
   highlights: string[] | null;
   share_links?: string[] | null;
   faqs: { q: string; a: string }[] | null;
+  // Missing until migration 0008 (pitch) has run
+  pitch?: Partial<Pitch> | null;
   plan: "free" | "premium";
   boosted: boolean;
   status: LaunchStatus;
@@ -112,6 +115,7 @@ export function toProduct(r: ProductRowDb): Product {
     // Only shown while the launch is Premium
     highlights: r.plan === "premium" ? (r.highlights ?? []) : [],
     faqs: r.plan === "premium" ? (r.faqs ?? []) : [],
+    pitch: cleanPitch(r.pitch) ?? undefined,
     day: r.launch_day,
     year: r.launch_year,
     maker: r.maker

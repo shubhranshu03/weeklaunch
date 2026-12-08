@@ -1,5 +1,7 @@
 "use client";
 
+import { emptyPitch, type Pitch } from "@/lib/pitch";
+import { PitchFields } from "./PitchFields";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import {
@@ -79,6 +81,8 @@ type Form = {
   faqs: { q: string; a: string }[];
   app: PlatformInfo;
   deal: Deal;
+  // Who it's for, the problem and the solution
+  pitch: Pitch;
 };
 
 const MAX_EXTRAS = 5;
@@ -98,6 +102,7 @@ const empty: Form = {
   faqs: [{ q: "", a: "" }],
   app: webApp,
   deal: emptyDeal,
+  pitch: emptyPitch,
 };
 
 const MAX_SHOTS = 5;
@@ -479,6 +484,7 @@ export function SubmitForm({
         faqs: form.faqs,
         app: form.app,
         deal: form.deal,
+        pitch: form.pitch,
       });
       if (!res.ok) {
         setError(res.error);
@@ -986,6 +992,10 @@ export function SubmitForm({
                       />
                     </Field>
                     <DescriptionStrength text={form.description} />
+                    <PitchFields
+                      value={form.pitch}
+                      onChange={(v) => set("pitch", v)}
+                    />
                     <div>
                       <Field
                         label="Website"

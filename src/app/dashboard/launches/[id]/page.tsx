@@ -86,6 +86,7 @@ async function Edit({ params }: { params: Promise<{ id: string }> }) {
         faqs: data.faqs ?? [],
         app: toProduct(data).app,
         deal: toProduct(data).deal,
+        pitch: toProduct(data).pitch,
       }}
     />
   );
