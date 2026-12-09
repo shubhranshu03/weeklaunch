@@ -53,22 +53,32 @@ async function Front() {
   return (
     <BrowseShell>
       <Hero feed={feed} />
-      {/* Phones skip the big hero: a short heading and launch button instead */}
-      <section className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-gradient-to-r from-brand-50 to-white p-4 sm:hidden">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-bold leading-tight tracking-tight text-slate-900">
-            Launch your product{" "}
-            <span className="text-brand-600">today</span>
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Free, live the same day. Get found on Google and AI.
-          </p>
+      {/* Phones skip the big hero: a short, centered heading and launch button instead */}
+      <section className="rounded-2xl border border-slate-200 bg-gradient-to-b from-brand-50/80 to-white px-4 py-5 text-center sm:hidden">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5">
+          <AiLogos />
+          <span className="text-xs text-slate-600">
+            Get found by{" "}
+            <strong className="font-semibold text-slate-900">
+              ChatGPT, Claude, Gemini
+            </strong>{" "}
+            and more
+          </span>
         </div>
+        <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-slate-900">
+          Launch your product{" "}
+          <span className="bg-gradient-to-r from-brand-500 to-fuchsia-500 bg-clip-text text-transparent">
+            today
+          </span>
+        </h2>
+        <p className="mt-1.5 text-sm text-slate-500">
+          Free, live the same day. Get found on Google and AI.
+        </p>
         <Link
           href="/submit"
-          className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-700"
+          className="mt-4 inline-flex h-10 items-center gap-1 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white hover:bg-slate-700"
         >
-          Launch <ArrowRight className="size-4" />
+          Launch your product <ArrowRight className="size-4" />
         </Link>
       </section>
       <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-slate-500">
