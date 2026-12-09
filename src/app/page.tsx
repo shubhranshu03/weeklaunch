@@ -53,6 +53,24 @@ async function Front() {
   return (
     <BrowseShell>
       <Hero feed={feed} />
+      {/* Phones skip the big hero: a short heading and launch button instead */}
+      <section className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-gradient-to-r from-brand-50 to-white p-4 sm:hidden">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg font-bold leading-tight tracking-tight text-slate-900">
+            Launch your product{" "}
+            <span className="text-brand-600">today</span>
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Free, live the same day. Get found on Google and AI.
+          </p>
+        </div>
+        <Link
+          href="/submit"
+          className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-700"
+        >
+          Launch <ArrowRight className="size-4" />
+        </Link>
+      </section>
       <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-slate-500">
         <span className="hidden sm:inline">Explore IndieShip:</span>
         <Link
