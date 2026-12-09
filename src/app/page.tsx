@@ -90,7 +90,7 @@ async function Front() {
 function Hero({ feed }: { feed: Feed }) {
   const s = feed.stats;
   return (
-    <section className="rounded-2xl border border-slate-200 bg-gradient-to-b from-brand-50/80 to-white px-4 py-7 text-center sm:px-10 sm:py-8">
+    <section className="hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-brand-50/80 to-white px-4 py-7 text-center sm:block sm:px-10 sm:py-8">
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
         <AiLogos />
         <span className="text-sm text-slate-600">
