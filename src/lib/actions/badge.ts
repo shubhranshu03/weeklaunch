@@ -3,9 +3,12 @@
 import { revalidateTag } from "next/cache";
 import { getCurrentUser } from "../auth";
 import { findBadge } from "../badgeCheck";
+import { dayNumber } from "../days";
+import { pingLaunch } from "../indexnow";
 import { db } from "@/lib/db";
 
-type Result = { ok: true } | { ok: false; error: string };
+// approved: the launch was waiting for review and is now approved
+type Result = { ok: true; approved?: boolean } | { ok: false; error: string };
 
 // A maker asks us to look for the IndieShip badge on their website
 export async function verifyBadge(productId: string): Promise<Result> {
@@ -36,9 +39,14 @@ export async function verifyBadge(productId: string): Promise<Result> {
         "We opened your site but didn't find the badge yet. Check it's published (not just saved), that the link wasn't changed, and that it's in the page's HTML, not only added by JavaScript. Then try again.",
     };
 
+  // A verified badge approves a launch waiting for review: no admin step
+  const approve = product.status === "pending_review";
   const { error } = await admin
     .from("products")
-    .update({ badge_verified_at: new Date().toISOString() })
+    .update({
+      badge_verified_at: new Date().toISOString(),
+      ...(approve && { status: "approved" }),
+    })
     .eq("id", product.id);
   if (error)
     return {
@@ -48,5 +56,8 @@ export async function verifyBadge(productId: string): Promise<Result> {
 
   revalidateTag("products", "max");
   revalidateTag(`product:${product.slug}`, "max");
-  return { ok: true };
+  // Approved on or after its launch day: it's live now
+  if (approve && product.launch_day <= dayNumber(new Date()))
+    pingLaunch(product.slug);
+  return { ok: true, approved: approve };
 }

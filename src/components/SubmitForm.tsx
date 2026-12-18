@@ -116,7 +116,7 @@ const plans = [
     icon: Rocket,
     features: [
       ["Up to 5 free products per account", true],
-      ["Goes live today after a quick review", true],
+      ["Approved instantly when you add our badge", true],
       ["Your own product page", true],
       ["Upvotes, comments and reviews", true],
       ["On the home page after you add our badge", true],
@@ -666,11 +666,11 @@ export function SubmitForm({
             {form.name} is saved! Add our badge to reach the home page
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-slate-500">
-            It goes live on {dayLabel(done.day)}. Free launches show on the
-            IndieShip home page once the badge is on your site, and your link
-            becomes a dofollow backlink. The badge shows your live upvotes, so
-            your visitors can come and vote. Skip it and your launch still gets
-            its own page, but it stays off the home page.
+            It goes live on {dayLabel(done.day)}. Add the badge and your launch is
+            approved right away, shows on the IndieShip home page, and your
+            link becomes a dofollow backlink. The badge shows your live upvotes, so
+            your visitors can come and vote. Skip it and we review it by hand
+            within 24 hours, and it stays off the home page.
           </p>
         </div>
         <div className="mx-auto mt-8 max-w-2xl">
@@ -1441,7 +1441,7 @@ export function SubmitForm({
                         <strong className="text-slate-900">
                           {freeWeekInfo.label}
                         </strong>{" "}
-                        after a quick review. Go Premium to be featured at the top for a week.
+                        after a quick review, or right away once you add our badge. Go Premium to be featured at the top for a week.
                       </p>
                     )}
                   </div>

@@ -210,15 +210,15 @@ async function Launches({
       {badge === "verified" && (
         <p className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
           <CircleCheck className="size-4 shrink-0" />
-          Badge found, thanks! Your launch is in the review queue, and your link
-          becomes a dofollow backlink.
+          Badge found, thanks! Your launch is approved, and your link becomes a
+          dofollow backlink.
         </p>
       )}
       {badge === "skipped" && (
         <p className="mt-4 flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-700">
           <CircleCheck className="size-4 shrink-0 text-emerald-600" />
           Your launch is in the review queue. Add the badge any time below to
-          turn your link into a dofollow backlink.
+          get approved right away and turn your link into a dofollow backlink.
         </p>
       )}
 
