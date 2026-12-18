@@ -53,7 +53,7 @@ export const PREMIUM_PRICE = 29;
 // applies it for the buyer. Set to null to end the offer.
 export const LAUNCH_OFFER: { code: string; price: number } | null = {
   code: "LAUNCH19",
-  price: 19,
+  price: 9,
 };
 // What a Premium launch costs today
 // Free products each account can list (unlimited after a Premium launch)
