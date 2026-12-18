@@ -2,6 +2,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { ImageResponse } from "next/og";
 import { getUpcomingLaunch } from "@/lib/products";
 import { dayStart } from "@/lib/days";
+import { imageType, MEDIA_PATH, mediaBucket } from "@/lib/media";
 
 // Drawn at the usual 1200 × 630: twice that size is more work than the
 // Workers free plan allows per request
@@ -31,14 +32,27 @@ async function siteFile(origin: string, path: string) {
   return res;
 }
 
-// A logo for the card: site paths are embedded, so the image renderer never
-// has to fetch this server's own address
+// A logo for the card, embedded so the image renderer never has to fetch this
+// server's own address. Uploaded logos (/media/...) live in R2, not in the
+// static files. The renderer only draws PNG and JPG, so anything else (WebP,
+// a missing file) returns null and the card shows the initial instead of failing.
 async function logoSrc(origin: string, url: string) {
   if (!url.startsWith("/")) return url;
-  const res = await siteFile(origin, url);
-  const type = res.headers.get("content-type") ?? "image/png";
-  const data = Buffer.from(await res.arrayBuffer()).toString("base64");
-  return `data:${type};base64,${data}`;
+  try {
+    let bytes: Uint8Array;
+    if (url.startsWith(MEDIA_PATH)) {
+      const object = await mediaBucket().get(url.slice(MEDIA_PATH.length));
+      if (!object) return null;
+      bytes = new Uint8Array(await new Response(object.body).arrayBuffer());
+    } else {
+      bytes = new Uint8Array(await (await siteFile(origin, url)).arrayBuffer());
+    }
+    const type = imageType(bytes);
+    if (type !== "png" && type !== "jpeg") return null;
+    return `data:image/${type};base64,${Buffer.from(bytes).toString("base64")}`;
+  } catch {
+    return null;
+  }
 }
 
 // The site's own font, loaded per request (Workers can't share it between requests)
@@ -174,10 +188,10 @@ export async function GET(
 
         {/* The product */}
         <div style={{ display: "flex", alignItems: "center", gap: px(44) }}>
-          {launch.logo.url ? (
+          {logo ? (
             // eslint-disable-next-line @next/next/no-img-element -- rendered into the share image
             <img
-              src={logo!}
+              src={logo}
               width={px(176)}
               height={px(176)}
               style={{

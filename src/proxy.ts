@@ -25,12 +25,29 @@ function toSignIn(request: NextRequest) {
 // The one public address: www and the old workers.dev address move there
 const canonicalHost = new URL(SITE_URL).host;
 
+// How the visitor reached us: Cloudflare says so in cf-visitor, other hosts in
+// x-forwarded-proto, and otherwise the request's own address
+function visitedOverHttp(request: NextRequest) {
+  const visitor = request.headers.get("cf-visitor");
+  if (visitor) return /"scheme"\s*:\s*"http"/.test(visitor);
+  const proto = request.headers.get("x-forwarded-proto");
+  if (proto) return proto.split(",")[0].trim() === "http";
+  return request.nextUrl.protocol === "http:";
+}
+
 function toCanonical(request: NextRequest) {
   const host = request.headers.get("host") ?? request.nextUrl.host;
-  if (host === canonicalHost) return null;
-  if (!host.startsWith("www.") && !host.endsWith(".workers.dev")) return null;
   // Only page visits; anything that posts data keeps working where it is
   if (request.method !== "GET" && request.method !== "HEAD") return null;
+  // http://indieship.app showed the same pages as https: one copy for Google
+  const insecure = host === canonicalHost && visitedOverHttp(request);
+  if (host === canonicalHost && !insecure) return null;
+  if (
+    !insecure &&
+    !host.startsWith("www.") &&
+    !host.endsWith(".workers.dev")
+  )
+    return null;
   const { pathname, search } = request.nextUrl;
   return NextResponse.redirect(`${SITE_URL}${pathname}${search}`, 301);
 }
