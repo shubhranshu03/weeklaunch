@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AdBookButton } from "./AdBookButton";
-import { LAUNCH_OFFER, PREMIUM_PAY, PREMIUM_PRICE } from "@/lib/data";
+import { FREE_QUEUE_DAYS, LAUNCH_OFFER, PREMIUM_PAY, PREMIUM_PRICE } from "@/lib/data";
 import {
   ArrowRight,
   Check,
@@ -17,11 +17,12 @@ const launchPlans = [
     name: "Free launch",
     price: "$0",
     period: "forever",
-    blurb: "Launch today for free, after a quick review.",
+    blurb: `Launch for free, ${FREE_QUEUE_DAYS} days after you submit.`,
     icon: Rocket,
     features: [
       "Up to 5 free products per account (unlimited after a Premium launch)",
-      "Goes live today after a quick review",
+      `Goes live ${FREE_QUEUE_DAYS} days after you submit`,
+      "Approved instantly when you add our badge",
       "Your own product page",
       "Upvotes, comments and reviews",
       "Compete for Product of the Day, Week and Month",
@@ -37,7 +38,7 @@ const launchPlans = [
     blurb: "Go live today and be featured for a week.",
     icon: Crown,
     features: [
-      "Live right away: launch today or pick your day",
+      "No wait: go live today or pick your day",
       "Featured on the home page for a full week (7 days)",
       "Unlimited free listings for all your other products",
       "PREMIUM tag and a Visit button",
@@ -88,7 +89,7 @@ const adPlans = [
 export const faqs = [
   {
     q: "Is the free launch really free?",
-    a: `Yes, for up to 5 products per account, and unlimited after a Premium launch ($${PREMIUM_PAY}). You get a launch day, your own product page, upvotes, comments and reviews, with no card needed. Free launches go live today after a quick review, and show on the home page once our badge is on your site.`,
+    a: `Yes, for up to 5 products per account, and unlimited after a Premium launch ($${PREMIUM_PAY}). You get a launch day, your own product page, upvotes, comments and reviews, with no card needed. Free launches go live ${FREE_QUEUE_DAYS} days after you submit (or the first day after that with room). Add our badge and they're approved instantly and show on the home page. Premium launches can go live today.`,
   },
   {
     q: "What's the difference between Free and Premium?",

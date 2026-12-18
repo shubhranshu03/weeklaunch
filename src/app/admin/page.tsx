@@ -28,8 +28,9 @@ export default function AdminPage() {
         Review launches
       </h1>
       <p className="mt-0.5 text-sm text-slate-500">
-        Approved free launches go live on their queue day. Paid launches skip
-        review.
+        Every 15 minutes, free launches whose website opens are approved
+        automatically, and badges are picked up for the home page. Only launches
+        whose site didn&apos;t open, or that copy a live website, wait here.
       </p>
       <Suspense
         fallback={

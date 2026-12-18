@@ -1,7 +1,7 @@
 import "server-only";
 import { revalidateTag } from "next/cache";
 import type { Payment } from "dodopayments/resources/payments";
-import { dayLabel, dayNumber } from "./days";
+import { currentDay, dayLabel, dayNumber } from "./days";
 import { sendOrderAlert, sendOrderThanks } from "./emails/orderAlert";
 import { growthServices } from "./growth";
 import { pingLaunch } from "./indexnow";
@@ -63,10 +63,23 @@ export async function applyDodoPayment(p: Payment) {
       .eq("id", order.product_id)
       .maybeSingle();
     if (product) {
+      // A free launch waiting for its day that upgrades to Premium goes live today
+      const today = currentDay(new Date());
+      const toToday =
+        order.premium &&
+        (product.status === "pending_review" || product.status === "approved") &&
+        product.launch_day > today.number;
+      if (toToday) product.launch_day = today.number;
       await admin
         .from("products")
         .update({
           ...(order.premium && { plan: "premium", verified: true }),
+          ...(toToday && {
+            status: "approved",
+            launch_day: today.number,
+            launch_year: today.year,
+            launch_week: Math.floor((today.number - 1) / 7) + 1,
+          }),
           ...(order.boost && { boosted: true }),
           // Paid launches go live without waiting for review
           ...(product.status === "pending_payment" && {

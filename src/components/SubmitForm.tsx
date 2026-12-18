@@ -39,6 +39,7 @@ import { autofillFromSite, type AutofillFields } from "@/lib/actions/autofill";
 import { createLaunch } from "@/lib/actions/launches";
 import {
   BOOST_PRICE,
+  FREE_QUEUE_DAYS,
   LAUNCH_OFFER,
   PREMIUM_CAPACITY,
   PREMIUM_PAY,
@@ -59,6 +60,7 @@ import {
 import { AdvertiseOptions } from "./AdvertiseOptions";
 import { DealFields } from "./DealFields";
 import { BadgeStep } from "./BadgeStep";
+import { PayButton } from "./PayButton";
 import { PlatformFields, platformIncomplete } from "./PlatformFields";
 import { ShareKit } from "./ShareKit";
 
@@ -116,6 +118,7 @@ const plans = [
     icon: Rocket,
     features: [
       ["Up to 5 free products per account", true],
+      [`Goes live ${FREE_QUEUE_DAYS} days after you submit`, true],
       ["Approved instantly when you add our badge", true],
       ["Your own product page", true],
       ["Upvotes, comments and reviews", true],
@@ -137,7 +140,7 @@ const plans = [
     blurb: "Live today, featured for a week",
     icon: Crown,
     features: [
-      ["Goes live right away, no review wait", true],
+      [`Goes live today, no ${FREE_QUEUE_DAYS}-day wait`, true],
       ["Your own product page", true],
       ["Upvotes, comments and reviews", true],
       ["Dofollow backlink, no badge needed", true],
@@ -654,6 +657,8 @@ export function SubmitForm({
   );
   const total =
     (form.plan === "premium" ? PREMIUM_PAY : 0) + (boost ? BOOST_PRICE : 0);
+  // Premium spots still open today (upcoming starts with today)
+  const todayLeft = upcoming[0] ? (premiumSpots[upcoming[0].number] ?? 0) : 0;
 
   if (done && form.plan === "free") {
     return (
@@ -669,10 +674,13 @@ export function SubmitForm({
             It goes live on {dayLabel(done.day)}. Add the badge and your launch is
             approved right away, shows on the IndieShip home page, and your
             link becomes a dofollow backlink. The badge shows your live upvotes, so
-            your visitors can come and vote. Skip it and we review it by hand
-            within 24 hours, and it stays off the home page.
+            your visitors can come and vote. Skip it and your launch still goes
+            live on its day, but it stays off the home page.
           </p>
         </div>
+        {paymentsReady && todayLeft > 0 && (
+          <UpgradeNow productId={done.id} day={done.day} left={todayLeft} />
+        )}
         <div className="mx-auto mt-8 max-w-2xl">
           <BadgeStep
             productId={done.id}
@@ -1254,8 +1262,16 @@ export function SubmitForm({
                             }`}
                           >
                             {premium && (
-                              <span className="badge-pop absolute -top-2.5 right-3 rounded-md bg-amber-300 px-1.5 py-px text-[10px] font-bold uppercase text-slate-900">
-                                Most popular
+                              <span
+                                className={`badge-pop absolute -top-2.5 right-3 rounded-md px-1.5 py-px text-[10px] font-bold uppercase ${
+                                  todayLeft > 0
+                                    ? "bg-amber-300 text-slate-900"
+                                    : "bg-slate-200 text-slate-600"
+                                }`}
+                              >
+                                {todayLeft > 0
+                                  ? `${todayLeft} of ${PREMIUM_CAPACITY} spots left today`
+                                  : "Today sold out · pick a day"}
                               </span>
                             )}
                             <span className="flex items-start justify-between gap-2">
@@ -1441,7 +1457,7 @@ export function SubmitForm({
                         <strong className="text-slate-900">
                           {freeWeekInfo.label}
                         </strong>{" "}
-                        after a quick review, or right away once you add our badge. Go Premium to be featured at the top for a week.
+                        ({FREE_QUEUE_DAYS} days from now, or the first day with room). Add our badge and it&apos;s approved instantly. Go Premium to launch today and be featured at the top for a week.
                       </p>
                     )}
                   </div>
@@ -1762,5 +1778,40 @@ export function PremiumExtras({
         )}
       </div>
     </section>
+  );
+}
+
+// Right after a free launch is saved: skip the wait and go live today with Premium
+function UpgradeNow({
+  productId,
+  day,
+  left,
+}: {
+  productId: string;
+  day: number;
+  left: number;
+}) {
+  return (
+    <div className="mx-auto mt-6 flex max-w-2xl flex-wrap items-center gap-4 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 p-5 text-left text-white">
+      <span className="badge-pop flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-300 text-slate-900">
+        <Crown className="size-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">
+          Don&apos;t want to wait until {dayLabel(day)}?
+        </span>
+        <span className="block text-sm text-white/80">
+          Go Premium and launch today, featured on the home page for 7 days.
+          Only {left} of {PREMIUM_CAPACITY} spots left today.
+        </span>
+      </span>
+      <PayButton
+        productId={productId}
+        premium
+        className="btn-pop flex h-10 items-center gap-1.5 rounded-xl bg-amber-300 px-4 text-sm font-bold text-slate-900 hover:bg-amber-200"
+      >
+        Go live today for ${PREMIUM_PAY}
+      </PayButton>
+    </div>
   );
 }

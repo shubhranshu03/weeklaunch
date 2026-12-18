@@ -17,7 +17,7 @@ import { pingLaunch } from "../indexnow";
 import { sendSubmissionAlert } from "../emails/submissionAlert";
 import { ownMedia } from "../media";
 import { db } from "@/lib/db";
-import { dayLabel, dayKey, dayNumber, daysAround } from "../days";
+import { currentDay, dayLabel, dayKey, dayNumber, daysAround } from "../days";
 
 export type LaunchInput = {
   name: string;
@@ -316,12 +316,17 @@ export async function payForLaunch(
   }
   if (!premium && !boost) return { ok: false, error: "Already paid." };
 
-  const week = {
-    year: product.launch_year,
-    number: product.launch_day,
-    label: "",
-  };
-  if (week.number <= dayNumber(new Date()))
+  // A free launch still waiting for its day that upgrades to Premium skips the
+  // wait: it goes live today (the payment moves it, see payments.ts)
+  const toToday =
+    premium &&
+    product.plan === "free" &&
+    (product.status === "pending_review" || product.status === "approved") &&
+    product.launch_day > dayNumber(new Date());
+  const week = toToday
+    ? currentDay(new Date())
+    : { year: product.launch_year, number: product.launch_day, label: "" };
+  if (!toToday && week.number <= dayNumber(new Date()))
     return {
       ok: false,
       error: `${dayLabel(week.number)} has already started, so it can't be paid for now.`,

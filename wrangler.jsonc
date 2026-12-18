@@ -1,12 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
+  // worker.ts wraps the built app (.open-next/worker.js) and adds the schedule below
+  "main": "worker.ts",
   "name": "weeklaunch",
   "compatibility_date": "2026-11-20",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // indieship.app is the site; www redirects to it (see src/proxy.ts)
   // Keep the old address answering: payment webhooks may still point at it
   "workers_dev": true,
+  // Every 15 minutes: approve waiting free launches and find badges (src/lib/autoReview.ts)
+  "triggers": { "crons": ["*/15 * * * *"] },
   "routes": [
     { "pattern": "indieship.app", "custom_domain": true },
     { "pattern": "www.indieship.app", "custom_domain": true }
