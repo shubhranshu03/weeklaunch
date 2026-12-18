@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Clock, Crown, Flame, Rocket, Trophy } from "lucide-react";
+import { PREMIUM_PAY } from "@/lib/data";
 import type { HomeFeed as Feed } from "@/lib/feed";
 import { isFeatured as featured } from "@/lib/featured";
 import { voteRanks } from "@/lib/ranks";
@@ -52,8 +53,10 @@ export function HomeFeed({ feed }: { feed: Feed }) {
         </div>
       </div>
 
-      {/* Premium launches stay on the home page for their first 7 days */}
-      {feed.featured.length > 0 && (
+      {/* Premium launches stay on the home page for their first 7 days. The
+          section always shows: an open slot invites makers to take it */}
+      {(
+
         <section aria-labelledby="featured-week" className="mb-8 mt-4">
           <div className="flex items-baseline justify-between gap-3 border-b border-slate-200 pb-2">
             <h2
@@ -81,6 +84,7 @@ export function HomeFeed({ feed }: { feed: Feed }) {
                 trending={hot.has(p.slug)}
               />
             ))}
+            {feed.featured.length < 3 && <OpenFeaturedSlot />}
           </ol>
         </section>
       )}
@@ -284,5 +288,33 @@ function NoLaunches() {
         Launch your product <ArrowRight className="size-4" />
       </Link>
     </div>
+  );
+}
+
+// An open "Featured this week" spot: what a Premium launch gets, right where it would show
+function OpenFeaturedSlot() {
+  return (
+    <li>
+      <Link
+        href="/submit"
+        className="group flex items-center gap-4 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-4 transition hover:border-amber-400 hover:bg-amber-50"
+      >
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-amber-300 text-slate-900">
+          <Crown className="size-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold text-slate-900">
+            Your launch could be here
+          </span>
+          <span className="block text-sm text-slate-600">
+            Go Premium: live today, featured here for 7 days, PREMIUM tag and a
+            dofollow backlink. ${PREMIUM_PAY} one-time.
+          </span>
+        </span>
+        <span className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-brand-700 group-hover:underline sm:flex">
+          Launch now <ArrowRight className="size-4" />
+        </span>
+      </Link>
+    </li>
   );
 }
