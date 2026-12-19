@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* night: styles that apply only in night mode */
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
 /* Clean, modern look: white cards on a light gray page, violet accent */
 :root {
   --background: #f7f8fb;

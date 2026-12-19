@@ -238,7 +238,7 @@ function Block({ b }: { b: BlogBlock }) {
       return (
         <div className="mt-6">
           <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[640px] border-collapse bg-white text-left text-sm">
               <thead className="bg-slate-50">
                 <tr>
                   {b.head.map((h) => (
@@ -254,7 +254,7 @@ function Block({ b }: { b: BlogBlock }) {
               </thead>
               <tbody>
                 {b.rows.map((r, i) => (
-                  <tr key={i} className="odd:bg-white even:bg-slate-50/50">
+                  <tr key={i} className="even:bg-slate-50">
                     {r.map((c, j) => (
                       <td
                         key={j}
@@ -279,8 +279,8 @@ function Block({ b }: { b: BlogBlock }) {
       return (
         <div className="mt-5">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 night:border-emerald-500/30 night:bg-emerald-500/10">
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-800 night:text-emerald-300">
                 <ThumbsUp className="size-4" /> Pros
               </p>
               <ul className="mt-2 space-y-1.5">
@@ -294,8 +294,8 @@ function Block({ b }: { b: BlogBlock }) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-4">
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-rose-800">
+            <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-4 night:border-rose-500/30 night:bg-rose-500/10">
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-rose-800 night:text-rose-300">
                 <ThumbsDown className="size-4" /> Cons
               </p>
               <ul className="mt-2 space-y-1.5">
@@ -311,7 +311,7 @@ function Block({ b }: { b: BlogBlock }) {
             </div>
           </div>
           {b.bestFor && (
-            <p className="mt-3 rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white">
+            <p className="mt-3 rounded-lg bg-[#0f172a] px-4 py-2.5 text-sm text-[#e2e8f0] night:ring-1 night:ring-slate-200">
               <span className="font-semibold text-amber-300">Best for: </span>
               <Inline text={b.bestFor} />
             </p>
@@ -321,7 +321,7 @@ function Block({ b }: { b: BlogBlock }) {
     case "callout":
       return (
         <div
-          className={`mt-6 rounded-xl border-l-4 p-4 ${b.tone === "warn" ? "border-amber-400 bg-amber-50" : "border-brand-500 bg-brand-500/5"}`}
+          className={`mt-6 rounded-xl border-l-4 p-4 ${b.tone === "warn" ? "border-amber-400 bg-amber-50 night:bg-amber-400/10" : "border-brand-500 bg-brand-500/5"}`}
         >
           {b.title && <p className="font-semibold text-slate-900">{b.title}</p>}
           <p className="mt-1 leading-relaxed text-slate-700">
@@ -331,7 +331,7 @@ function Block({ b }: { b: BlogBlock }) {
       );
     case "code":
       return (
-        <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm leading-relaxed text-slate-100">
+        <pre className="mt-4 overflow-x-auto rounded-xl bg-[#0f172a] p-4 text-sm leading-relaxed text-[#e2e8f0] night:ring-1 night:ring-slate-200">
           <code>{b.text}</code>
         </pre>
       );
@@ -509,7 +509,7 @@ async function Post({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
               </div>
               <Link
                 href="/directory-submission"
-                className="group block rounded-2xl bg-slate-900 p-5 text-white"
+                className="group block rounded-2xl bg-[#0f172a] p-5 text-white night:ring-1 night:ring-slate-200"
               >
                 <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
                   <span className="size-1.5 rounded-full bg-emerald-400" />
@@ -528,7 +528,7 @@ async function Post({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
                       width={28}
                       height={28}
                       loading="lazy"
-                      className={`size-7 rounded-full border-2 border-slate-900 bg-white p-0.5 ${i ? "-ml-2" : ""}`}
+                      className={`size-7 rounded-full border-2 border-[#0f172a] bg-[#ffffff] p-0.5 ${i ? "-ml-2" : ""}`}
                     />
                   ))}
                   <span className="ml-2 text-xs font-medium text-white/70">+95 more</span>
