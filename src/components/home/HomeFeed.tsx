@@ -143,6 +143,28 @@ export function HomeFeed({ feed }: { feed: Feed }) {
               </ol>
             )}
           </section>
+
+          {/* Tops today's list up so the home page always shows a full list */}
+          {feed.more.length > 0 && (
+            <section id="more-launches" className="mt-10">
+              <SectionHeading
+                title="More recent launches"
+                hint="From the last few days, newest first"
+              />
+              <ol className="mt-4 space-y-3">
+                {feed.more.map((p) => (
+                  <LaunchRow
+                    key={p.slug}
+                    product={p}
+                    award={award(p.slug)}
+                    featured={isFeatured(p)}
+                    trending={hot.has(p.slug)}
+                    showDay
+                  />
+                ))}
+              </ol>
+            </section>
+          )}
         </div>
       )}
 
