@@ -89,6 +89,9 @@ export type HomeFeed = {
   todayLabel: string;
   // Live launches of today: featured first, then by votes
   launches: Product[];
+  // Earlier launches under today's, so the list always shows at least
+  // HOME_MIN_LAUNCHES products, newest first
+  more: Product[];
   top: FeedSection[];
   recent: Product[];
   trending: Product[];
@@ -103,6 +106,9 @@ export type HomeFeed = {
   // Real launches per day over the last 30 days, oldest first, and their upvotes
   pulse: { byDay: number[]; launches: number; votes: number };
 };
+
+// The home page lists at least this many launches: today's, then earlier ones
+export const HOME_MIN_LAUNCHES = 20;
 
 // Premium launches, and free ones whose badge is verified
 export const onHomePage = (p: Product) =>
@@ -187,11 +193,16 @@ async function getHomeFeedUncached(): Promise<HomeFeed> {
   const recent = [...all]
     .sort((a, b) => b.day - a.day || byVotes(a, b))
     .slice(0, 30);
+  const more = live
+    .filter((p) => p.day < today && !p.sample)
+    .sort((a, b) => b.day - a.day || byVotes(a, b))
+    .slice(0, Math.max(0, HOME_MIN_LAUNCHES - launches.length));
 
   return {
     today,
     todayLabel: dayLabel(today),
     launches,
+    more,
     top: sections,
     recent,
     trending,
