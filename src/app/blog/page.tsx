@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Newspaper } from "lucide-react";
 import { Footer } from "@/components/Footer";
-import {
-  BrowseShell,
-} from "@/components/home/BrowseShell";
+import { ReadingShell } from "@/components/ReadingShell";
 import { coverUrl, postDate, posts } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -18,7 +16,7 @@ export default function BlogPage() {
   return (
     <div className="flex flex-1 flex-col">
       <>
-        <BrowseShell>
+        <ReadingShell>
           <section className="rounded-2xl border border-slate-200 bg-gradient-to-b from-brand-50/80 to-white px-5 py-9 text-center sm:px-10">
             <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600">
               <Newspaper className="size-6" />
@@ -71,7 +69,7 @@ export default function BlogPage() {
               </li>
             ))}
           </ul>
-        </BrowseShell>
+        </ReadingShell>
       </>
       <Footer cta={false} />
     </div>
