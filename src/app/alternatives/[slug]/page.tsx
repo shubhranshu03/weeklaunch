@@ -4,9 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRight, Shuffle } from "lucide-react";
 import { Footer } from "@/components/Footer";
-import {
-  BrowseShell,
-} from "@/components/home/BrowseShell";
+import { ReadingShell } from "@/components/ReadingShell";
 import { bestAward, LaunchRow } from "@/components/home/LaunchRow";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductLogo } from "@/components/ProductRow";
@@ -78,7 +76,7 @@ async function Page({
           })),
         }}
       />
-      <BrowseShell>
+      <ReadingShell>
         <section className="rounded-2xl border border-slate-200 bg-gradient-to-b from-brand-50/80 to-white px-5 py-7 sm:px-10">
           <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
             <Link href="/" className="hover:text-slate-900">
@@ -167,7 +165,7 @@ async function Page({
             </ol>
           </section>
         )}
-      </BrowseShell>
+      </ReadingShell>
     </>
   );
 }

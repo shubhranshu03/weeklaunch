@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Shuffle } from "lucide-react";
 import { Footer } from "@/components/Footer";
-import {
-  BrowseShell,
-} from "@/components/home/BrowseShell";
+import { ReadingShell } from "@/components/ReadingShell";
 import { ProductLogo } from "@/components/ProductRow";
 import { alternativesHref, alternativesTo } from "@/lib/alternatives";
 import { getAllProducts } from "@/lib/products";
@@ -20,9 +18,9 @@ export default function AlternativesIndex() {
   return (
     <div className="flex flex-1 flex-col">
       <>
-        <BrowseShell>
+        <ReadingShell>
           <List />
-        </BrowseShell>
+        </ReadingShell>
       </>
       <Footer cta={false} />
     </div>
