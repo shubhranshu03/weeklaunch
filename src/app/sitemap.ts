@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 import { alternativesTo } from "@/lib/alternatives";
 import { posts } from "@/lib/blog";
+import {
+  launchPlatforms,
+  platformAlternativesHref,
+  platformVsHref,
+} from "@/lib/launchPlatforms";
 import { categoryHref } from "@/lib/categories";
 import { compareHref, comparePairs } from "@/lib/compare";
 import { productCategories, type Product } from "@/lib/data";
@@ -115,6 +120,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: weekly,
       lastModified: latest,
     },
+    // Launch platforms: "<platform> alternatives" and "IndieShip vs <platform>"
+    ...launchPlatforms.flatMap((p) => [
+      {
+        path: platformAlternativesHref(p.slug),
+        priority: 0.8,
+        changeFrequency: monthly,
+        lastModified: fixed(p.checked),
+      },
+      {
+        path: platformVsHref(p.slug),
+        priority: 0.7,
+        changeFrequency: monthly,
+        lastModified: fixed(p.checked),
+      },
+    ]),
+    ...(launchPlatforms.length
+      ? [
+          {
+            path: "/vs",
+            priority: 0.6,
+            changeFrequency: monthly,
+            lastModified: fixed(
+              launchPlatforms.map((p) => p.checked).sort().at(-1)!,
+            ),
+          },
+        ]
+      : []),
     // Alternatives pages change when the product or one of its alternatives does
     ...all
       .filter((p) => alternativesIndexable(p, all))

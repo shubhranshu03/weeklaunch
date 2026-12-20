@@ -6,6 +6,11 @@ import { ReadingShell } from "@/components/ReadingShell";
 import { ProductLogo } from "@/components/ProductRow";
 import { alternativesHref, alternativesTo } from "@/lib/alternatives";
 import { getAllProducts } from "@/lib/products";
+import {
+  launchPlatforms,
+  platformAlternativesHref,
+  platformLogo,
+} from "@/lib/launchPlatforms";
 
 export const metadata: Metadata = {
   title: "Alternatives to popular tools, from indie makers",
@@ -46,6 +51,46 @@ async function List() {
           similar launches from indie makers.
         </p>
       </section>
+      {launchPlatforms.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold text-slate-900">
+            Alternatives to launch platforms
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Where else to launch, with real prices, wait times and link types.
+          </p>
+          <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {launchPlatforms.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={platformAlternativesHref(p.slug)}
+                  className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition-shadow hover:shadow-lg"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={platformLogo(p.domain)}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className="size-8 rounded-lg bg-[#ffffff] p-1"
+                  />
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold text-slate-900 group-hover:text-brand-700">
+                      {p.name} alternatives
+                    </span>
+                    <span className="block truncate text-xs text-slate-500">
+                      Launch platform
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-10 text-lg font-semibold text-slate-900">
+            Alternatives to products launched on IndieShip
+          </h2>
+        </section>
+      )}
       <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {products.map((p) => (
           <li key={p.slug}>

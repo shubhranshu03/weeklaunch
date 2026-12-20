@@ -42,10 +42,12 @@ export function ProductLogo({
 }: {
   logo: Product["logo"];
   name: string;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
 }) {
   const box =
-    size === "sm"
+    size === "xs"
+      ? "size-9 rounded-xl text-xs"
+      : size === "sm"
       ? "size-10 rounded-xl text-sm"
       : size === "lg"
         ? "badge-pop size-20 rounded-2xl text-3xl"

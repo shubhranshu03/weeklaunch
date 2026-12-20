@@ -127,7 +127,7 @@ function Chip({ tile }: { tile: Tile }) {
   );
 }
 
-// Below 1440px, sponsors scroll in a strip above the top bar and fixed along the bottom
+// From 768px to 1440px, sponsors scroll in a strip above the top bar and fixed along the bottom (hidden on phones)
 export function SponsorStrip({
   tiles,
   bottom = false,
@@ -157,7 +157,7 @@ export function SponsorStrip({
   return (
     <div
       aria-label="Sponsors"
-      className={`overflow-hidden bg-slate-50/90 py-2 backdrop-blur min-[1440px]:hidden ${
+      className={`overflow-hidden bg-slate-50/90 py-2 backdrop-blur max-md:hidden min-[1440px]:hidden ${
         bottom ? "fixed inset-x-0 bottom-0 z-30 border-t border-slate-200" : ""
       }`}
     >
