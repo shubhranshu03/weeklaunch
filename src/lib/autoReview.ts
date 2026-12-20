@@ -69,7 +69,27 @@ export async function runAutoReview(now = new Date()): Promise<AutoReviewResult>
   for (const r of (liveRows ?? []) as { id: string; website: string }[])
     liveSites.set(siteKey(r.website), r.id);
 
-  const waiting = rows.filter((r) => r.status === "pending_review");
+  // Copies of a website that's already live stay waiting for a person. That
+  // check needs no request, so it doesn't use up one of this run's few checks
+  // (four old copies used to fill every run and block everything behind them).
+  const waiting: Row[] = [];
+  for (const r of rows) {
+    if (r.status !== "pending_review") continue;
+    const other = liveSites.get(siteKey(r.website));
+    if (other && other !== r.id)
+      result.waiting.push({ slug: r.slug, why: "same website as a live launch" });
+    else waiting.push(r);
+  }
+  // Soonest launch day first, so today's launches are checked before later ones.
+  // Launches more than 2 days overdue (their site kept failing) go last, so one
+  // broken site can't hold a check every run.
+  const overdue = (r: Row) => (r.launch_day < today - 2 ? 1 : 0);
+  waiting.sort(
+    (a, b) =>
+      overdue(a) - overdue(b) ||
+      a.launch_day - b.launch_day ||
+      a.created_at.localeCompare(b.created_at),
+  );
   const noBadge = rows.filter(
     (r) =>
       r.status === "approved" &&
@@ -85,6 +105,7 @@ export async function runAutoReview(now = new Date()): Promise<AutoReviewResult>
 
   for (const p of batch) {
     result.checked++;
+    // Two new launches for the same website in one run: approve only the first
     if (p.status === "pending_review") {
       const other = liveSites.get(siteKey(p.website));
       if (other && other !== p.id) {
