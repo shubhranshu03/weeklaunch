@@ -15,13 +15,27 @@ import { getHomeFeed } from "@/lib/feed";
 import { getAllProducts, getProduct } from "@/lib/products";
 import { alternativesIndexable, notIndexed } from "@/lib/quality";
 import { SITE_URL } from "@/lib/site";
+import { PlatformPage } from "@/components/PlatformPage";
+import {
+  getLaunchPlatform,
+  platformAlternativesHref,
+} from "@/lib/launchPlatforms";
 
 
 export async function generateMetadata({
   params,
 }: PageProps<"/alternatives/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  // Another launch platform, like /alternatives/product-hunt
+  const platform = getLaunchPlatform(slug);
+  if (platform)
+    return {
+      title: platform.alternatives.title,
+      description: platform.alternatives.description,
+      alternates: { canonical: platformAlternativesHref(slug) },
+    };
   const [product, all] = await Promise.all([
-    getProduct((await params).slug),
+    getProduct(slug),
     getAllProducts(),
   ]);
   if (!product) return {};
@@ -51,8 +65,11 @@ export default function AlternativesPage({
 async function Page({
   params,
 }: Pick<PageProps<"/alternatives/[slug]">, "params">) {
+  const { slug } = await params;
+  const platform = getLaunchPlatform(slug);
+  if (platform) return <PlatformPage platform={platform} kind="alternatives" />;
   const [product, all, feed] = await Promise.all([
-    params.then((p) => getProduct(p.slug)),
+    getProduct(slug),
     getAllProducts(),
     getHomeFeed(),
   ]);

@@ -7,10 +7,12 @@ import {
   Apple,
   Globe,
   Laptop,
+  Link2,
   Puzzle,
   Smartphone,
 } from "lucide-react";
 import { AiLogos } from "@/components/home/AiLogos";
+import { FounderProof } from "@/components/FounderProof";
 import { JsonLd } from "@/components/JsonLd";
 import { Masthead } from "@/components/paper/Masthead";
 import { Footer } from "@/components/Footer";
@@ -174,6 +176,10 @@ function Landing() {
           </button>
         </form>
 
+        <Suspense fallback={null}>
+          <FounderProof />
+        </Suspense>
+
         <p className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-500">
           Works for
           {worksFor.map((w) => (
@@ -185,7 +191,7 @@ function Landing() {
           ))}
         </p>
 
-        <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { big: "Free", small: "your first launch" },
             { big: "Daily", small: "Product of the Day awards" },
@@ -198,6 +204,19 @@ function Landing() {
               <p className="text-sm text-slate-500">{c.small}</p>
             </div>
           ))}
+          <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-left">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700">
+              <Link2 className="size-5" />
+            </span>
+            <span>
+              <span className="block text-2xl font-bold text-slate-900">
+                DR 35+
+              </span>
+              <span className="block text-sm text-slate-600">
+                Dofollow link with Premium or our badge
+              </span>
+            </span>
+          </div>
           <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-left">
             <AiLogos />
             <p className="text-sm text-slate-500">
