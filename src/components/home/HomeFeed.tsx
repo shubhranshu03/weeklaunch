@@ -319,7 +319,7 @@ function OpenFeaturedSlot() {
     <li>
       <Link
         href="/submit"
-        className="group flex items-center gap-4 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-4 transition hover:border-amber-400 hover:bg-amber-50"
+        className="group flex items-center gap-4 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-4 transition hover:border-amber-400 hover:bg-amber-50 night:border-amber-400/40 night:bg-amber-400/10 night:hover:border-amber-400/70 night:hover:bg-amber-400/15"
       >
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-amber-300 text-slate-900">
           <Crown className="size-5" />
