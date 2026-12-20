@@ -75,6 +75,113 @@
   --color-slate-900: #eef1f6;
   --color-slate-950: #f8fafc;
 }
+/* Night mode: pale tinted boxes (-50/-100/-200) become dark tints, and the dark
+   text on them (-700/-800/-900) becomes light, so every pastel note, card and
+   badge stays readable without per-page night styles */
+:root[data-theme="night"] {
+  --color-amber-50: color-mix(in oklab, var(--color-amber-500) 12%, #11151d);
+  --color-amber-100: color-mix(in oklab, var(--color-amber-500) 22%, #11151d);
+  --color-amber-200: color-mix(in oklab, var(--color-amber-500) 38%, #11151d);
+  --color-amber-700: color-mix(in oklab, var(--color-amber-400) 70%, #ffffff);
+  --color-amber-800: color-mix(in oklab, var(--color-amber-300) 75%, #ffffff);
+  --color-amber-900: color-mix(in oklab, var(--color-amber-300) 55%, #ffffff);
+  --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 12%, #11151d);
+  --color-emerald-100: color-mix(in oklab, var(--color-emerald-500) 22%, #11151d);
+  --color-emerald-200: color-mix(in oklab, var(--color-emerald-500) 38%, #11151d);
+  --color-emerald-700: color-mix(in oklab, var(--color-emerald-400) 70%, #ffffff);
+  --color-emerald-800: color-mix(in oklab, var(--color-emerald-300) 75%, #ffffff);
+  --color-emerald-900: color-mix(in oklab, var(--color-emerald-300) 55%, #ffffff);
+  --color-rose-50: color-mix(in oklab, var(--color-rose-500) 12%, #11151d);
+  --color-rose-100: color-mix(in oklab, var(--color-rose-500) 22%, #11151d);
+  --color-rose-200: color-mix(in oklab, var(--color-rose-500) 38%, #11151d);
+  --color-rose-700: color-mix(in oklab, var(--color-rose-400) 70%, #ffffff);
+  --color-rose-800: color-mix(in oklab, var(--color-rose-300) 75%, #ffffff);
+  --color-rose-900: color-mix(in oklab, var(--color-rose-300) 55%, #ffffff);
+  --color-red-50: color-mix(in oklab, var(--color-red-500) 12%, #11151d);
+  --color-red-100: color-mix(in oklab, var(--color-red-500) 22%, #11151d);
+  --color-red-200: color-mix(in oklab, var(--color-red-500) 38%, #11151d);
+  --color-red-700: color-mix(in oklab, var(--color-red-400) 70%, #ffffff);
+  --color-red-800: color-mix(in oklab, var(--color-red-300) 75%, #ffffff);
+  --color-red-900: color-mix(in oklab, var(--color-red-300) 55%, #ffffff);
+  --color-sky-50: color-mix(in oklab, var(--color-sky-500) 12%, #11151d);
+  --color-sky-100: color-mix(in oklab, var(--color-sky-500) 22%, #11151d);
+  --color-sky-200: color-mix(in oklab, var(--color-sky-500) 38%, #11151d);
+  --color-sky-700: color-mix(in oklab, var(--color-sky-400) 70%, #ffffff);
+  --color-sky-800: color-mix(in oklab, var(--color-sky-300) 75%, #ffffff);
+  --color-sky-900: color-mix(in oklab, var(--color-sky-300) 55%, #ffffff);
+  --color-blue-50: color-mix(in oklab, var(--color-blue-500) 12%, #11151d);
+  --color-blue-100: color-mix(in oklab, var(--color-blue-500) 22%, #11151d);
+  --color-blue-200: color-mix(in oklab, var(--color-blue-500) 38%, #11151d);
+  --color-blue-700: color-mix(in oklab, var(--color-blue-400) 70%, #ffffff);
+  --color-blue-800: color-mix(in oklab, var(--color-blue-300) 75%, #ffffff);
+  --color-blue-900: color-mix(in oklab, var(--color-blue-300) 55%, #ffffff);
+  --color-green-50: color-mix(in oklab, var(--color-green-500) 12%, #11151d);
+  --color-green-100: color-mix(in oklab, var(--color-green-500) 22%, #11151d);
+  --color-green-200: color-mix(in oklab, var(--color-green-500) 38%, #11151d);
+  --color-green-700: color-mix(in oklab, var(--color-green-400) 70%, #ffffff);
+  --color-green-800: color-mix(in oklab, var(--color-green-300) 75%, #ffffff);
+  --color-green-900: color-mix(in oklab, var(--color-green-300) 55%, #ffffff);
+  --color-yellow-50: color-mix(in oklab, var(--color-yellow-500) 12%, #11151d);
+  --color-yellow-100: color-mix(in oklab, var(--color-yellow-500) 22%, #11151d);
+  --color-yellow-200: color-mix(in oklab, var(--color-yellow-500) 38%, #11151d);
+  --color-yellow-700: color-mix(in oklab, var(--color-yellow-400) 70%, #ffffff);
+  --color-yellow-800: color-mix(in oklab, var(--color-yellow-300) 75%, #ffffff);
+  --color-yellow-900: color-mix(in oklab, var(--color-yellow-300) 55%, #ffffff);
+  --color-orange-50: color-mix(in oklab, var(--color-orange-500) 12%, #11151d);
+  --color-orange-100: color-mix(in oklab, var(--color-orange-500) 22%, #11151d);
+  --color-orange-200: color-mix(in oklab, var(--color-orange-500) 38%, #11151d);
+  --color-orange-700: color-mix(in oklab, var(--color-orange-400) 70%, #ffffff);
+  --color-orange-800: color-mix(in oklab, var(--color-orange-300) 75%, #ffffff);
+  --color-orange-900: color-mix(in oklab, var(--color-orange-300) 55%, #ffffff);
+  --color-pink-50: color-mix(in oklab, var(--color-pink-500) 12%, #11151d);
+  --color-pink-100: color-mix(in oklab, var(--color-pink-500) 22%, #11151d);
+  --color-pink-200: color-mix(in oklab, var(--color-pink-500) 38%, #11151d);
+  --color-pink-700: color-mix(in oklab, var(--color-pink-400) 70%, #ffffff);
+  --color-pink-800: color-mix(in oklab, var(--color-pink-300) 75%, #ffffff);
+  --color-pink-900: color-mix(in oklab, var(--color-pink-300) 55%, #ffffff);
+  --color-violet-50: color-mix(in oklab, var(--color-violet-500) 12%, #11151d);
+  --color-violet-100: color-mix(in oklab, var(--color-violet-500) 22%, #11151d);
+  --color-violet-200: color-mix(in oklab, var(--color-violet-500) 38%, #11151d);
+  --color-violet-700: color-mix(in oklab, var(--color-violet-400) 70%, #ffffff);
+  --color-violet-800: color-mix(in oklab, var(--color-violet-300) 75%, #ffffff);
+  --color-violet-900: color-mix(in oklab, var(--color-violet-300) 55%, #ffffff);
+  --color-indigo-50: color-mix(in oklab, var(--color-indigo-500) 12%, #11151d);
+  --color-indigo-100: color-mix(in oklab, var(--color-indigo-500) 22%, #11151d);
+  --color-indigo-200: color-mix(in oklab, var(--color-indigo-500) 38%, #11151d);
+  --color-indigo-700: color-mix(in oklab, var(--color-indigo-400) 70%, #ffffff);
+  --color-indigo-800: color-mix(in oklab, var(--color-indigo-300) 75%, #ffffff);
+  --color-indigo-900: color-mix(in oklab, var(--color-indigo-300) 55%, #ffffff);
+  --color-lime-50: color-mix(in oklab, var(--color-lime-500) 12%, #11151d);
+  --color-lime-100: color-mix(in oklab, var(--color-lime-500) 22%, #11151d);
+  --color-lime-200: color-mix(in oklab, var(--color-lime-500) 38%, #11151d);
+  --color-lime-700: color-mix(in oklab, var(--color-lime-400) 70%, #ffffff);
+  --color-lime-800: color-mix(in oklab, var(--color-lime-300) 75%, #ffffff);
+  --color-lime-900: color-mix(in oklab, var(--color-lime-300) 55%, #ffffff);
+  --color-cyan-50: color-mix(in oklab, var(--color-cyan-500) 12%, #11151d);
+  --color-cyan-100: color-mix(in oklab, var(--color-cyan-500) 22%, #11151d);
+  --color-cyan-200: color-mix(in oklab, var(--color-cyan-500) 38%, #11151d);
+  --color-cyan-700: color-mix(in oklab, var(--color-cyan-400) 70%, #ffffff);
+  --color-cyan-800: color-mix(in oklab, var(--color-cyan-300) 75%, #ffffff);
+  --color-cyan-900: color-mix(in oklab, var(--color-cyan-300) 55%, #ffffff);
+  --color-teal-50: color-mix(in oklab, var(--color-teal-500) 12%, #11151d);
+  --color-teal-100: color-mix(in oklab, var(--color-teal-500) 22%, #11151d);
+  --color-teal-200: color-mix(in oklab, var(--color-teal-500) 38%, #11151d);
+  --color-teal-700: color-mix(in oklab, var(--color-teal-400) 70%, #ffffff);
+  --color-teal-800: color-mix(in oklab, var(--color-teal-300) 75%, #ffffff);
+  --color-teal-900: color-mix(in oklab, var(--color-teal-300) 55%, #ffffff);
+  --color-purple-50: color-mix(in oklab, var(--color-purple-500) 12%, #11151d);
+  --color-purple-100: color-mix(in oklab, var(--color-purple-500) 22%, #11151d);
+  --color-purple-200: color-mix(in oklab, var(--color-purple-500) 38%, #11151d);
+  --color-purple-700: color-mix(in oklab, var(--color-purple-400) 70%, #ffffff);
+  --color-purple-800: color-mix(in oklab, var(--color-purple-300) 75%, #ffffff);
+  --color-purple-900: color-mix(in oklab, var(--color-purple-300) 55%, #ffffff);
+  --color-fuchsia-50: color-mix(in oklab, var(--color-fuchsia-500) 12%, #11151d);
+  --color-fuchsia-100: color-mix(in oklab, var(--color-fuchsia-500) 22%, #11151d);
+  --color-fuchsia-200: color-mix(in oklab, var(--color-fuchsia-500) 38%, #11151d);
+  --color-fuchsia-700: color-mix(in oklab, var(--color-fuchsia-400) 70%, #ffffff);
+  --color-fuchsia-800: color-mix(in oklab, var(--color-fuchsia-300) 75%, #ffffff);
+  --color-fuchsia-900: color-mix(in oklab, var(--color-fuchsia-300) 55%, #ffffff);
+}
 /* Only white surfaces turn dark at night (white text stays white) */
 :root[data-theme="night"] .bg-white {
   background-color: var(--color-card);
@@ -95,8 +202,6 @@
 /* Bright badges keep dark text at night */
 :root[data-theme="night"]
   :is(
-    .bg-amber-100,
-    .bg-amber-200,
     .bg-amber-300,
     .bg-amber-400,
     .bg-emerald-300,
