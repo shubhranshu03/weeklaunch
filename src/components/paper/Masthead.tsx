@@ -279,6 +279,7 @@ function MastheadView({ pathname }: { pathname: string | null }) {
             <>
               <Link
                 href={`/signin?next=${next}`}
+                rel="nofollow"
                 className={`hidden h-9 items-center whitespace-nowrap rounded-lg border border-slate-300 px-3.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 sm:inline-flex ${
                   ready ? "" : "opacity-0"
                 }`}
@@ -287,6 +288,7 @@ function MastheadView({ pathname }: { pathname: string | null }) {
               </Link>
               <Link
                 href={`/signin?next=${next}`}
+                rel="nofollow"
                 className={`inline-flex h-9 items-center whitespace-nowrap rounded-lg bg-slate-900 px-3.5 text-sm font-semibold text-white hover:bg-slate-700 ${
                   ready ? "" : "opacity-0"
                 }`}
@@ -343,12 +345,14 @@ function MastheadView({ pathname }: { pathname: string | null }) {
                 <div className="mb-4 grid grid-cols-2 gap-2">
                   <Link
                     href={`/signin?next=${next}`}
+                rel="nofollow"
                     className="flex h-10 items-center justify-center rounded-lg border border-slate-300 text-sm font-semibold text-slate-900"
                   >
                     Log in
                   </Link>
                   <Link
                     href={`/signin?next=${next}`}
+                rel="nofollow"
                     className="flex h-10 items-center justify-center rounded-lg bg-slate-900 text-sm font-semibold text-white"
                   >
                     Sign up

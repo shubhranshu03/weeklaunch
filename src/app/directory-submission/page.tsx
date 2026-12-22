@@ -699,6 +699,7 @@ async function Order() {
         </p>
         <Link
           href="/signin?next=/directory-submission%23order"
+          rel="nofollow"
           className="btn-pop mt-5 flex h-11 items-center gap-2.5 rounded-xl bg-white px-5 text-sm font-semibold text-slate-900 hover:bg-slate-50"
         >
           <GoogleIcon className="size-5" />
