@@ -154,6 +154,7 @@ export function Comments({
       ) : (
         <Link
           href={`/signin?next=${encodeURIComponent(pathname)}`}
+          rel="nofollow"
           className="mt-4 flex h-11 items-center justify-center rounded-xl border border-dashed border-slate-300 text-sm font-medium text-slate-600 hover:border-slate-900 hover:text-slate-900"
         >
           Sign in to join the conversation
