@@ -93,7 +93,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         platform:
           "By far the largest. It says millions of people visit every day (its own figure).",
         indieship:
-          "Much smaller and newer: 107 launches in the last 30 days, per our home page.",
+          "Much smaller and newer: 118 launches in the last 30 days, per our home page.",
       },
       {
         label: "Best for",
@@ -164,14 +164,14 @@ export const launchPlatforms: LaunchPlatform[] = [
           rows: [
             ["[IndieShip](/submit) (ours)", "Yes", "Premium $9 (listed $29, code LAUNCH19)", "3 days", "Mixed: dofollow with our badge or Premium", "A launch this week"],
             ["[Hacker News (Show HN)](https://news.ycombinator.com/show)", "Yes", "None", "Instant", "Mixed: plain link on posts with about 15+ points", "Developer tools"],
-            ["[Uneed](https://www.uneed.best/)", "Yes", "$19.99 fast-track, $39.99 skip the line", "At least 50 days", "Mixed: upvote score or paid plan", "Makers who can bring upvotes"],
+            ["[Uneed](https://www.uneed.best/)", "Yes", "$19.99 fast-track, $39.99 skip the line", "Months (309 days on Dec 21, 2026, per Uneed)", "Mixed: upvote score or paid plan", "Makers who can bring upvotes"],
             ["[DevHunt](https://devhunt.org/)", "Free listing", "$49 launch", "No launch week on the free listing", "Mixed: paid launch is dofollow", "Developer tools"],
             ["[BetaList](https://betalist.com/)", "No", "Shown at the end of the submit form", "Depends on plan", "Redirect through betalist.com (BetaList says it passes value)", "Pre-launch and waitlist products"],
             ["[Fazier](https://fazier.com/)", "Yes, with its badge", "Lite $29, Premium $49 (sale)", "Within 30 days", "Dofollow", "A launch day with reviews"],
             ["[LaunchIt](https://launchit.fast/)", "Yes, with a link back", "Premium $19.99 (sale; $24.99 regular)", "About 2 months", "Dofollow", "A permanent listing if you can wait"],
             ["[TinyLaunch](https://www.tinylaunch.com/)", "Yes", "Premium $39", "Not stated", "Mixed: top 3 or Premium", "Makers who can rally support"],
             ["[Microlaunch](https://microlaunch.net/)", "No free plan on its submit page", "From $39 with a discount code ($49 regular)", "No free plan", "Dofollow", "A paid launch on a site that states DR 65+"],
-            ["[OpenHunts](https://openhunts.com/)", "Yes", "Premium $9.90", "About 60 weeks (badge skips it)", "Mixed: top 3 or Premium", "A cheap paid link"],
+            ["[OpenHunts](https://openhunts.com/)", "Yes", "Premium $14.90", "About 60 weeks (badge skips it)", "Mixed: top 3 or Premium", "A cheap paid link"],
             ["[LaunchIgniter](https://launchigniter.com/)", "Yes", "Basic $12", "Not fixed", "Dofollow", "The cheapest guaranteed link we found"],
             ["[PeerPush](https://peerpush.com/)", "Yes (queue)", "Standard $45", "Long, not stated", "Dofollow", "A launch without a top 3 race"],
             ["[Indie Hackers](https://www.indiehackers.com/)", "Yes (community posts)", "None", "Instant", "Nofollow (per HackerNoon, Sept 2026)", "Build-in-public stories"],
@@ -248,7 +248,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "list",
           items: [
             "**Price:** free (Join the line), $19.99 (Fast-track, about 14 days), $39.99 (Skip the line, pick your date)",
-            "**Free wait:** at least 50 days",
+            "**Free wait:** about 10 months (309 days for products added Dec 21, 2026, per Uneed)",
             "**Link type:** free needs an upvote score of 20 for dofollow; Fast-track needs 10; Skip the line is guaranteed",
             "**Audience (its own figures):** 200K monthly visitors and 34,000 newsletter subscribers, per its pricing page",
           ],
@@ -262,7 +262,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "Skip the line guarantees a dofollow link",
           ],
           cons: [
-            "Free launches wait at least 50 days",
+            "Free launches wait about 10 months right now (309 days on Dec 21, 2026)",
             "A free dofollow link needs a score of 20",
             "The guaranteed link costs $39.99",
           ],
@@ -302,7 +302,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "At most 10 launches a day, so you're not one of hundreds",
           ],
           cons: [
-            "Much smaller audience than Product Hunt: 107 launches in the last 30 days, per our home page",
+            "Much smaller audience than Product Hunt: 118 launches in the last 30 days, per our home page",
             "A newer site, with no published DR",
             "Free launches without our badge are nofollow and stay off the home page lists",
             "Free launches wait 3 days; only Premium goes live today",
@@ -453,7 +453,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           items: [
             "**TinyLaunch:** free launches, but only the top 3 get a dofollow link. Premium is $39.",
             "**Microlaunch:** paid launches from $39 with a discount code ($49 regular), and no free plan on its submit page when we checked.",
-            "**OpenHunts and LaunchIgniter:** cheap guaranteed links ($9.90 and $12). OpenHunts' free queue is about 60 weeks unless you add its badge.",
+            "**OpenHunts and LaunchIgniter:** cheap guaranteed links ($14.90 and $12). OpenHunts' free queue is about 60 weeks unless you add its badge.",
             "**PeerPush:** dofollow on all 3 listings we checked. The $45 Standard launch goes live right away.",
             "**Indie Hackers:** not a launch site, but a good place to share how you built your product. The link is nofollow, per HackerNoon.",
             "**AlternativeTo and SaaSHub:** free listings next to the bigger tools you replace. AlternativeTo's FAQ says its links are nofollow.",
@@ -933,7 +933,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         platform:
           "500,000+ pageviews a month and a 70,000+ newsletter (its own figures; its home page says 88,000+).",
         indieship:
-          "Much smaller and newer: 107 launches in the last 30 days, per our home page.",
+          "Much smaller and newer: 118 launches in the last 30 days, per our home page.",
       },
       {
         label: "Best for",
@@ -990,7 +990,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           items: [
             "**You only have a waitlist page:** BetaList is still the clearest fit. For free, post your build story on Indie Hackers or in communities for your niche, and add a SideProjectors listing.",
             "**You have a beta people can try:** Show HN (free, instant) for technical products, and PitchWall, which says beta and alpha products are welcome.",
-            "**You want a free listing and can wait:** PitchWall (at least 30 days) or Uneed (at least 50 days).",
+            "**You want a free listing and can wait:** PitchWall (at least 30 days) or Uneed (about 10 months right now).",
             "**You want a quick decision for a fixed price:** Launching Next reviews free submissions daily, and $99 gets you considered within 1 business day.",
             "**Your product is live and you want to launch this week:** IndieShip (ours) is free in 3 days, or $9 to go live today with a dofollow link.",
             "**You built a developer tool:** Show HN and DevHunt.",
@@ -1012,7 +1012,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             ["[PitchWall](https://pitchwall.co/)", "Yes", "Pro $49, Premium $99", "At least 30 days", "Mixed: says dofollow; 3 of 10 listings we checked were", "Betas and early products"],
             ["[Launching Next](https://www.launchingnext.com/)", "Yes", "$99 to be considered within 1 business day", "Reviewed daily, no promise", "Nofollow (3 of 3 we checked)", "One more free listing, little effort"],
             ["[SideProjectors](https://www.sideprojectors.com/)", "Yes (basic listing)", "None seen", "Reviewed", "nofollow ugc (2 of 2 we checked)", "Side projects, even before launch"],
-            ["[Uneed](https://www.uneed.best/)", "Yes", "$19.99 fast-track, $39.99 skip the line", "At least 50 days", "Mixed: upvote score or paid plan", "Makers who can bring upvotes"],
+            ["[Uneed](https://www.uneed.best/)", "Yes", "$19.99 fast-track, $39.99 skip the line", "Months (309 days on Dec 21, 2026, per Uneed)", "Mixed: upvote score or paid plan", "Makers who can bring upvotes"],
             ["[Product Hunt](https://www.producthunt.com/)", "Yes", "None (ads only)", "Any day from tomorrow to 30 days ahead", "ugc (per HackerNoon, Sept 2026)", "Your big public launch day"],
             ["[DevHunt](https://devhunt.org/)", "Free listing", "$49 launch", "No launch week on the free listing", "Mixed: paid launch is dofollow", "Developer tools"],
             ["[Fazier](https://fazier.com/)", "Yes, with its badge", "Lite $29, Premium $49 (sale)", "Within 30 days", "Dofollow", "A free dofollow link for a badge"],
@@ -1162,7 +1162,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "list",
           items: [
             "**Price:** free (Join the line), $19.99 (Fast-track, about 14 days), $39.99 (Skip the line, pick your date)",
-            "**Free wait:** at least 50 days",
+            "**Free wait:** about 10 months (309 days for products added Dec 21, 2026, per Uneed)",
             "**Link type:** free needs an upvote score of 20 for dofollow; Fast-track needs 10; Skip the line is guaranteed",
             "**Audience (its own figures):** 200K monthly visitors and 34,000+ newsletter subscribers, per its pricing page",
           ],
@@ -1176,7 +1176,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "Skip the line guarantees a dofollow link",
           ],
           cons: [
-            "Free launches wait at least 50 days",
+            "Free launches wait about 10 months right now (309 days on Dec 21, 2026)",
             "A free dofollow link needs an upvote score of 20",
             "The guaranteed link costs $39.99",
           ],
@@ -1216,7 +1216,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "At most 10 launches a day, so you're not one of hundreds",
           ],
           cons: [
-            "A much smaller audience: 107 launches in the last 30 days, per our home page",
+            "A much smaller audience: 118 launches in the last 30 days, per our home page",
             "A newer site, with no published DR",
             "Free launches without our badge are nofollow and stay off the home page lists",
             "Built for live products; a waitlist page gives visitors nothing to try",
@@ -1746,6 +1746,904 @@ export const launchPlatforms: LaunchPlatform[] = [
               href: "/vs/product-hunt",
               label: "Comparison",
               text: "IndieShip vs Product Hunt: cost, speed and links",
+            },
+            {
+              href: "/blog/launch-platforms-dofollow-backlinks",
+              label: "Research",
+              text: "Which launch platforms give dofollow backlinks?",
+            },
+            {
+              href: "/blog/where-to-launch-your-startup",
+              label: "Guide",
+              text: "Where to launch your startup: a simple plan",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "uneed",
+    name: "Uneed",
+    url: "https://www.uneed.best",
+    domain: "uneed.best",
+    oneLiner:
+      "A daily launch board for tech products, run by one maker, ranked by community upvotes, with a free waiting line and paid options to pick your date.",
+    checked: "2026-12-22",
+    facts: [
+      {
+        label: "Cost to launch",
+        platform:
+          "Free waiting line, or paid: Fast-track $19.99 or Skip the line $39.99. Adding a product is free.",
+        indieship: "Free launch, or Premium for $9 one time (listed at $29, code LAUNCH19).",
+      },
+      {
+        label: "Paid extras",
+        platform:
+          "Relaunch $15. Uneed Pro $99 a year (one free Skip the line). Newsletter sponsor $249, review $197.",
+        indieship:
+          "Premium $9: live today, 7 days featured on the home page, PREMIUM tag, Monday newsletter. Ads from $19 a week.",
+      },
+      {
+        label: "When you go live",
+        platform:
+          "Free: October 26, 2027 if you joined on December 21, 2026 (309 days, per Uneed). Fast-track: about 2 weeks. Skip the line: the day you pick.",
+        indieship:
+          "Free: 3 days after you submit. Premium: today, or any day in the next 30 (00:00 UTC).",
+      },
+      {
+        label: "Review",
+        platform:
+          "Free submissions are moderated and can be declined. Paid launches are never declined, per Uneed.",
+        indieship:
+          "Free launches whose website opens are approved by an automatic check every 15 minutes. Instant with our badge.",
+      },
+      {
+        label: "Backlink to your site",
+        platform:
+          "Free: dofollow from an upvote score of 20. Fast-track: from 10. Skip the line: always. 8 of 8 listings we checked had a plain link.",
+        indieship:
+          "Premium: dofollow. Free: dofollow once our badge is on your site, otherwise nofollow.",
+      },
+      {
+        label: "Ranking",
+        platform:
+          "Upvote score: each vote counts with the voter's multiplier. Up to 50 free launches a day, plus every paid one.",
+        indieship: "Votes only. At most 10 launches a day, up to 3 of them Premium.",
+      },
+      {
+        label: "Audience",
+        platform:
+          "200K visitors a month and 34,000 newsletter subscribers, per Uneed. Its home page showed 159,041 visits this month.",
+        indieship:
+          "Much smaller and newer: 118 launches in the last 30 days, per our home page.",
+      },
+      {
+        label: "Best for",
+        platform:
+          "Makers who can bring upvotes and either plan far ahead or pay $39.99 for a set date.",
+        indieship: "A quick, low-effort launch this week and a cheap, guaranteed dofollow link.",
+      },
+    ],
+    alternatives: {
+      title: "Uneed Alternatives: 14 Places to Launch in 2026",
+      description:
+        "14 Uneed alternatives for makers who can't wait for its free line, compared on price, wait and link type. Checked December 2026, with pros, cons and a plan.",
+      intro:
+        "The best Uneed alternatives depend on why you're leaving. For a free launch this week, use Show HN (instant) or IndieShip, our own platform (live in 3 days). For the biggest audience, use Product Hunt, which is free. For a free dofollow link, LaunchIt and Fazier ask only for a link back. Below are 14 options checked in December 2026, plus a plan for using several of them.",
+      body: [
+        {
+          type: "callout",
+          title: "IndieShip is our own platform",
+          text: "You're reading this on IndieShip, a daily launch site we run. It's in this list with its real limits: a much smaller audience and newsletter than Uneed, a newer site, and free launches that need [our badge](/badges) for a dofollow link. Every other fact here comes from each platform's own pages or a named source.",
+        },
+        {
+          type: "h2",
+          text: "Why makers look for Uneed alternatives",
+        },
+        {
+          type: "p",
+          text: "Uneed is a good launch site with an active indie community. Most makers who look elsewhere do it for one reason: the free waiting line. Here's what we found on Uneed's own pages on December 22, 2026.",
+        },
+        {
+          type: "list",
+          items: [
+            "**The free line is now about 10 months long.** Uneed's own pricing guide says a product added on December 21, 2026 gets October 26, 2027 as its launch date. That's 309 days away. \"At least 50 days\" in its FAQ is the minimum, not the real wait.",
+            "**Demand has jumped.** Uneed publishes its own launch numbers. In November 2026, 14,072 products joined the line, 6,728 were declined, and 939 launched and stayed published. Free launches are capped at 50 a day, so the line keeps growing.",
+            "**A free launch needs votes to stay up.** You need an upvote score of 10 on launch day to stay published, and 20 for a dofollow link. Under 10, the product goes back to your dashboard and can't rejoin the free line.",
+            "**Free submissions can be declined.** Uneed says it most often turns down products in categories it already gets dozens of each week. Paid launches are never declined.",
+            "**Prices went up this year.** Skip the line went from $29.99 to $39.99 on October 21, 2026. Fast-track went from $14.99 to $19.99 on November 12, 2026, per Uneed.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/uneed/uneed-prices.jpg",
+          alt: "Uneed's Is Uneed worth it page with a price table: free waiting line with an October 26, 2027 date, Fast-track at $19.99 and Skip the line at $39.99",
+          width: 1440,
+          height: 1340,
+          caption: "Uneed's own price and waiting line page, December 2026",
+        },
+        {
+          type: "h2",
+          text: "Quick picks by situation",
+        },
+        {
+          type: "list",
+          items: [
+            "**You want a free launch this week:** IndieShip (ours) goes live 3 days after you submit. Show HN is instant if people can try your product.",
+            "**You want the biggest audience for free:** Product Hunt. Pick any day from tomorrow up to 30 days ahead.",
+            "**You want a free dofollow link without a vote race:** LaunchIt or Fazier (both ask for a link back from your site), or IndieShip with our badge.",
+            "**You want a guaranteed dofollow link for little money:** IndieShip Premium ($9), LaunchIgniter Basic ($12) or OpenHunts Premium ($14.90).",
+            "**You built a developer tool:** Show HN and DevHunt.",
+            "**You like Uneed but can't wait 10 months:** stay with Uneed and pay. Fast-track ($19.99) gets a date in about 2 weeks.",
+          ],
+        },
+        {
+          type: "h2",
+          text: "14 Uneed alternatives compared",
+        },
+        {
+          type: "table",
+          head: ["Platform", "Free option", "Paid price", "Free wait", "Link type", "Best for"],
+          rows: [
+            ["[Uneed](https://www.uneed.best/) (for reference)", "Yes", "$19.99 Fast-track, $39.99 Skip the line", "309 days (date given December 21)", "Mixed: upvote score or Skip the line", "Makers who can bring upvotes"],
+            ["[IndieShip](/submit) (ours)", "Yes", "Premium $9 (listed $29, code LAUNCH19)", "3 days", "Mixed: dofollow with our badge or Premium", "A launch this week"],
+            ["[Product Hunt](https://www.producthunt.com/)", "Yes", "None (ads only)", "Any day from tomorrow to 30 days ahead", "ugc (per HackerNoon, Sept 2026)", "Your big public launch day"],
+            ["[Hacker News (Show HN)](https://news.ycombinator.com/show)", "Yes", "None", "Instant", "Mixed: plain link on posts with about 15+ points", "Developer tools people can try"],
+            ["[LaunchIt](https://launchit.fast/)", "Yes, with a link back", "Premium $19.99 (sale; $24.99 regular)", "About 2 months", "Dofollow", "A free, permanent dofollow listing"],
+            ["[Fazier](https://fazier.com/)", "Yes, with its badge", "Lite $29, Premium $49 (sale)", "Within 30 days", "Dofollow", "A free dofollow link for a badge"],
+            ["[DevHunt](https://devhunt.org/)", "Free listing", "$49 launch", "No launch week on the free listing", "Mixed: paid launch is dofollow", "Developer tools"],
+            ["[OpenHunts](https://openhunts.com/)", "Yes", "Premium $14.90 (listed $19)", "About 60 weeks (badge skips it)", "Mixed: top 3 or Premium", "A cheap paid link and 7 days featured"],
+            ["[LaunchIgniter](https://launchigniter.com/)", "Yes", "Basic $12", "Not fixed", "Mixed: top 3 of the week or paid", "The cheapest guaranteed link we found"],
+            ["[TinyLaunch](https://www.tinylaunch.com/)", "Yes", "Premium $39", "Not stated", "Mixed: top 3 or Premium", "Makers who can rally support"],
+            ["[Microlaunch](https://microlaunch.net/)", "No free plan on its submit page", "From $39 with a discount code ($49 regular)", "No free plan", "Dofollow", "A paid launch with 30 days of visibility"],
+            ["[PeerPush](https://peerpush.com/)", "Yes (queue)", "Standard $45", "Long, not stated", "Dofollow (3 of 3 we checked)", "A launch without a top 3 race"],
+            ["[PitchWall](https://pitchwall.co/)", "Yes", "Pro $49, Premium $99", "At least 30 days", "Mixed: says dofollow; 3 of 10 listings we checked were", "Betas and early products"],
+            ["[BetaList](https://betalist.com/)", "No", "Shown only after you sign in", "Depends on plan", "301 redirect, no nofollow", "Waitlists and betas"],
+            ["[Indie Hackers](https://www.indiehackers.com/)", "Yes (community posts)", "None", "Instant", "Nofollow (per HackerNoon, Sept 2026)", "Build-in-public stories"],
+          ],
+          note: "Prices checked December 19 to 22, 2026. Uneed, IndieShip, OpenHunts, LaunchIt, LaunchIgniter, DevHunt, TinyLaunch, PeerPush, PitchWall and Microlaunch were re-checked on December 22. Sale prices can end at any time. Link types come from our December 19 to 22 checks of real listings, unless a source is named.",
+        },
+        {
+          type: "p",
+          text: "Want the full link check, with 25 platforms and how we tested them? See [which launch platforms give dofollow backlinks](/blog/launch-platforms-dofollow-backlinks).",
+        },
+        {
+          type: "h2",
+          text: "The best Uneed alternatives, one by one",
+        },
+        {
+          type: "h3",
+          text: "1. Product Hunt",
+        },
+        {
+          type: "p",
+          text: "Product Hunt is the biggest launch site, and launching is free. You pick your day, from tomorrow up to 30 days ahead. That alone solves the Uneed wait, but the launch day is harder work.",
+        },
+        {
+          type: "list",
+          items: [
+            "**Price:** free; ads are optional and can't run on your launch day",
+            "**Time to go live:** 12:01 AM Pacific Time on the day you pick",
+            "**Link type:** `ugc`, not dofollow (per HackerNoon, Sept 2026); Product Hunt blocked our own check",
+            "**Audience (its own figure):** millions of visitors a day, per its advertising help page",
+          ],
+        },
+        {
+          type: "proscons",
+          pros: [
+            "Free, and you choose the date",
+            "By far the largest launch audience",
+            "You can launch again with each major update",
+          ],
+          cons: [
+            "Its team picks which launches are featured on the home page",
+            "Votes from new accounts count for much less, per Product Hunt",
+            "Its link uses `ugc`, not dofollow (per HackerNoon)",
+            "A 24-hour day on Pacific Time, hard from Europe or Asia",
+          ],
+          bestFor: "Your main public launch, once you have a community to bring. See [IndieShip vs Product Hunt](/vs/product-hunt) for how that day works.",
+        },
+        {
+          type: "h3",
+          text: "2. Hacker News (Show HN)",
+        },
+        {
+          type: "p",
+          text: "Show HN is a section of Hacker News for things people built and others can try. It's free and instant, and the audience is mostly developers and technical founders.",
+        },
+        {
+          type: "image",
+          src: "/images/launch-platforms-dofollow-backlinks/hacker-news-show.jpg",
+          alt: "Hacker News Show HN page listing projects with their points and comment counts",
+          width: 1440,
+          height: 900,
+          caption: "Hacker News Show page, December 2026",
+        },
+        {
+          type: "list",
+          items: [
+            "**Price:** free",
+            "**Time to go live:** instant, as soon as you post",
+            "**Link type:** mixed. In our sample of 27 posts, posts with 13 points or fewer had `nofollow`, and posts with 15 or more had a plain link.",
+            "**Rules:** people must be able to try it, and asking friends to upvote is not allowed (per the Show HN rules)",
+          ],
+        },
+        {
+          type: "proscons",
+          pros: [
+            "Free, with no queue at all",
+            "Direct, honest feedback from a technical audience",
+            "Posts that do well get a plain link",
+          ],
+          cons: [
+            "Landing pages and sign-up pages don't qualify",
+            "Most posts get few points and drop off the page quickly",
+            "Not a fit for consumer products with no technical angle",
+          ],
+          bestFor: "Developer tools, open source projects and technical products people can try without signing up.",
+        },
+        {
+          type: "h3",
+          text: "3. IndieShip (our own platform)",
+        },
+        {
+          type: "p",
+          text: "IndieShip is the site you're on. It runs daily launches with at most 10 products a day, so each one gets seen. Free launches go live 3 days after you submit, not months later. Rank comes from votes only.",
+        },
+        {
+          type: "image",
+          src: "/images/product-hunt/indieship-pricing.jpg",
+          alt: "IndieShip pricing page showing the free launch at $0 and the Premium launch at $9, listed at $29",
+          width: 1440,
+          height: 900,
+          caption: "IndieShip pricing page, December 2026",
+        },
+        {
+          type: "list",
+          items: [
+            "**Price:** free, or Premium $9 one time (listed at $29, launch code LAUNCH19 applied at checkout). See [pricing](/pricing).",
+            "**Time to go live:** free launches go live 3 days after you submit. Premium goes live today or on a day you pick.",
+            "**Review:** an automatic check runs every 15 minutes and approves free launches whose website opens.",
+            "**Link type:** Premium is dofollow. Free launches are dofollow once [our badge](/badges) is on your site, otherwise nofollow. No upvote score is needed.",
+          ],
+        },
+        {
+          type: "proscons",
+          pros: [
+            "Free launch in 3 days, against Uneed's 309-day free line",
+            "$9 Premium is one of the cheapest guaranteed dofollow links we found",
+            "No upvote target for the dofollow link or for staying published",
+            "At most 10 launches a day, so you're not one of 50 or more",
+          ],
+          cons: [
+            "A much smaller audience: 118 launches in the last 30 days, per our home page",
+            "A much smaller newsletter than Uneed's 34,000 subscribers",
+            "A newer site, with no published DR",
+            "Free launches without our badge are nofollow and stay off the home page lists",
+          ],
+          bestFor: "Makers who want a quick, low-effort launch this week and a guaranteed dofollow link for $9. Our [launch guide](/blog/how-to-launch-on-indieship) walks you through it.",
+        },
+        {
+          type: "h3",
+          text: "4. LaunchIt (launchit.fast)",
+        },
+        {
+          type: "p",
+          text: "LaunchIt is a daily launch site with a large directory. Its FAQ says every listing gets a standard dofollow link that stays up, and all 8 listings we opened agreed.",
+        },
+        {
+          type: "image",
+          src: "/images/uneed/launchit-pricing.jpg",
+          alt: "LaunchIt pricing page with a holiday sale banner showing Premium at $19.99, down from $24.99",
+          width: 1440,
+          height: 600,
+          caption: "LaunchIt pricing page, December 2026",
+        },
+        {
+          type: "list",
+          items: [
+            "**Price:** free, or Premium $19.99 one time (holiday sale until January 1; $24.99 regular)",
+            "**Free plan catch:** you must link to LaunchIt from your site before approval",
+            "**Free wait:** the earliest free slot was about two months away when we checked; Premium can launch tomorrow",
+          ],
+        },
+        {
+          type: "proscons",
+          pros: [
+            "Dofollow on all 8 listings we checked",
+            "No upvote target: the link doesn't depend on votes",
+            "The free listing is permanent, per its pricing page",
+          ],
+          cons: [
+            "The free plan needs a link back from your site",
+            "About 2 months wait on the free plan",
+            "The sale price ends on January 1",
+          ],
+          bestFor: "Makers who want a free, permanent dofollow listing and can wait about 2 months, a lot less than Uneed's free line.",
+        },
+        {
+          type: "h3",
+          text: "5. Fazier",
+        },
+        {
+          type: "p",
+          text: "Fazier is a daily launch platform with reviews and a leaderboard. All 6 listings we checked had dofollow links.",
+        },
+        {
+          type: "image",
+          src: "/images/launch-platforms-dofollow-backlinks/fazier-home.jpg",
+          alt: "Fazier home page with sponsored products and today's launches",
+          width: 1440,
+          height: 900,
+          caption: "Fazier home page, December 2026",
+        },
+        {
+          type: "list",
+          items: [
+            "**Price:** free with its badge; Lite $29 and Premium $49 (sale prices, $39 and $69 regular)",
+            "**Free wait:** reviewed and listed within 30 days",
+            "**Link type:** dofollow on every listing we checked; Fazier states DR 86+ for Premium",
+          ],
+        },
+        {
+          type: "proscons",
+          pros: [
+            "Dofollow on all 6 listings we checked",
+            "Free launches are listed within 30 days",
+            "Paid tiers let you publish now or pick a date",
+          ],
+          cons: [
+            "The free tier needs Fazier's badge or a link on your site",
+            "Prices are sale prices that can end",
+          ],
+          bestFor: "Makers fine with a badge who want a strong link without paying. We checked these prices on December 19.",
+        },
+        {
+          type: "h3",
+          text: "6. DevHunt",
+        },
+        {
+          type: "p",
+          text: "DevHunt is a weekly launch site and directory for developer tools. Every tool gets a free page; a paid launch adds a launch week, a newsletter spot and a dofollow link.",
+        },
+        {
+          type: "list",
+          items: [
+            "**Price:** free listing, or a $49 launch with a week you choose",
+            "**Link type:** free listings are nofollow; paid launches get a permanent dofollow link (per its FAQ)",
+            "**Extras:** optional super boosts from $69 to $199 for your launch week",
+          ],
+        },
+        {
+          type: "proscons",
+          pros: [
+            "Audience is only developers, so the fit is tight for dev tools",
+            "You choose your launch week",
+            "The $49 launch includes the newsletter and a dofollow link",
+          ],
+          cons: [
+            "Free listings get no launch week and a nofollow link",
+            "Not a fit for consumer or non-technical products",
+          ],
+          bestFor: "Developer tools, APIs and anything aimed at engineers.",
+        },
+        {
+          type: "h3",
+          text: "7. OpenHunts",
+        },
+        {
+          type: "p",
+          text: "OpenHunts is a weekly launch site. Every launch goes live at 8:00 AM UTC and stays featured on its home page for 7 days. Its free line is even longer than Uneed's, but its paid launch is cheap.",
+        },
+        {
+          type: "image",
+          src: "/images/uneed/openhunts-pricing.jpg",
+          alt: "OpenHunts pricing page with a free launch and a queue of about 60 weeks, a Premium launch at $14.9 and a Highlight at $20 a week",
+          width: 1440,
+          height: 900,
+          caption: "OpenHunts pricing page, December 2026",
+        },
+        {
+          type: "list",
+          items: [
+            "**Price:** free, or Premium $14.90 a launch (listed at $19), checked December 22",
+            "**Free wait:** about 60 weeks, 20 slots a week; adding its badge skips the line",
+            "**Link type:** free launches get dofollow only in the top 3; Premium is guaranteed",
+          ],
+        },
+        {
+          type: "proscons",
+          pros: [
+            "Premium is cheap and launches the next Monday",
+            "7 days on the home page, not one day",
+            "Its badge lets free launches skip the line",
+          ],
+          cons: [
+            "The free line is about 60 weeks without the badge",
+            "Free launches need a top 3 spot for a dofollow link",
+            "6 of the 13 listings we checked in December were nofollow",
+          ],
+          bestFor: "Makers who want a guaranteed link and a week of exposure for under $15.",
+        },
+        {
+          type: "h3",
+          text: "8. LaunchIgniter",
+        },
+        {
+          type: "p",
+          text: "LaunchIgniter runs weekly launches that start at 00:00 UTC on Monday and stay on its home page for 7 days. Its Basic plan was the cheapest guaranteed dofollow link in our December check.",
+        },
+        {
+          type: "list",
+          items: [
+            "**Price:** free, or Basic $12 with a lifetime dofollow link",
+            "**Free link rule:** only the top 3 products of each launch week get a dofollow link",
+            "**DR (its own claim):** 76",
+          ],
+        },
+        {
+          type: "proscons",
+          pros: [
+            "$12 buys a lifetime dofollow link",
+            "A full week on the home page",
+            "Both listings we checked had dofollow links",
+          ],
+          cons: [
+            "Free launches need a weekly top 3 spot for the link",
+            "The free wait isn't fixed",
+          ],
+          bestFor: "Makers who mainly want a cheap, guaranteed backlink.",
+        },
+        {
+          type: "h3",
+          text: "Also worth a look",
+        },
+        {
+          type: "list",
+          items: [
+            "**TinyLaunch:** free launches get a dofollow link in the top 3; Premium costs $39 and guarantees it.",
+            "**Microlaunch:** paid only, from $39 with the code shown on its submit page ($49 regular), with 30 days of visibility. States DR 65+.",
+            "**PeerPush:** a free queue that it says can be long, or Standard at $45 to launch right away. All 3 listings we checked were dofollow.",
+            "**PitchWall:** a free plan with at least a 30-day wait, Pro $49 or Premium $99. It takes betas. Its plans say dofollow, but only 3 of the 10 listings we checked were. See our [BetaList alternatives](/alternatives/betalist) for more on it.",
+            "**BetaList:** paid only, reviewed by hand, built for waitlists and betas. See [IndieShip vs BetaList](/vs/betalist).",
+            "**Indie Hackers:** post the story of what you built. Free and instant; the link is nofollow, per HackerNoon.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Filling in all these forms takes hours. Read [whether directory submissions are worth it](/blog/are-directory-submissions-worth-it) first. If you'd rather hand it off, our [directory submission service](/directory-submission) lists your product by hand: 30+ directories for $49, 50+ for $99 or 100+ for $149.",
+        },
+        {
+          type: "h2",
+          text: "When Uneed is still the right choice",
+        },
+        {
+          type: "p",
+          text: "The long line is a sign of how many makers want a Uneed launch. There are good reasons for that, and for many products Uneed is worth paying for.",
+        },
+        {
+          type: "list",
+          items: [
+            "**A big, engaged audience for an indie site.** Uneed says it gets 200K visitors a month and sends 22,000 visitors a month to product sites. Its home page showed 159,041 visits this month on December 22.",
+            "**A strong newsletter.** Uneed says it has 34,000 subscribers with a 40% open rate. The top 3 products of the week go in it, plus 2 picked by its team.",
+            "**Clear, written rules.** The upvote score you need, the date you get and the link you keep are all published. Few launch sites are this open.",
+            "**A real link when you pay.** Skip the line ($39.99) is always published with a dofollow link, whatever the votes. All 8 listings we checked had a plain link with no nofollow. Uneed states DR 77.",
+            "**Votes are checked.** Uneed removes votes from batches of new accounts or from one address, so the ranking means something.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/uneed/uneed-home.jpg",
+          alt: "Uneed home page with the headline Launch. Get seen. Grow., a launch countdown and 159,041 visits this month",
+          width: 1440,
+          height: 740,
+          caption: "Uneed home page, December 2026",
+        },
+        {
+          type: "p",
+          text: "Pick Uneed if you have people who will upvote you, and you're fine paying $19.99 for a date in about 2 weeks or $39.99 for the day you choose. If you join the free line, join today: it gets longer every month. Our [IndieShip vs Uneed](/vs/uneed) page compares the two side by side.",
+        },
+        {
+          type: "h2",
+          text: "A simple plan for stacking launches",
+        },
+        {
+          type: "p",
+          text: "Most makers don't pick one site. They spread launches over a few weeks, so each one gets their full attention. Here's a plan you can copy. The [launch date planner](/tools/launch-date-planner) helps you pick the days.",
+        },
+        {
+          type: "steps",
+          items: [
+            {
+              title: "Today: join the long lines",
+              text: "Add your product to Uneed's free line now, since the date it gives you is months away. Do the same for any other free queue you want, like LaunchIt.",
+            },
+            {
+              title: "Week 1: a quick, small launch",
+              text: "Launch on IndieShip (free in 3 days, or $9 today) to test your tagline and get first feedback. Check your copy first with the [launch copy checker](/tools/launch-copy-checker).",
+            },
+            {
+              title: "Week 2: the technical crowd",
+              text: "If people can try your product, post a Show HN. For developer tools, book a DevHunt launch week.",
+            },
+            {
+              title: "Week 3 or 4: the big day",
+              text: "Run your Product Hunt launch, or pay for a Uneed date with Skip the line. Bring the users you got in weeks 1 and 2.",
+            },
+            {
+              title: "After: follow up",
+              text: "Add launch badges to your site, check that every listing links to the right page, and keep going with the [launch checklist](/tools/launch-checklist).",
+            },
+          ],
+        },
+        {
+          type: "callout",
+          tone: "warn",
+          title: "Don't buy votes",
+          text: "Uneed says it detects bought votes, removes them and bans repeat offenders. Show HN rules ban asking friends to upvote. Ask real users to try your product instead.",
+        },
+        {
+          type: "h2",
+          text: "FAQ",
+        },
+        {
+          type: "faq",
+          items: [
+            {
+              q: "How long is Uneed's free waiting line?",
+              a: "Much longer than 50 days right now. Uneed's own page said a product added on December 21, 2026 gets October 26, 2027, which is 309 days away. The line grows when more products join.",
+            },
+            {
+              q: "Is Uneed free?",
+              a: "Yes. Adding a product and joining the waiting line are free. Fast-track ($19.99) and Skip the line ($39.99) buy an earlier date.",
+            },
+            {
+              q: "What is the best free alternative to Uneed?",
+              a: "For speed, Show HN is instant and IndieShip (ours) goes live in 3 days. For a free dofollow link, LaunchIt and Fazier ask for a link back from your site. For audience, Product Hunt is free and the largest.",
+            },
+            {
+              q: "Does Uneed give a dofollow backlink?",
+              a: "It depends on how you launch. Skip the line is always dofollow. Fast-track needs an upvote score of 10, and the free line needs 20; between 10 and 19, a free launch stays up with a nofollow link.",
+            },
+            {
+              q: "What happens if my free Uneed launch gets few upvotes?",
+              a: "Under an upvote score of 10, the product goes back to your dashboard the day after launch. It can't join the free line again, so you'd need Fast-track or Skip the line to relaunch it.",
+            },
+            {
+              q: "Can I launch on Uneed and other sites too?",
+              a: "Yes, and Uneed itself says many makers launch on both Uneed and Product Hunt. Space your launches a week or more apart so you can be present for each one.",
+            },
+            {
+              q: "Is IndieShip a Uneed alternative?",
+              a: "Yes, for a fast and cheap launch. IndieShip (our own platform) goes live in 3 days for free, or today for $9 with a dofollow link. Its audience is much smaller than Uneed's, so many makers use both.",
+            },
+          ],
+        },
+        {
+          type: "related",
+          title: "Keep planning your launch",
+          links: [
+            {
+              href: "/vs/uneed",
+              label: "Comparison",
+              text: "IndieShip vs Uneed: cost, waiting time and backlinks side by side",
+            },
+            {
+              href: "/alternatives/product-hunt",
+              label: "Alternatives",
+              text: "15 Product Hunt alternatives, with prices checked December 2026",
+            },
+            {
+              href: "/blog/launch-platforms-dofollow-backlinks",
+              label: "Research",
+              text: "Which launch platforms give dofollow backlinks? We checked 25",
+            },
+            {
+              href: "/blog/where-to-launch-your-startup",
+              label: "Guide",
+              text: "Where to launch your startup: a simple plan",
+            },
+          ],
+        },
+      ],
+    },
+    vs: {
+      title: "IndieShip vs Uneed: Cost, Waiting Time and Links",
+      description:
+        "IndieShip vs Uneed compared: price, the free waiting line, ranking, backlinks and audience. Facts checked on both sites in December 2026, with pros and cons.",
+      intro:
+        "Uneed is the bigger, busier launch site: free if you can wait about 10 months, or $19.99 to $39.99 for an earlier date, with a dofollow link that depends on your upvotes unless you pay $39.99. IndieShip, our own platform, is much smaller: free in 3 days, or $9 for a launch today with a dofollow link.",
+      verdict:
+        "Pick Uneed if you can bring upvotes and want its larger audience and newsletter, and you're fine paying for a date. Pick IndieShip when you want to launch this week for free or $9 with a guaranteed link; many makers use both.",
+      body: [
+        {
+          type: "callout",
+          title: "We run IndieShip",
+          text: "This comparison is written by the IndieShip team, so read it with that in mind. We give Uneed its real strengths and IndieShip its real limits. Uneed facts come from its own pricing, FAQ, How it works and Is Uneed worth it pages, checked December 22, 2026.",
+        },
+        {
+          type: "h2",
+          text: "How each one works",
+        },
+        {
+          type: "h3",
+          text: "Uneed: a daily launch board ranked by upvote score",
+        },
+        {
+          type: "list",
+          items: [
+            "You add your product for free. Uneed reads your landing page and fills in most of the form. Then you sign up to save it.",
+            "Adding is not scheduling. You go back to your dashboard and pick one of three options: the free waiting line, Fast-track or Skip the line.",
+            "Every day at 12:00 AM Pacific Time, a new batch goes live: up to 50 free launches plus every paid launch.",
+            "Launches are ranked by upvote score. Each upvote counts with the voter's multiplier, which grows with their daily voting streak and with Uneed Pro.",
+            "The top 3 of the day get a badge. Weekly, monthly and yearly boards keep counting votes after launch day.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/uneed/uneed-how-it-works.jpg",
+          alt: "Uneed How it works page saying up to 50 free launches plus every paid launch go live each day at 12:00 AM PST",
+          width: 1440,
+          height: 740,
+          caption: "Uneed How it works page, December 2026",
+        },
+        {
+          type: "h3",
+          text: "IndieShip: smaller daily launches",
+        },
+        {
+          type: "list",
+          items: [
+            "You [submit your product](/submit) with a link, a tagline and images.",
+            "A free launch goes live 3 days after you submit. An automatic check every 15 minutes approves it if your website opens.",
+            "A Premium launch ($9) goes live as soon as you pay, or on any day in the next 30.",
+            "At most 10 products launch each day, and up to 3 of them are Premium.",
+            "Launches compete for Product of the Day, Week and Month by votes.",
+          ],
+        },
+        {
+          type: "image",
+          src: "/images/product-hunt/indieship-home.jpg",
+          alt: "IndieShip home page with the headline Launch today and a Launch your product button",
+          width: 1440,
+          height: 900,
+          caption: "IndieShip home page, December 2026",
+        },
+        {
+          type: "h2",
+          text: "IndieShip vs Uneed on cost",
+        },
+        {
+          type: "p",
+          text: "**Uneed pricing has a free option and two paid ones.** The free waiting line costs nothing. Fast-track costs $19.99 and gets a date about 2 weeks out. Skip the line costs $39.99 and lets you pick the exact day. A Relaunch for a product you already launched costs $15.",
+        },
+        {
+          type: "list",
+          items: [
+            "**Uneed Pro:** $99 a year (listed at $139). It includes one free Skip the line a year, a +3 vote multiplier, one free relaunch a month and a private Discord.",
+            "**Other Uneed extras:** a newsletter sponsor spot for $249, a sidebar ad for $297 a month and a written public review for $197.",
+            "**Price changes:** Skip the line rose from $29.99 on October 21, 2026, and Fast-track from $14.99 on November 12, 2026, per Uneed. Older blog posts show the old prices.",
+          ],
+        },
+        {
+          type: "p",
+          text: "**IndieShip is free, with a $9 option.** Premium costs $9 one time, listed at $29 with the launch code LAUNCH19 applied at checkout. It buys a launch today, 7 days featured on the home page, a PREMIUM tag, a permanent dofollow link and a spot in the Monday newsletter. See [pricing](/pricing).",
+        },
+        {
+          type: "p",
+          text: "For a guaranteed date and a guaranteed dofollow link, the gap is $39.99 on Uneed against $9 on IndieShip. What you get for the money is different, though: Uneed has a much bigger audience.",
+        },
+        {
+          type: "h2",
+          text: "The Uneed waiting line, and when you go live",
+        },
+        {
+          type: "list",
+          items: [
+            "**Uneed free line:** at least 50 days, on the earliest day with room. On December 21, 2026, Uneed's own page gave new products October 26, 2027: 309 days away.",
+            "**Uneed Fast-track:** about 2 weeks. Uneed showed around January 4, 2027.",
+            "**Uneed Skip the line:** the day you pick, from today.",
+            "**IndieShip free:** 3 days after you submit, or the first day after that with room.",
+            "**IndieShip Premium:** 00:00 UTC on your day, or right away if you pick today.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Why is Uneed's line so long? Its open launch data shows 14,072 products joined in November 2026, and free launches are capped at 50 a day. The line also closed from August 15 to September 11, 2026, and paused from December 5 to 9, 2026. A free account can hold only one launch in the free line at a time.",
+        },
+        {
+          type: "image",
+          src: "/images/uneed/uneed-prices.jpg",
+          alt: "Uneed's Is Uneed worth it page with a price table: free waiting line with an October 26, 2027 date, Fast-track at $19.99 and Skip the line at $39.99",
+          width: 1440,
+          height: 1340,
+          caption: "Uneed's price and waiting line page, December 2026",
+        },
+        {
+          type: "h2",
+          text: "Ranking and launch day",
+        },
+        {
+          type: "p",
+          text: "On Uneed, a busy day can hold 50 free launches plus every paid one. On the day we checked, the top launch had an upvote score of 122. Uneed checks votes and removes ones from batches of new accounts or one address, so the final ranking can change after the day ends.",
+        },
+        {
+          type: "p",
+          text: "On a free Uneed launch, votes matter beyond rank. You need a score of 10 to stay published and 20 to keep a dofollow link. Uneed lets you upvote your own product, and its FAQ encourages it.",
+        },
+        {
+          type: "p",
+          text: "IndieShip caps each day at 10 launches, so a small launch is easier to notice. Rank is by votes only, and votes don't decide whether you stay published or which link you get. The trade-off is fewer visitors to vote at all.",
+        },
+        {
+          type: "h2",
+          text: "Backlinks and SEO",
+        },
+        {
+          type: "p",
+          text: "A backlink is a link from another site to yours. A dofollow link is a normal link that can pass ranking value. A `nofollow` link asks Google not to count it, though Google treats this as a hint. Domain Rating (DR) is a 0 to 100 score from the SEO tool Ahrefs for how strong a site's backlinks are.",
+        },
+        {
+          type: "list",
+          items: [
+            "**Uneed free line:** dofollow from an upvote score of 20; nofollow from 10 to 19; under 10, the page comes down.",
+            "**Uneed Fast-track:** always published; dofollow from a score of 10.",
+            "**Uneed Skip the line and Relaunch:** always published with a dofollow link, whatever the votes.",
+            "**What we saw:** on December 22, 2026, we checked the Visit button on 8 Uneed listings. All 8 had `rel=\"noopener\"` only, so no nofollow, and pointed straight to the product with `ref` and `utm` tags. Uneed says links are always dofollow on launch day and the rule applies the day after, so new listings don't prove the rule. Uneed states DR 77.",
+            "**IndieShip Premium:** a permanent, direct dofollow link. We checked a live Premium listing on December 19, 2026, and it had a plain link.",
+            "**IndieShip free:** nofollow by default, and dofollow once [our badge](/badges) is on your site. No vote target.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Uneed's link comes from a stronger, older site, which is worth more if you get it. IndieShip's is cheaper and doesn't depend on votes. Our [dofollow check of 25 platforms](/blog/launch-platforms-dofollow-backlinks) has the details.",
+        },
+        {
+          type: "h2",
+          text: "Audience and traffic",
+        },
+        {
+          type: "p",
+          text: "Uneed has by far the bigger audience. Its pricing page says 200K visitors a month, 250,000 page views a month, 22,000 visitors a month sent to product sites, and 34,000 newsletter subscribers with a 40% open rate. Its home page showed 159,041 visits this month on December 22. These are Uneed's own figures; we couldn't check its traffic ourselves.",
+        },
+        {
+          type: "p",
+          text: "IndieShip is a small, new site. On December 22, 2026, our home page showed 118 launches in the last 30 days. Free launches without our badge don't appear in the home page lists; they're on their own page, in categories and in search. Expect a few visitors and some early feedback, not a flood.",
+        },
+        {
+          type: "h2",
+          text: "Pros and cons",
+        },
+        {
+          type: "h3",
+          text: "Uneed",
+        },
+        {
+          type: "proscons",
+          pros: [
+            "A real free launch day, with no card needed",
+            "A large stated audience: 200K visitors a month and 34,000 newsletter subscribers, per Uneed",
+            "Clear, published rules for dates, publishing and links",
+            "Skip the line guarantees a dofollow link on a day you pick",
+            "Votes are checked, and bought votes are removed",
+          ],
+          cons: [
+            "The free line was 309 days long on December 21, 2026",
+            "Free launches need an upvote score of 20 for a dofollow link and 10 to stay up",
+            "Free submissions can be declined",
+            "The guaranteed date and link cost $39.99, up from $29.99 in October",
+          ],
+          bestFor: "Makers with a community who can bring upvotes, and who are happy to pay for a date.",
+        },
+        {
+          type: "h3",
+          text: "IndieShip (ours)",
+        },
+        {
+          type: "proscons",
+          pros: [
+            "Free launch live 3 days after you submit",
+            "Premium is $9 for a launch today, 7 days featured and a dofollow link",
+            "No upvote target to stay published or to get the link",
+            "At most 10 launches a day",
+          ],
+          cons: [
+            "A much smaller audience and newsletter than Uneed's",
+            "A newer site, with no published DR",
+            "Free launches need our badge for a dofollow link and a home page spot",
+            "Free launches wait 3 days; only Premium goes live today",
+          ],
+          bestFor: "Makers who want a quick launch this week and a cheap, guaranteed dofollow link.",
+        },
+        {
+          type: "h2",
+          text: "Who should pick which",
+        },
+        {
+          type: "list",
+          items: [
+            "**Pick Uneed** if you have an audience who will upvote you, you want its newsletter and traffic, and you can pay $19.99 or $39.99 for a date.",
+            "**Pick IndieShip** if you want to launch this week, have no audience yet, or want a direct dofollow link for $9.",
+            "**Pick both** if you can. Most makers stack several launch sites.",
+            "**Look elsewhere** if you want a free launch with a big audience soon. Product Hunt is free and you pick the date. See our [Uneed alternatives](/alternatives/uneed) for 14 options.",
+          ],
+        },
+        {
+          type: "h2",
+          text: "Using both: a simple order",
+        },
+        {
+          type: "steps",
+          items: [
+            {
+              title: "Today: join Uneed's line or book a date",
+              text: "If you're going free, join now, since the date is months away. If you'll pay, pick a Skip the line date 3 to 4 weeks out.",
+            },
+            {
+              title: "This week: launch on IndieShip",
+              text: "Go live free in 3 days, or today with Premium. Use it to test your tagline and fix early bugs. Our [step-by-step guide](/blog/how-to-launch-on-indieship) covers what to prepare.",
+            },
+            {
+              title: "Before Uneed day: get ready",
+              text: "Tell your users and followers the date. Polish your Uneed page; edits are free before and after launch. Run your copy through the [launch copy checker](/tools/launch-copy-checker).",
+            },
+            {
+              title: "Then: the bigger stages",
+              text: "Plan a Product Hunt day with the [launch date planner](/tools/launch-date-planner). Our [IndieShip vs Product Hunt](/vs/product-hunt) page explains how it works.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: "Want to be listed on many directories without filling in the forms? Our [directory submission service](/directory-submission) does it by hand, from $49 for 30+ directories.",
+        },
+        {
+          type: "h2",
+          text: "FAQ",
+        },
+        {
+          type: "faq",
+          items: [
+            {
+              q: "Is Uneed worth it?",
+              a: "It can be, if you can bring upvotes and are happy to pay for a date. Its stated audience and newsletter are large for an indie launch site. If you need a free launch soon, the free line is too long right now.",
+            },
+            {
+              q: "How much does Uneed cost?",
+              a: "Launching free costs nothing. Fast-track costs $19.99 and Skip the line costs $39.99, both one time. A relaunch costs $15, and Uneed Pro costs $99 a year.",
+            },
+            {
+              q: "How long is the Uneed waiting line?",
+              a: "At least 50 days, but in practice much longer now. On December 21, 2026, Uneed's own page gave new free products October 26, 2027, which is 309 days away.",
+            },
+            {
+              q: "Is IndieShip free?",
+              a: "Yes. A free launch goes live 3 days after you submit. Premium costs $9 one time and adds a launch today, 7 days featured and a guaranteed dofollow link.",
+            },
+            {
+              q: "Which gives a better backlink?",
+              a: "Uneed states DR 77, so its link may carry more weight, but on free and Fast-track launches it depends on your upvote score. IndieShip Premium is a direct dofollow link for $9, and free launches need our badge for one.",
+            },
+            {
+              q: "Can I use Uneed and IndieShip together?",
+              a: "Yes. A common order is IndieShip first to test your message, then Uneed when your date comes. Space them at least a week apart.",
+            },
+          ],
+        },
+        {
+          type: "related",
+          title: "More launch planning",
+          links: [
+            {
+              href: "/alternatives/uneed",
+              label: "Alternatives",
+              text: "14 Uneed alternatives, with prices checked December 2026",
+            },
+            {
+              href: "/vs/betalist",
+              label: "Comparison",
+              text: "IndieShip vs BetaList: cost, timing and links",
             },
             {
               href: "/blog/launch-platforms-dofollow-backlinks",

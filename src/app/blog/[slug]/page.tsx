@@ -89,7 +89,7 @@ async function Post({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
               description: post.description,
               datePublished: post.date,
               author: { "@type": "Organization", name: post.author },
-              image: coverUrl(post.cover.src, 1200),
+              image: new URL(coverUrl(post.cover.src, 1200), SITE_URL).href,
               url,
             },
             ...faqJsonLd(post.body),
@@ -203,10 +203,11 @@ async function Post({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
                 alt={post.cover.alt}
                 className="aspect-[16/9] w-full rounded-2xl object-cover"
               />
+              {post.cover.author && post.cover.handle && (
               <figcaption className="mt-2 text-xs text-slate-500">
                 Photo by{" "}
                 <a
-                  href={creditLinks(post.cover.handle).author}
+                  href={creditLinks(post.cover.handle!).author}
                   target="_blank"
                   rel="noopener"
                   className="underline hover:text-slate-800"
@@ -215,7 +216,7 @@ async function Post({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
                 </a>{" "}
                 on{" "}
                 <a
-                  href={creditLinks(post.cover.handle).unsplash}
+                  href={creditLinks(post.cover.handle!).unsplash}
                   target="_blank"
                   rel="noopener"
                   className="underline hover:text-slate-800"
@@ -223,6 +224,7 @@ async function Post({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
                   Unsplash
                 </a>
               </figcaption>
+              )}
             </figure>
             <div className="mt-4 max-w-3xl text-[17px]">
               {post.body.map((b, i) => (
