@@ -47,9 +47,11 @@ export default function BlogPage() {
                     <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-slate-800 backdrop-blur">
                       {p.sponsored ? "Sponsored" : "Guide"}
                     </span>
-                    <span className="absolute bottom-2 right-2 rounded bg-black/45 px-1.5 py-0.5 text-[10px] text-white/90">
-                      Photo: {p.cover.author} / Unsplash
-                    </span>
+                    {p.cover.author && (
+                      <span className="absolute bottom-2 right-2 rounded bg-black/45 px-1.5 py-0.5 text-[10px] text-white/90">
+                        Photo: {p.cover.author} / Unsplash
+                      </span>
+                    )}
                   </span>
                   <span className="flex flex-1 flex-col p-5">
                     <span className="text-xs text-slate-500">

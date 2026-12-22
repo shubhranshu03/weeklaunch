@@ -36,18 +36,1102 @@ export type BlogPost = {
   author: string;
   readMinutes: number;
   sponsored?: boolean;
-  // A free Unsplash photo, loaded from Unsplash and credited on the page
+  // A free Unsplash photo (loaded from Unsplash and credited on the page),
+  // or our own image under /images/ (no author or handle, no credit line)
   cover: {
     src: string;
     alt: string;
-    author: string;
+    author?: string;
     // Unsplash profile handle, like "karishea"
-    handle: string;
+    handle?: string;
   };
   body: BlogBlock[];
 };
 
 export const posts: BlogPost[] = [
+  {
+    slug: "directory-submission-cost",
+    title: "How Much Does Directory Submission Cost in 2026?",
+    description:
+      "How much does directory submission cost? DIY hours vs 9 paid options from $29 to $983, cost per directory, hidden fees and red flags. Prices checked Dec 2026.",
+    date: "2026-12-22",
+    author: "IndieShip team",
+    readMinutes: 13,
+    cover: {
+      src: "https://images.unsplash.com/photo-1709880945165-d2208c6ad2ec",
+      alt: "A calculator on printed charts on a desk, with a laptop and keyboard behind it",
+      author: "Jakub Żerdzicki",
+      handle: "jakubzerdzicki",
+    },
+    body: [
+      {
+        "type": "p",
+        "text": "How much does directory submission cost? Doing it yourself costs $0 in money but about 8 to 42 hours of work for 100 directories. Paid services cost $29 to $983 one time, and most charge $49 to $299. Below are 9 paid options we checked on their own pages on December 22, 2026, with the cost per directory, the hidden fees and a simple way to decide."
+      },
+      {
+        "type": "callout",
+        "title": "Short answer: directory submission prices in December 2026",
+        "text": "**Do it yourself:** $0, plus about 2.5 to 12.5 hours for 30 directories or 8 to 42 hours for 100 (our estimate, explained below). Optional fast-track fees on single sites are often $19 to $49 each. **Budget services:** $29 to $79 for 30 to 110 directories. **Mid-range services:** $99 to $299 for 30 to 100+ directories. **Premium and agency packages:** $449 to $983 or more, often with express delivery or a rating promise."
+      },
+      {
+        "type": "callout",
+        "title": "We sell one of these services",
+        "text": "IndieShip, the site you're reading, is our own launch platform. We also sell a [directory submission service](/directory-submission) at $49, $99 and $149. It's in the table below with its real limits, next to 8 other paid options and the free route. Every other price comes from each service's own page, checked today."
+      },
+      {
+        "type": "h2",
+        "text": "Directory submission cost at a glance"
+      },
+      {
+        "type": "p",
+        "text": "Here are the four price levels, with real examples. A \"directory\" here means a website that lists products, like a launch site, a software directory or an AI tool list."
+      },
+      {
+        "type": "table",
+        "head": ["Option", "Typical price", "What you get", "Examples"],
+        "rows": [
+          ["Do it yourself", "$0, plus any listing fees", "You choose every site and fill every form", "A free list, like the 40 sites in our [startup directories guide](/blog/startup-directories)"],
+          ["Budget service", "$29 to $79", "30 to 110 directories, often automated, often free sites only", "Submitator, SubmitSaaS, IndieShip Starter"],
+          ["Mid-range service", "$99 to $299", "30 to 100+ directories, mostly by hand, with a report", "LaunchIt, IndieShip Growth and Pro, Uneed, ListingBott, Gappsy (50)"],
+          ["Premium or agency", "$449 to $983+", "100 directories, express delivery, or a rating promise", "Gappsy (100 and Launch package), Submitjuice Premium Plus"]
+        ],
+        "note": "Prices checked December 22, 2026 on each service's own page. All are one-time payments."
+      },
+      {
+        "type": "p",
+        "text": "Our price levels match what others found. SaaSCity, which reviewed 18 active services on November 24, 2026, says their prices run from $29 to $649 one time ([SaaSCity](https://saascity.io/best-directory-submission-services))."
+      },
+      {
+        "type": "h2",
+        "text": "What you actually pay for"
+      },
+      {
+        "type": "p",
+        "text": "Whether you pay in hours or in dollars, the work is the same. Each directory needs these steps:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Finding live directories.** Lists go stale fast. SaaSCity keeps a skip list of 376 dead domains in its own catalog.",
+          "**Creating accounts.** Many sites ask you to sign up and confirm an email first. Gappsy says 45% of the 1,608 directories it reviewed need an account before you can submit ([Gappsy](https://www.gappsy.com/guides/directory-submission-cost-2027/)).",
+          "**Writing the listing.** A tagline, a short description, a long description, categories and pricing. Each site wants a slightly different length.",
+          "**Uploading images.** A logo, screenshots and sometimes a cover image, each in a different size.",
+          "**Tracking.** Which sites approved you, which rejected you and which link is live. Without a sheet, you lose track after 20 sites.",
+          "**Paid listings inside directories.** Some sites are free but slow. Others charge to skip the line or to list you at all. This is money on top of any service fee."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A service does the first five for you. The sixth one depends on the package. Most budget plans skip paid directories. SubmitSaaS, for example, says paid directories are not included in any of its plans."
+      },
+      {
+        "type": "h2",
+        "text": "DIY directory submission: time and hidden costs"
+      },
+      {
+        "type": "h3",
+        "text": "How long it takes"
+      },
+      {
+        "type": "p",
+        "text": "Two public sources timed this work. Graham Mann found about 20 minutes per directory without preparation and about 5 minutes with a ready \"asset doc\" (one file with all your text and images) ([DEV Community](https://dev.to/grahamkmann/the-saas-directory-submission-guide-that-doesnt-charge-you-300-1b85)). Gappsy estimates 12 to 25 minutes per directory by hand, plus 2 to 3 hours once to write your listing ([Gappsy](https://www.gappsy.com/guides/directory-submission-cost-2027/))."
+      },
+      {
+        "type": "p",
+        "text": "Using a range of 5 to 25 minutes per directory, here's our estimate. It counts form time only, not the days you wait for approval."
+      },
+      {
+        "type": "table",
+        "head": ["Directories", "Fast (5 min each)", "Slow (25 min each)", "Plus one-time setup"],
+        "rows": [
+          ["30", "2.5 hours", "12.5 hours", "1 to 3 hours to write your listing"],
+          ["50", "about 4 hours", "about 21 hours", "1 to 3 hours"],
+          ["100", "about 8 hours", "about 42 hours", "1 to 3 hours"]
+        ],
+        "note": "An estimate from the per-directory times above, not a measured average. Big review sites take longer: Mann's full G2 profile took 25 to 30 minutes."
+      },
+      {
+        "type": "p",
+        "text": "From our own checks this month, the slow part is rarely the form itself. It's the dead sites, the surprise paywalls at the end of a form, and the sites that want a business email or a phone number. Your first 10 directories will be slower than your last 10."
+      },
+      {
+        "type": "h3",
+        "text": "Hidden costs: paid fast-tracks"
+      },
+      {
+        "type": "p",
+        "text": "Many launch sites are free, but the free queue is long. To go live sooner, or to get a sure dofollow link (a normal link that can pass ranking value to your site), you pay. These are prices we saw on the sites' own pages between December 19 and 22, 2026:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "[Uneed](https://www.uneed.best/): $19.99 to fast-track (about 14 days) or $39.99 to skip the line and pick your date. The free queue was 309 days on December 21, per Uneed. More in our [Uneed alternatives](/alternatives/uneed) page.",
+          "[SaaSCity](https://saascity.io/): Basic $19.99, Premium $29.99, Max $49.99 for a listing within 24 hours. The free pool takes 4 to 8 weeks after approval.",
+          "[Microlaunch](https://microlaunch.net/): $49, or $39 with its discount code. We saw no free plan on its submit page.",
+          "[Fazier](https://fazier.com/): Lite $29 or Premium $49 (sale prices), or free with its badge.",
+          "[DevHunt](https://devhunt.org/): a $49 launch week. The free listing has no launch week.",
+          "[TinyLaunch](https://www.tinylaunch.com/): Premium $39. [PeerPush](https://peerpush.com/): Standard $45.",
+          "[Startup Stash](https://startupstash.com/): Growth $299 or Premium $599, next to a free application that can take a few weeks."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These add up fast. Skipping just five queues (Uneed $39.99, Microlaunch $39, Fazier $29, PeerPush $45 and DevHunt $49) costs $201.99. That's more than most budget services charge for 50 directories. Gappsy found the same pattern on a bigger scale: across 725 paid directories, the median lowest price was $19, and 63% started under $25."
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "title": "Paying a directory is not the same as paying a service",
+        "text": "A $39.99 fast-track buys one listing on one site. A $49 to $299 service buys the form work on 30 to 100+ sites, but usually only the free ones. Read what a package includes before you compare prices. LaunchIt, for example, says its two bigger plans save you $111 and $223 in listing fees, so they include some paid sites."
+      },
+      {
+        "type": "h3",
+        "text": "What your hours are worth"
+      },
+      {
+        "type": "p",
+        "text": "To compare DIY with a service, put a price on your time. Take 50 directories at a middle speed of about 12 minutes each. That's about 10 hours."
+      },
+      {
+        "type": "list",
+        "items": [
+          "At $25 an hour, those 10 hours are worth $250.",
+          "At $50 an hour, they're worth $500.",
+          "At $100 an hour, they're worth $1,000."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If a service costs less than your hours, and its list is good, paying makes sense. If you have more time than money, or you only need 15 to 20 sites, do it yourself. Either way, a ready asset doc cuts the time a lot. Our [launch checklist](/tools/launch-checklist) lists what to put in it."
+      },
+      {
+        "type": "h2",
+        "text": "Directory submission service prices compared"
+      },
+      {
+        "type": "p",
+        "text": "We checked each service on its own pricing page on December 22, 2026. We didn't buy them, so this compares facts only: price, size, speed, proof and refunds. It doesn't rate their results."
+      },
+      {
+        "type": "table",
+        "head": ["Service", "Price (one time)", "Directories", "Cost per directory", "Delivery", "Proof you get", "Refund or promise"],
+        "rows": [
+          ["Do it yourself", "$0, plus listing fees", "You choose", "$0", "8 to 42 hours per 100 (estimate)", "Your own sheet", "None needed"],
+          ["[Submitator](https://submitator.com/)", "$29 / $49 / $79 / $149", "40 / 70 / 110 / all (220 listed)", "about $0.70 to $0.73", "Most in 24 to 48 hours; up to 21 days at peak", "Report with links and screenshots, live dashboard", "30-day window; partial refund if late; a new credit per rejection"],
+          ["[SubmitSaaS](https://submitsaas.com/)", "$60 / $100 / $140", "60+ / 100+ / 140+", "about $1.00", "48 hours", "Submission report", "Not stated; paid directories not included"],
+          ["[IndieShip](/directory-submission) (our own)", "$49 / $99 / $149", "30+ / 50+ / 100+", "about $1.63 / $1.98 / $1.49", "7 / 10 / 14 working days; starts within 2", "Report with every live link", "Full refund before we start; no DR promise"],
+          ["[LaunchIt](https://launchit.fast/submission-service)", "$99 / $149 / $199 (20% holiday sale today: from $79.20)", "30+ / 60+ / 100+", "about $3.30 / $2.48 / $1.99", "3 to 5 business days; starts within 1", "Sheet with every URL, status and login", "No service refund terms found; says acceptance is above 85% on average"],
+          ["[Uneed Auto-Submit](https://www.uneed.best/auto-submit)", "$249", "100+", "up to $2.49", "Review in 48 hours, then \"usually a few days\"", "Report per directory: link, DR, visits, link type, date", "Not stated on the page; includes a $39.99 Uneed skip-the-line"],
+          ["[ListingBott](https://listingbott.com/)", "$299 (shown as down from $499)", "100", "about $2.99", "Up to 5 weeks; indexing up to 2 months", "Reports during the work and a final report", "Promises DR 0 to 15 within 2 months, or more work or a refund"],
+          ["[Gappsy](https://www.gappsy.com/directory-submission/)", "$249 / $449; express +$149", "Up to 50 / up to 100", "about $4.98 / $4.49", "7 days; 3 with express", "Progress page with live links, full report", "Money back if late; approvals not guaranteed"],
+          ["[Submitjuice](https://submitjuice.com/)", "$197 / $297 (shown as down from $297 / $397)", "20 / 50", "about $9.85 / $5.94", "Within 1 week", "Submission report", "\"DA 20+\" promise; refund wording on Premium only"],
+          ["[SaaSCity Skill](https://saascity.io/directory-submission-service)", "$29.99", "1,464 sites in its catalog", "n/a (you run it)", "Instant download", "Local logs on your computer", "Refund within 14 days if not downloaded"]
+        ],
+        "note": "Prices checked December 22, 2026 on each service's own page. Sale prices can end at any time. Cost per directory is price divided by the stated count, at regular prices. \"DA\" is Domain Authority, a 1 to 100 score from the SEO tool Moz."
+      },
+      {
+        "type": "p",
+        "text": "A few notes the table can't hold:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Submitator** says on its home page that submissions are automated. Its top plan covers every directory in its catalog, plus future ones.",
+          "**SaaSCity** no longer submits for you. Its own page says it retired its done-for-you service on November 16, 2026. The $29.99 kit lets your own AI coding agent fill the forms on your computer. It's sold as-is.",
+          "**ListingBott** also sells 20 listings for $99. Its page calls it monthly, but the payment link shows one $99 charge.",
+          "**Gappsy** also sells a $749 Launch package (100 directories in 3 days) and agency credits from $329 per client.",
+          "**Submitjuice** sells Premium Plus at $983 (shown as down from $1,083). It keeps submitting until your DA reaches 40+, or you get a full refund, subject to its terms.",
+          "**Couldn't check today:** ListingSaaS returned a server error on December 22. GetMoreBacklinks ($379 to $779) showed \"New orders are currently unavailable.\""
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Budget below these? Freelance gigs exist too. Gappsy found Fiverr gigs under $50, with 300+ directory packages often at $200 to $400. Quality varies a lot, and you rarely see the site list first."
+      },
+      {
+        "type": "image",
+        "src": "/images/directory-submission-cost/submitator-home.jpg",
+        "alt": "Submitator home page with the headline Ship Faster, a Start submitting from $29 button and a note about a 30-day refund policy",
+        "width": 1440,
+        "height": 900,
+        "caption": "Submitator home page, December 2026"
+      },
+      {
+        "type": "image",
+        "src": "/images/directory-submission-cost/submitsaas-home.jpg",
+        "alt": "SubmitSaaS home page with the headline We Submit Your SaaS to 140+ Directories and a table of directories with DR, pricing and link type",
+        "width": 1440,
+        "height": 900,
+        "caption": "SubmitSaaS home page, December 2026"
+      },
+      {
+        "type": "image",
+        "src": "/images/directory-submission-cost/uneed-auto-submit.jpg",
+        "alt": "Uneed directory submission service page showing $249 one-time, 100+ directories, a free Skip the line worth $39.99 and a full report",
+        "width": 1440,
+        "height": 740,
+        "caption": "Uneed Auto-Submit page, December 2026"
+      },
+      {
+        "type": "image",
+        "src": "/images/directory-submission-cost/gappsy-directory-submission.jpg",
+        "alt": "Gappsy directory submission page with an example progress page for 100 directories and the line From $249, one-time, money-back guarantee",
+        "width": 1440,
+        "height": 900,
+        "caption": "Gappsy directory submission page, December 2026"
+      },
+      {
+        "type": "image",
+        "src": "/images/are-directory-submissions-worth-it/indieship-directory-submission.jpg",
+        "alt": "IndieShip directory submission page with the headline Get listed on 100+ directories and a Get started from $49 button",
+        "width": 1440,
+        "height": 900,
+        "caption": "IndieShip directory submission page (our own service), December 2026"
+      },
+      {
+        "type": "h2",
+        "text": "Cost per directory: useful, but not the whole story"
+      },
+      {
+        "type": "p",
+        "text": "In our table, the cost per directory runs from about $0.70 (Submitator) to about $9.85 (Submitjuice Classic). That's a 14x gap. It's a quick way to compare, but it hides what matters most: which sites you get."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**One good site beats ten dead ones.** A listing on a directory that real buyers browse can send visitors and get read by AI assistants. A listing on a site nobody visits only gives you a link, if that.",
+          "**Counts include rejections.** Directories review listings themselves. Services can't force an approval, and most say so. LaunchIt states an average acceptance rate above 85%.",
+          "**Free-only lists are cheaper to run.** Plans that skip paid directories cost less per site, but they miss sites like Microlaunch that have no free plan.",
+          "**Link type varies.** Some directories use `nofollow` links, which pass little ranking value. Our [dofollow check of 25 launch platforms](/blog/launch-platforms-dofollow-backlinks) shows which ones don't."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "So ask for the site list before you pay. Then compare the price against the sites you actually want, not the headline number."
+      },
+      {
+        "type": "h2",
+        "text": "Red flags: when a cheap price costs you more"
+      },
+      {
+        "type": "p",
+        "text": "Most services do real work. Some sell link spam behind a nice page. Watch for these signs:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Huge counts for tiny prices.** Offers like \"1,000 directories for $29\" usually mean junk sites or bots. Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) name \"low-quality directory or bookmark site links\" as link spam.",
+          "**Guaranteed rankings.** No one controls Google's results. A promise of page-one rankings is a reason to walk away.",
+          "**A DR or DA promise with no site list.** Domain Rating (DR) is a 0 to 100 score from Ahrefs, and DA is a similar score from Moz. Neither is used by Google, and both are easy to push up with weak links. Some honest services do offer a rating promise with a refund. Still, ask which sites the links come from.",
+          "**No report.** You should get the live URL of every listing. Without one, you can't check the work.",
+          "**Private blog networks (PBNs).** These are groups of sites built only to sell links. If the \"directories\" all look alike, have no real listings or no visitors, skip them.",
+          "**Pressure tactics.** Countdown timers with no end date and \"prices go up this week\" banners. We saw both on service pages today. Take your time."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Is paid directory submission worth it? What to pay for and what to skip"
+      },
+      {
+        "type": "p",
+        "text": "Paid directory submission is worth it when the fee is less than your hours and the site list is good. Here's how the three routes compare. For the bigger question of whether directories help at all, read [are directory submissions worth it](/blog/are-directory-submissions-worth-it)."
+      },
+      {
+        "type": "h3",
+        "text": "Doing it yourself"
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "$0 in service fees",
+          "You choose every site and write every listing",
+          "You own every account and login from day one",
+          "You learn which sites your buyers really use"
+        ],
+        "cons": [
+          "About 8 to 42 hours for 100 directories (our estimate)",
+          "Dead sites and surprise paywalls waste time",
+          "Paid fast-tracks cost $19.99 to $49 per site on the ones we checked",
+          "Easy to stop halfway when the product needs you"
+        ],
+        "bestFor": "Founders with more time than money, or who only need 15 to 20 sites that really fit."
+      },
+      {
+        "type": "h3",
+        "text": "Budget service ($29 to $79)"
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "About $0.70 to $1.63 per directory in our table",
+          "Fast: Submitator says most go out in 24 to 48 hours, SubmitSaaS says 48 hours",
+          "A report or dashboard to check the work",
+          "Saves most of the form hours"
+        ],
+        "cons": [
+          "Often automated, so the same text may go everywhere",
+          "Often free directories only (SubmitSaaS states this)",
+          "Refund terms are thin or missing on some pages",
+          "You may not see the full site list before you pay"
+        ],
+        "bestFor": "A new product that wants a broad first round of listings for under $80."
+      },
+      {
+        "type": "h3",
+        "text": "Mid-range or premium service ($99 to $983)"
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Mostly done by hand, with a report of live links",
+          "Some include paid directories (LaunchIt's two bigger plans)",
+          "Some add extras: a Uneed skip-the-line, express delivery, or a rating promise",
+          "Clearer refund terms at some, like Gappsy's money back if late"
+        ],
+        "cons": [
+          "$99 to $983, while DIY is free",
+          "Up to $9.85 per directory in our table",
+          "Still no control over each directory's approval",
+          "A rating promise is not a traffic or sales promise"
+        ],
+        "bestFor": "Funded or busy founders who want strong sites done well this month."
+      },
+      {
+        "type": "p",
+        "text": "Our own [service](/directory-submission) sits between budget and mid-range: $49 for 30+, $99 for 50+ and $149 for 100+, done by hand, strongest sites first. Its real limits: it's slower than LaunchIt (7 to 14 working days against 3 to 5 business days), and we don't promise a DR number. All our prices, including launches, are on our [pricing page](/pricing)."
+      },
+      {
+        "type": "h2",
+        "text": "How to decide: a simple plan by stage and budget"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "Before launch, budget $0",
+            "text": "Write your asset doc and submit to 15 to 20 free sites yourself. Start with the slow reviews like G2, AlternativeTo and SaaSHub. Our [startup directories list](/blog/startup-directories) has 40 to pick from."
+          },
+          {
+            "title": "Launch week, budget under $50",
+            "text": "Plan one or two launch days, not ten. [Launch free on IndieShip](/submit) (live in 3 days), and add our [badge](/badges) for a dofollow link. Pay for one fast-track only if a site fits you well. Our guide on [where to launch your startup](/blog/where-to-launch-your-startup) helps you pick."
+          },
+          {
+            "title": "First month, budget $49 to $150",
+            "text": "If you still have few backlinks and no time, buy one budget or mid-range package. Ask for the site list first, and remove sites you already did yourself."
+          },
+          {
+            "title": "Growing, budget $250 or more",
+            "text": "Only now do premium packages and paid listings make sense. Pick sites your buyers really visit, like review sites and niche directories, and skip bulk counts."
+          },
+          {
+            "title": "Every stage: track what goes live",
+            "text": "Keep a sheet with the date, the live URL and the link type. Check the service report against it. Do it once, and don't buy a second bulk package for the same product."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "FAQ"
+      },
+      {
+        "type": "faq",
+        "items": [
+          {
+            "q": "Is directory submission still worth it in 2026?",
+            "a": "Yes, in small, careful doses. A few dozen real directories help a new site get found and get its first backlinks. Hundreds of junk sites don't help, and no service can promise rankings."
+          },
+          {
+            "q": "How much does it cost to submit to 100 directories?",
+            "a": "In our check, 100+ directories cost $100 to $449 at done-for-you services: SubmitSaaS $100, IndieShip $149, LaunchIt $199, Uneed $249, ListingBott $299 and Gappsy $449. Submitator does 110 for $79, and says its submissions are automated. Doing it yourself costs $0 and about 8 to 42 hours."
+          },
+          {
+            "q": "How long until I see results?",
+            "a": "Listings go live over days or weeks, since each directory reviews them. Backlink tools often take 1 to 4 weeks more to notice a link, and ListingBott says indexing can take up to 2 months. Any ranking effect comes slowly, over months."
+          },
+          {
+            "q": "Can directory submission hurt my SEO?",
+            "a": "A few listings on real, active directories won't hurt. The risk is hundreds of low-quality links built only to move rankings, which Google's spam policies call link spam. Pick sites that real people use."
+          },
+          {
+            "q": "How many directories should I submit to?",
+            "a": "There's no official number. For most products, 20 to 60 good directories is plenty, and Graham Mann suggests 40 to 60. Add more only when a site fits your niche."
+          },
+          {
+            "q": "Is directory submission a one-time or monthly cost?",
+            "a": "Every done-for-you service in our table charges once, not monthly. ListingBott's smaller $99 plan is described as monthly, but its payment link shows a single charge, so check before you buy. Fast-track fees on single directories are also one-time."
+          },
+          {
+            "q": "Can I get a refund if directories reject my product?",
+            "a": "It depends on the service. Submitator adds a new credit for each rejection, Gappsy refunds if it misses its deadline, and IndieShip refunds in full before we start. No service we checked refunds you because a directory said no, since each directory decides for itself."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Pick your route"
+      },
+      {
+        "type": "p",
+        "text": "Want to spend $0? Use our [list of 40 startup directories](/blog/startup-directories) and [launch on IndieShip](/submit) as one of your launch days. Free launches go live in 3 days."
+      },
+      {
+        "type": "p",
+        "text": "Rather pay than fill forms? Our [directory submission service](/directory-submission) does 30+ directories by hand for $49, with a report of every live link. Compare it with the others above, and pick what fits your budget."
+      },
+      {
+        "type": "related",
+        "title": "Keep reading",
+        "links": [
+          {
+            "href": "/blog/are-directory-submissions-worth-it",
+            "label": "Are directory submissions worth it?",
+            "text": "What directory links do, what they don't, and a 20-site starter list."
+          },
+          {
+            "href": "/blog/startup-directories",
+            "label": "40 startup directories",
+            "text": "Price, wait time and link type for each, checked December 2026."
+          },
+          {
+            "href": "/blog/launch-platforms-dofollow-backlinks",
+            "label": "Launch platforms with dofollow backlinks",
+            "text": "We read the link code on 25 launch platforms."
+          },
+          {
+            "href": "/directory-submission",
+            "label": "Directory submission service",
+            "text": "We submit your product to 30 to 100+ directories by hand."
+          },
+          {
+            "href": "/alternatives/uneed",
+            "label": "Uneed alternatives",
+            "text": "Other launch sites if the Uneed queue is too long."
+          },
+          {
+            "href": "/tools/launch-checklist",
+            "label": "Launch checklist",
+            "text": "Everything to prepare before your launch day."
+          }
+        ]
+      }
+    ],
+  },
+  {
+    slug: "startup-directories",
+    title: "Startup directories: 40 places to list your startup in 2026",
+    description:
+      "40 startup directories checked in December 2026: price, wait time, link type and who each suits. Plus the dead ones to skip and the order to submit in.",
+    date: "2026-12-22",
+    author: "IndieShip team",
+    readMinutes: 17,
+    cover: {
+      src: "/images/startup-directories/cover.jpg",
+      alt: "Illustration of a rocket app icon linked by dotted lines to website cards, most marked with a green check and a few greyed out with an X",
+    },
+    body: [
+      {
+        "type": "p",
+        "text": "The best startup directories in 2026 are the ones real buyers still visit: Product Hunt, Hacker News, G2, SaaSHub and a group of smaller launch sites like Uneed and Fazier. Below are 40 startup directories we checked between December 19 and 22, 2026, with the price, the wait, the link type and who each one suits. We also list 9 names that older lists still carry but that are dead or broken today."
+      },
+      {
+        "type": "callout",
+        "title": "IndieShip is our own platform",
+        "text": "You're reading this on IndieShip, a daily launch site we run. It's in the table with its real limits: a smaller audience than the big sites, free launches that wait 3 days, and a free link that is only dofollow with [our badge](/badges) on your site. We also sell a [directory submission service](/directory-submission). Every other fact comes from each directory's own pages or a source we name."
+      },
+      {
+        "type": "h2",
+        "text": "What a startup directory is (and how it differs from a launch platform)"
+      },
+      {
+        "type": "p",
+        "text": "A startup directory is a website that lists new products in categories, so people can browse and find them. Your listing stays up for months or years. It usually has a short description, a logo, screenshots and a link to your site."
+      },
+      {
+        "type": "p",
+        "text": "A launch platform is a special kind of directory with a daily or weekly race. Your product is on the home page for one day or one week, and people upvote it. After that, your page stays in the archive like a normal listing. Product Hunt, Uneed and IndieShip work like this."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Directories** (SaaSHub, AlternativeTo, Startup Stash): steady, slow traffic from search and browsing. Little work after you submit.",
+          "**Launch platforms** (Product Hunt, Uneed, Fazier): a burst of visitors on launch day. You need to share your launch and answer comments.",
+          "**Review sites** (G2, Capterra): buyers compare tools and read reviews. Most useful once you have paying customers."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Most makers use all three. This list mixes them, and the \"Best for\" column says which is which."
+      },
+      {
+        "type": "h2",
+        "text": "How we checked each directory"
+      },
+      {
+        "type": "p",
+        "text": "Many top-ranking lists are old. One popular list of 50 directories says 2026 in its title but was last updated on April 8, 2024. So we checked every site ourselves. Here's what we did:"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "On December 22, 2026, we loaded each site's home page and its submit or pricing page.",
+          "\"Live\" means the site loads, still shows new listings and has a submit page or a clear way to apply.",
+          "We read prices and wait times on the directory's own pages, not on other lists.",
+          "For the link type, we used our [dofollow check of 25 launch platforms](/blog/launch-platforms-dofollow-backlinks) from December 19, 2026. There, we opened real listings and read the link code. For 3 new directories, we did the same thing today.",
+          "Some sites showed a bot check to our browser. We did not try to get past it. Those rows say \"Couldn't check\"."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The result: 12 directories checked on their own pages today, 22 reused from our checks on December 19 and 20 (every one of them still loaded today), and 6 we couldn't check because of a bot wall. A bot wall doesn't mean the site is dead. It means we can't confirm the details, so we don't guess."
+      },
+      {
+        "type": "p",
+        "text": "Two terms you'll see a lot. **Dofollow** means a normal link with no `nofollow` label, which can pass ranking value to your site. **Domain Rating (DR)** is a 0 to 100 score from the SEO tool Ahrefs that estimates how strong a site's backlinks are. When we show a DR, it's the number the directory states about itself."
+      },
+      {
+        "type": "h2",
+        "text": "The startup directory list: 40 sites compared"
+      },
+      {
+        "type": "p",
+        "text": "Sorted by type: big sites first, then communities, launch platforms, directories and AI tool directories. \"Link type\" says what we saw on real listings or what the site states."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Directory",
+          "Price",
+          "Wait to go live",
+          "Link type",
+          "Audience (what we could see)",
+          "Best for"
+        ],
+        "rows": [
+          ["[Product Hunt](https://www.producthunt.com/)", "Free", "You pick a day, 1 to 30 days ahead", "Not verified (HackerNoon found ugc)", "The largest launch community; it says millions visit daily", "One big launch day with your own community"],
+          ["[Hacker News (Show HN)](https://news.ycombinator.com/show)", "Free", "Instant", "Mixed: plain link on posts with about 15+ points", "Developers and technical founders", "Developer tools and technical products"],
+          ["[G2](https://www.g2.com/)", "Free profile", "3 to 5 business days, then 1 to 3 to claim", "Not verified", "B2B software buyers", "B2B SaaS that wants reviews"],
+          ["[Capterra](https://www.capterra.com/)", "Couldn't check (bot wall)", "Couldn't check", "Couldn't check", "Couldn't check", "B2B software once you have customers"],
+          ["[AlternativeTo](https://alternativeto.net/)", "Free; paid priority review", "Couldn't check today", "Nofollow (per its FAQ)", "People replacing an app they know", "Apps with a well-known rival"],
+          ["[SaaSHub](https://www.saashub.com/)", "Free", "Not stated", "Mixed", "Buyers comparing software alternatives", "Being listed next to bigger tools"],
+          ["[Crunchbase](https://www.crunchbase.com/)", "Couldn't check (bot wall)", "Couldn't check", "Couldn't check", "Couldn't check", "A company profile for investors and press"],
+          ["[DEV Community](https://dev.to/) (#showdev post)", "Free", "Instant", "Dofollow (plain links in the posts we checked)", "Developers", "A build story written for developers"],
+          ["[Indie Hackers](https://www.indiehackers.com/)", "Couldn't check (bot wall)", "Couldn't check", "Not verified (HackerNoon found nofollow)", "Indie founders", "Sharing your story and numbers"],
+          ["[Peerlist Launchpad](https://peerlist.io/launchpad)", "Couldn't check (bot wall)", "Couldn't check", "Couldn't check", "Couldn't check", "Makers already on Peerlist"],
+          ["[IndieShip](/submit) (our own)", "Free; Premium $9 (listed $29)", "Free: 3 days. Premium: today", "Mixed: dofollow with our badge or Premium", "118 launches in the last 30 days", "A launch this week and a cheap guaranteed link"],
+          ["[Uneed](https://www.uneed.best/)", "Free; $19.99 or $39.99 to skip", "Free: 50+ days. $19.99: about 14 days", "Mixed: upvote score or plan", "About 137,900 visits that month (its home page)", "Makers who can bring upvotes"],
+          ["[Fazier](https://fazier.com/)", "Free with its badge; Lite $29, Premium $49 (sale)", "Free: within 30 days", "Dofollow", "States DR 86+ for paid tiers", "A launch day with reviews and a leaderboard"],
+          ["[LaunchIt](https://launchit.fast/)", "Free with a link back; Premium $19.99 (sale)", "Free: about 2 months. Premium: from tomorrow", "Dofollow", "Not stated; young domain (October 2025)", "A permanent listing if you can wait"],
+          ["[DevHunt](https://devhunt.org/)", "Free listing; $49 launch", "Free listing has no launch week", "Mixed: the paid launch is dofollow", "Developers; DR 71 (Ahrefs)", "Developer tools"],
+          ["[Microlaunch](https://microlaunch.net/)", "Paid: $49, or $39 with its code", "No free plan on its submit page", "Dofollow", "States DR 65+", "A paid launch with a guaranteed link"],
+          ["[TinyLaunch](https://www.tinylaunch.com/)", "Free; Premium $39", "Not stated", "Mixed: top 3 or Premium", "Not stated", "Makers who can rally support on launch day"],
+          ["[PeerPush](https://peerpush.com/)", "Free queue; Standard $45", "Free: long, not stated. $45: right away", "Dofollow", "Not stated", "A launch without a top 3 race"],
+          ["[OpenHunts](https://openhunts.com/)", "Free; Premium $14.90", "Free: about 60 weeks (badge skips it)", "Mixed: top 3 or Premium", "Not stated", "A cheap guaranteed link"],
+          ["[LaunchIgniter](https://launchigniter.com/)", "Free (top 3 of the week + badge); Basic $12", "Not fixed", "Dofollow", "States DR 76", "The cheapest guaranteed paid link we found"],
+          ["[Firsto](https://firsto.co/)", "Free; Premium $19.90", "Free: about 180 days", "Mixed: top 3 + badge, or Premium", "States DR 58", "The paid launch, not the free queue"],
+          ["[Aura++](https://auraplusplus.com/)", "Free (5 slots a day); Premium $29", "Not stated", "Mixed: top 3 + badge, or Premium", "States DR 74", "Makers who can win a top 3 spot"],
+          ["[FoundrList](https://www.foundrlist.com/)", "Free; Basic $9; Standard $39", "Free: at least 4 weeks", "Mixed: Standard ($39) and up", "States DR 74", "A paid listing that stays while live"],
+          ["[ShipBoost](https://shipboost.io/)", "Free with its badge; Premium $19", "Not stated", "Mixed: Premium is guaranteed", "Not stated", "A cheap paid launch"],
+          ["[StartupBase](https://startupbase.io/)", "Free, or skip the queue from $19", "Not stated (badge shortens it)", "Nofollow (2 of 2 listings we checked)", "States DR 77 and 60K+ visitors a month", "Visitors more than links"],
+          ["[Tiny Startups](https://www.tinystartups.com/)", "Free to submit; £69 to list a tool", "Hand-approved; time not stated", "Mixed: mostly nofollow (9 of 11)", "Newsletter of 25k+ founders (its claim)", "Startups with revenue to show"],
+          ["[PitchWall](https://pitchwall.co/) (was BetaPage)", "Pro $49; Premium $99", "30+ days", "Mixed: 3 of 10 dofollow", "States 500,000+ visitors a month and DR 70", "AI products"],
+          ["[BetaList](https://betalist.com/)", "Paid only; refund if not picked", "Depends on plan", "Redirect through betalist.com", "Early adopters", "Pre-launch and waitlist products"],
+          ["[SaaSCity](https://saascity.io/)", "Free editorial pool; Basic $19.99, Premium $29.99, Max $49.99", "Free: 4 to 8 weeks after approval. Paid: within 24 hours", "Not verified (page says \"public link\")", "91.6K visits a month (Similarweb estimate it shows); states DR 73", "A guaranteed listing within a day"],
+          ["[Turbo0](https://turbo0.com/)", "Free if your DR is above 10 and you link back; $29.90", "Within 2 weeks", "Dofollow", "Not stated", "A quick permanent tool listing"],
+          ["[Twelve Tools](https://twelve.tools/)", "Free with a link back; Pro $36", "Within 72 hours", "Dofollow", "Not stated", "A free tool listing reviewed in 72 hours"],
+          ["[Launching Next](https://www.launchingnext.com/)", "Free; $99 for a review within 1 business day", "Reviewed daily; email if published", "Nofollow (3 of 3)", "Not stated", "One more free listing"],
+          ["[Startup Stash](https://startupstash.com/)", "Free application; Growth $299, Premium $599", "Free: can take a few weeks", "Dofollow (3 of 3 tool pages we checked)", "States 80,000+ monthly search visits", "Startup tools with a budget"],
+          ["[Startup Buffer](https://startupbuffer.com/)", "Free; relaunch $9.50 every 60 days", "Free review is slower; time not stated", "Dofollow (3 of 3 listings we checked)", "181 listings verified in 30 days (its home page)", "A free listing you refresh every 90 days"],
+          ["[SideProjectors](https://www.sideprojectors.com/)", "Free basic listing", "Reviewed", "Nofollow (ugc)", "Buyers and makers of side projects", "Showing or selling a side project"],
+          ["[10words](https://10words.io/)", "Free", "Not stated", "Couldn't check", "Not stated", "A one-line listing in 10 words"],
+          ["[There's An AI For That](https://theresanaiforthat.com/)", "Couldn't check (bot wall)", "Couldn't check", "Couldn't check", "Couldn't check", "AI tools"],
+          ["[Toolify](https://www.toolify.ai/)", "Couldn't check (bot wall)", "Couldn't check", "Couldn't check", "Couldn't check", "AI tools"],
+          ["[Future Tools](https://www.futuretools.io/)", "Free form; no fee shown", "Not stated", "Couldn't check", "Newsletter of 250,000+ (its sign-up box)", "AI tools"],
+          ["[SaaS AI Tools](https://saasaitools.com/)", "Free (needs a free account)", "Not stated", "Couldn't check", "Not stated", "AI SaaS products"]
+        ],
+        "note": "Prices checked December 2026 (December 19 to 22) on each directory's own pages. Sale prices can end at any time. \"States DR\" is the directory's own claim, not our measurement."
+      },
+      {
+        "type": "h2",
+        "text": "Best free startup directories"
+      },
+      {
+        "type": "p",
+        "text": "Free doesn't always mean no strings. Many free plans ask for a link back to them, a badge on your site or a long wait. Here are the free options that give the most for the least."
+      },
+      {
+        "type": "h3",
+        "text": "Free with no catch"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Hacker News (Show HN):** free and instant. Best for developer tools. Posts with about 15 or more points had a plain link in our check.",
+          "**DEV Community:** write a #showdev post about how you built your product. The posts we checked had plain links. Write for developers, not as an ad.",
+          "**SaaSHub and AlternativeTo:** free listings next to bigger tools. AlternativeTo's links are nofollow, but people use it to find replacements for apps they know.",
+          "**G2:** a free profile that B2B buyers trust. It takes 3 to 5 business days to review, plus 1 to 3 to claim, so start early.",
+          "**Startup Buffer:** a free listing with plain links on all 3 listings we checked. You need a business email, and you should refresh your listing every 90 days to keep it on the board."
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/images/startup-directories/startupbuffer-submit.jpg",
+        "alt": "Startup Buffer Submit Your Startup page with a three-step form asking for startup name, website URL and business email",
+        "width": 1440,
+        "height": 900,
+        "caption": "Startup Buffer submit page, December 2026"
+      },
+      {
+        "type": "h3",
+        "text": "Free if you link back or add a badge"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**LaunchIt:** dofollow on every listing we checked. The free plan needs a link to LaunchIt on your site, and the wait is about 2 months.",
+          "**Fazier:** dofollow on every listing we checked. Free launches need Fazier's badge and are listed within 30 days.",
+          "**Twelve Tools:** free with a link back, reviewed within 72 hours.",
+          "**Turbo0:** free if your site's DR is above 10 and you link back. Reviewed within 2 weeks.",
+          "**IndieShip (our own):** free launches go live 3 days after you submit. The link is nofollow unless our [badge](/badges) is on your site; with it, the link turns dofollow."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "title": "Don't swap links with dozens of sites at once",
+        "text": "A badge or link back is a link swap. A few are normal. Fifty in one week looks like a link scheme, which Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) warn against. Pick the 3 to 5 that fit your product best."
+      },
+      {
+        "type": "h3",
+        "text": "Free, but expect a long wait"
+      },
+      {
+        "type": "p",
+        "text": "Uneed (50+ days), OpenHunts (about 60 weeks), Firsto (about 180 days) and SaaSCity's free pool (4 to 8 weeks, and most aren't picked) all have free plans. Submit early if you want the free route. Or treat these as paid options, which is what their free queues push you toward."
+      },
+      {
+        "type": "image",
+        "src": "/images/startup-directories/launchingnext-submit.jpg",
+        "alt": "Launching Next Submit Your Project page saying submitting is free, with a $99 upgrade for a review within 1 business day",
+        "width": 1440,
+        "height": 900,
+        "caption": "Launching Next submit page, December 2026. Free to submit, with a $99 fast review."
+      },
+      {
+        "type": "h2",
+        "text": "Best paid startup directories worth the money"
+      },
+      {
+        "type": "p",
+        "text": "Paying makes sense when it buys you something clear: a fixed date, a guaranteed listing or a guaranteed dofollow link. These 6 do that at a fair price. We picked them on price, speed and how clearly they state what you get."
+      },
+      {
+        "type": "h3",
+        "text": "IndieShip Premium ($9, our own)"
+      },
+      {
+        "type": "p",
+        "text": "IndieShip is a daily launch site for indie makers. Premium goes live today or any day in the next 30, with 7 days featured on the home page."
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "$9 one time (listed $29) for a permanent dofollow link",
+          "Live today, with no top 3 or upvote rule for the link",
+          "Free launches go live in 3 days, one of the shortest free waits here",
+          "Our submit page states DR 35+"
+        ],
+        "cons": [
+          "Much smaller audience than Product Hunt: 118 launches in the last 30 days",
+          "Newer site with a shorter track record",
+          "Free launches are nofollow unless you add our badge",
+          "At most 10 launches a day, so busy days can fill up"
+        ],
+        "bestFor": "Makers who want a cheap, guaranteed dofollow link and a launch this week. See [pricing](/pricing) or [how a launch works](/blog/how-to-launch-on-indieship)."
+      },
+      {
+        "type": "h3",
+        "text": "Uneed Skip the line ($39.99)"
+      },
+      {
+        "type": "p",
+        "text": "Uneed is a daily launch platform with a big indie audience. Its paid plans skip the free queue."
+      },
+      {
+        "type": "image",
+        "src": "/images/launch-platforms-dofollow-backlinks/uneed-home.jpg",
+        "alt": "Uneed home page with a launch countdown and today's best products",
+        "width": 1440,
+        "height": 900,
+        "caption": "Uneed home page, December 2026"
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Its home page showed about 137,900 visits that month",
+          "Skip the line ($39.99) lets you pick your date and guarantees a dofollow link",
+          "Clear public rules for when the link is dofollow",
+          "Fast-track ($19.99) gets a slot in about 14 days"
+        ],
+        "cons": [
+          "Free launches wait at least 50 days",
+          "Free dofollow needs an upvote score of 20",
+          "Fast-track still needs a score of 10 for a dofollow link"
+        ],
+        "bestFor": "Makers with a community who want a big indie launch day on a date they choose."
+      },
+      {
+        "type": "h3",
+        "text": "SaaSCity Basic ($19.99)"
+      },
+      {
+        "type": "p",
+        "text": "SaaSCity is a weekly launch site and directory. Each launch round runs 7 days, starting Monday."
+      },
+      {
+        "type": "image",
+        "src": "/images/startup-directories/saascity-pricing.jpg",
+        "alt": "SaaSCity pricing page with four plans: Editorial Pool at $0, Basic at $19.99, Premium at $29.99 and Max at $49.99",
+        "width": 1440,
+        "height": 670,
+        "caption": "SaaSCity pricing page, December 2026"
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Basic ($19.99) is guaranteed live within 24 hours if you meet its rules",
+          "Full refund if it doesn't approve you",
+          "A whole week of visibility instead of one day",
+          "Shows a Similarweb estimate of 91.6K visits a month and a DR of 73"
+        ],
+        "cons": [
+          "The free pool is selective: its page says most projects aren't picked",
+          "Free listings go live 4 to 8 weeks after approval",
+          "We didn't verify the link type on a real listing"
+        ],
+        "bestFor": "Makers who want a guaranteed listing within a day for under $20."
+      },
+      {
+        "type": "h3",
+        "text": "Microlaunch (from $39)"
+      },
+      {
+        "type": "p",
+        "text": "Microlaunch is a paid launch platform for tech products. All 14 listings we checked had dofollow links."
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Dofollow on 14 of 14 listings we checked",
+          "States DR 65+",
+          "Launch Pro is $39 with its discount code ($49 regular)"
+        ],
+        "cons": [
+          "No free plan on its submit page",
+          "Costs 4 times as much as the cheapest guaranteed links here",
+          "Doesn't publish traffic numbers"
+        ],
+        "bestFor": "Makers who want a sure dofollow link from a site with a higher stated DR."
+      },
+      {
+        "type": "h3",
+        "text": "DevHunt ($49 launch)"
+      },
+      {
+        "type": "p",
+        "text": "DevHunt is a weekly launch site for developer tools. Listing is free, but only the paid launch gets a dofollow link."
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Audience of developers, if you build for them",
+          "DevHunt says the paid dofollow link is permanent",
+          "DR 71, per Ahrefs"
+        ],
+        "cons": [
+          "Free listings are nofollow and get no launch week",
+          "$49 is high for a single listing",
+          "Only fits developer tools"
+        ],
+        "bestFor": "Developer tools that want a launch week in front of other developers."
+      },
+      {
+        "type": "h3",
+        "text": "LaunchIgniter Basic ($12)"
+      },
+      {
+        "type": "p",
+        "text": "LaunchIgniter is a weekly launch platform. Both listings we checked had dofollow links."
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "$12 Basic is a guaranteed dofollow link",
+          "Free path too: top 3 of the week plus its badge",
+          "States DR 76",
+          "Says paid links are lifetime"
+        ],
+        "cons": [
+          "We only checked 2 listings",
+          "No fixed free wait time",
+          "Doesn't publish traffic numbers"
+        ],
+        "bestFor": "Makers on a tight budget who want one more guaranteed link."
+      },
+      {
+        "type": "image",
+        "src": "/images/startup-directories/tinystartups-submit.jpg",
+        "alt": "Tiny Startups launch page with the headline Launch your startup. Earn a DR 71 backlink, and a five-step submit form",
+        "width": 1440,
+        "height": 900,
+        "caption": "Tiny Startups submit page, December 2026. It promises a DR 71+ dofollow link, but 9 of the 11 listings we checked were nofollow."
+      },
+      {
+        "type": "h2",
+        "text": "Startup directories to skip"
+      },
+      {
+        "type": "p",
+        "text": "Older lists still send makers to sites that are gone. Here are the ones we found broken on December 22, 2026. Don't waste a form on them."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Name",
+          "What we found",
+          "Why skip it"
+        ],
+        "rows": [
+          ["AI Tool Hunt (aitoolhunt.com)", "The domain redirects to an APK download site", "No longer a directory; the redirect is a spam sign"],
+          ["StartupLift (startuplift.com)", "A domain broker page on Sedo", "The directory is gone; still on lists last updated in 2024"],
+          ["StartupLister (startuplister.com)", "Hosting error: the domain isn't connected", "No site to submit to"],
+          ["AllStartups (allstartups.info)", "No response", "Still on older lists; nothing loads"],
+          ["Erlibird (erlibird.com)", "No response", "Nothing loads"],
+          ["Launched (launched.io)", "No response", "Nothing loads"],
+          ["Starticorn (starticorn.com)", "No response", "Still recommended in free-directory posts; nothing loads"],
+          ["Betafy (betafy.co)", "No response", "Nothing loads"],
+          ["Feedmyapp (feedmyapp.com)", "Redirects to itself in a loop", "The page never opens"]
+        ],
+        "note": "Checked December 22, 2026. A site that doesn't load for us might come back, so check it yourself before you remove it from your own list."
+      },
+      {
+        "type": "image",
+        "src": "/images/startup-directories/startuplift.jpg",
+        "alt": "Sedo domain broker page for startuplift.com saying the domain is already taken and offering a broker",
+        "width": 1440,
+        "height": 900,
+        "caption": "startuplift.com, December 2026. Older startup directory lists still link here."
+      },
+      {
+        "type": "h3",
+        "text": "Also watch out for"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Sites with no public submit page.** Futurepedia's home page had no submit link when we checked. Gappsy found the same on December 10, 2026. Don't pay anyone who claims to sell a Futurepedia listing.",
+          "**Renamed sites.** BetaPage now redirects to PitchWall. The listing still works, but the rules changed: PitchWall's pricing page says every plan is dofollow, yet 7 of the 10 listings we opened were nofollow.",
+          "**Promises that don't match the code.** Tiny Startups promises a DR 71+ dofollow link, but 9 of the 11 listings we checked were nofollow. Always check your own listing once it's live.",
+          "**Big prices for a listing.** Startup Stash's paid plans cost $299 and $599. That buys editor review, a verified badge and category pages, which can be worth it for a startup tool with a budget. It's a lot for a first listing, and the free application is still there.",
+          "**Pay for a faster \"consideration\".** Launching Next charges $99 to consider your listing within 1 business day. Its links were nofollow on the 3 listings we checked, so the free route is enough for most makers."
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/images/startup-directories/startupstash-get-listed.jpg",
+        "alt": "Startup Stash Get listed page with the headline Get found where people pick their tools and a box to enter your site URL",
+        "width": 1440,
+        "height": 900,
+        "caption": "Startup Stash Get listed page, December 2026"
+      },
+      {
+        "type": "h2",
+        "text": "How many startup directories you need, and in what order"
+      },
+      {
+        "type": "p",
+        "text": "There's no magic number. For most new products, 20 to 40 good directories is plenty. That's a few big sites, a few launch days and a group of quick listings. More than that only helps if the extra sites fit your niche."
+      },
+      {
+        "type": "p",
+        "text": "The order matters more than the count. Slow reviews should start first, and launch days need space between them so you can give each one your full attention."
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "Write one asset doc (about 1 hour)",
+            "text": "Product name, URL, a tagline under 60 characters, a short and a long description, logo, 3 screenshots, pricing and a business email on your own domain. Our [launch checklist](/tools/launch-checklist) lists everything."
+          },
+          {
+            "title": "Week 1: start the slow ones",
+            "text": "Submit to G2, AlternativeTo and SaaSHub, and join the free queues you want (Uneed, LaunchIt, Fazier). Their clocks start now."
+          },
+          {
+            "title": "Week 1 to 2: quick directories",
+            "text": "Fill in Twelve Tools, Turbo0, Startup Buffer, Launching Next and similar sites. With your asset doc open, each takes about 5 minutes."
+          },
+          {
+            "title": "Weeks 2 to 6: one launch day a week",
+            "text": "Spread out launches like IndieShip, Show HN, a paid Uneed slot and Product Hunt. Save Product Hunt for when you have users who can support you. Our [launch date planner](/tools/launch-date-planner) helps you pick the days."
+          },
+          {
+            "title": "Every week: log live links",
+            "text": "Keep a sheet with the date, the live URL and the link type. To check a link, right-click the \"Visit website\" button, pick Inspect and look for `nofollow` in the `rel` value."
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For a fuller plan, see [where to launch your startup](/blog/where-to-launch-your-startup). If you're choosing between the big names, our pages on [Product Hunt alternatives](/alternatives/product-hunt) and [BetaList alternatives](/alternatives/betalist) compare them side by side."
+      },
+      {
+        "type": "h2",
+        "text": "Do it yourself or pay a submission service?"
+      },
+      {
+        "type": "p",
+        "text": "Doing it yourself costs $0 but takes time. Graham Mann, who wrote a well-known guide on this ([DEV Community](https://dev.to/grahamkmann/the-saas-directory-submission-guide-that-doesnt-charge-you-300-1b85)), timed about 20 minutes per directory without preparation and about 5 minutes with an asset doc. For 30 directories, that's 2.5 to 10 hours of forms. Our guide [are directory submissions worth it](/blog/are-directory-submissions-worth-it) compares 5 paid services on price and speed."
+      },
+      {
+        "type": "h3",
+        "text": "Doing it yourself"
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Costs $0, apart from any paid listings you choose",
+          "You pick every site and write every listing",
+          "You own every account from day one",
+          "This page gives you a checked list to start from"
+        ],
+        "cons": [
+          "About 2.5 to 10 hours of forms per 30 directories",
+          "Dead sites, bot walls and hidden paywalls waste time",
+          "Some sites want a business email or phone check",
+          "Easy to stop halfway when the product needs you"
+        ],
+        "bestFor": "Makers with more time than money, or with fewer than 20 directories that fit their product."
+      },
+      {
+        "type": "h3",
+        "text": "Paying a service, including ours"
+      },
+      {
+        "type": "p",
+        "text": "IndieShip's [directory submission service](/directory-submission) does the forms by hand, strongest sites first. It costs $49 for 30+ directories (done within 7 working days), $99 for 50+ (10 working days) and $149 for 100+ (14 working days). You get a report with every live link."
+      },
+      {
+        "type": "image",
+        "src": "/images/are-directory-submissions-worth-it/indieship-directory-submission.jpg",
+        "alt": "IndieShip directory submission page with the headline Get listed on 100+ directories and a Get started from $49 button",
+        "width": 1440,
+        "height": 900,
+        "caption": "IndieShip directory submission page (our own service), December 2026"
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Saves the 2.5 to 10 hours of forms",
+          "Submitted by hand, not by a bot",
+          "A report with every live link, so you can check the work",
+          "Full refund if we haven't started yet"
+        ],
+        "cons": [
+          "Costs $49 to $149, while doing it yourself is free",
+          "Takes 7 to 14 working days, and some directories review slowly after that",
+          "Some directories use nofollow links, and we don't promise a DR number",
+          "You may still need to click confirmation emails yourself"
+        ],
+        "bestFor": "Makers who would rather build than fill forms, and want 30 or more listings done this month."
+      },
+      {
+        "type": "h2",
+        "text": "FAQ"
+      },
+      {
+        "type": "faq",
+        "items": [
+          {
+            "q": "Do startup directories still help SEO in 2026?",
+            "a": "Yes, a little, when you pick real sites. They help Google find a new site, add a few backlinks and give AI assistants more pages that describe your product. They won't rank you for hard keywords on their own, and hundreds of junk directories don't help."
+          },
+          {
+            "q": "Are free startup directories safe?",
+            "a": "Free directories that real people use are safe. Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) name \"low-quality directory or bookmark site links\" as link spam, so the risk is mass submission to junk sites. Skip sites that redirect somewhere strange, like AI Tool Hunt now does."
+          },
+          {
+            "q": "How long until directory links show up?",
+            "a": "Listings go live anywhere from instantly (Show HN) to 180 days later (Firsto's free queue). After that, backlink tools often take 1 to 4 weeks to notice a new link. Any effect on rankings comes slowly, over months."
+          },
+          {
+            "q": "Should I list on G2 and Capterra or on indie directories?",
+            "a": "Both, for different reasons. G2 and Capterra reach B2B buyers who read reviews, so they matter most once you have paying customers who can review you. Indie directories and launch sites bring early users, feedback and some dofollow links while you're still small."
+          },
+          {
+            "q": "How many startup directories should I submit to?",
+            "a": "For most products, 20 to 40 good ones is plenty. Mann's guide suggests 40 to 60. Add more only when a site fits your niche, not to reach a number."
+          },
+          {
+            "q": "Where should I submit my startup first?",
+            "a": "Start with the slow reviews (G2, AlternativeTo, SaaSHub) and the free queues you want to join. Then add quick directories, and plan one launch day a week. Keep Product Hunt for when you have users who can support you."
+          },
+          {
+            "q": "Do I have to pay to get a dofollow link?",
+            "a": "No. In our checks, LaunchIt, Fazier, Turbo0, Twelve Tools and Startup Buffer gave dofollow links on free listings, though most want a link back. IndieShip's free launch turns dofollow with our badge. Paid plans just make the link certain."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Start your list today"
+      },
+      {
+        "type": "p",
+        "text": "Want to start free? Pick 20 sites from the table and [launch on IndieShip](/submit) as one of your launch days: free launches go live in 3 days, and adding our [badge](/badges) makes the link dofollow."
+      },
+      {
+        "type": "p",
+        "text": "Rather skip the forms? Our [directory submission service](/directory-submission) submits to 30+ directories by hand for $49, with a report of every live link."
+      },
+      {
+        "type": "related",
+        "title": "Keep reading",
+        "links": [
+          {
+            "href": "/blog/launch-platforms-dofollow-backlinks",
+            "label": "Launch platforms with dofollow backlinks",
+            "text": "We read the link code on 25 launch platforms."
+          },
+          {
+            "href": "/blog/are-directory-submissions-worth-it",
+            "label": "Are directory submissions worth it?",
+            "text": "What directory links do, what DIY costs, and paid services compared."
+          },
+          {
+            "href": "/blog/where-to-launch-your-startup",
+            "label": "Where to launch your startup",
+            "text": "The launch sites worth your time, and in what order."
+          },
+          {
+            "href": "/alternatives/product-hunt",
+            "label": "Product Hunt alternatives",
+            "text": "15 places to launch, with prices and link types."
+          },
+          {
+            "href": "/directory-submission",
+            "label": "Directory submission service",
+            "text": "We submit your product to 30 to 100+ directories by hand."
+          },
+          {
+            "href": "/tools/launch-checklist",
+            "label": "Launch checklist",
+            "text": "Everything to prepare before your launch day."
+          }
+        ]
+      }
+    ],
+  },
   {
     slug: "are-directory-submissions-worth-it",
     title: "Are directory submissions worth it in 2026? An honest guide for SaaS founders",
@@ -462,7 +1546,7 @@ export const posts: BlogPost[] = [
           ],
           [
             "[OpenHunts](https://openhunts.com/)",
-            "Free (long queue); $9.90",
+            "Free (long queue); $14.90",
             "Mixed: top 3 or Premium",
             "A cheap guaranteed paid link"
           ],
@@ -873,7 +1957,7 @@ export const posts: BlogPost[] = [
             "OpenHunts",
             "Mixed (7 dofollow, 6 nofollow)",
             "Free: top 3 only; Premium: guaranteed",
-            "Premium $9.90",
+            "Premium $14.90",
             "About 60 weeks (or add badge to skip)",
             "Not stated"
           ],
@@ -1211,7 +2295,7 @@ export const posts: BlogPost[] = [
         "cons": [
           "Newer platform with a smaller audience: 104 launches in the last 30 days, per our home page",
           "Free launches are nofollow unless you add the badge",
-          "We don't publish a DR number"
+          "DR 35+ is still modest next to the big launch sites"
         ],
         "bestFor": "makers who want a fast, cheap, guaranteed dofollow link and a launch day this week. See [pricing](/pricing) or [submit your product](/submit)."
       },
@@ -1226,7 +2310,7 @@ export const posts: BlogPost[] = [
       {
         "type": "list",
         "items": [
-          "**OpenHunts:** free queue about 60 weeks (badge skips it). Premium $9.90 guarantees dofollow.",
+          "**OpenHunts:** free queue about 60 weeks (badge skips it). Premium $14.90 guarantees dofollow.",
           "**TinyLaunch:** top 3 only on free. Premium $39 guarantees the link.",
           "**Firsto:** top 3 + badge on free, about 180 days wait. Premium $19.90.",
           "**Aura++:** top 3 + badge on free. Premium $29.",
@@ -1246,7 +2330,7 @@ export const posts: BlogPost[] = [
         "type": "proscons",
         "pros": [
           "A real free path to a dofollow link if you rank well",
-          "Cheap paid options ($9.90 to $39)"
+          "Cheap paid options ($12 to $39)"
         ],
         "cons": [
           "Top 3 is hard without an audience of your own",
@@ -1607,8 +2691,9 @@ export const postDate = (iso: string) =>
   });
 
 // Unsplash photo at a given width (their CDN resizes and compresses it)
+// Our own images (paths starting with "/") are served as they are
 export const coverUrl = (src: string, width: number) =>
-  `${src}?auto=format&fit=crop&w=${width}&q=75`;
+  src.startsWith("/") ? src : `${src}?auto=format&fit=crop&w=${width}&q=75`;
 
 // Credit links back to Unsplash, as their guidelines ask
 const utm = "utm_source=indieship&utm_medium=referral";

@@ -117,11 +117,11 @@ export const directoryTiers: {
     note: "Pro",
     directories: [
       { name: "There's An AI For That", domain: "theresanaiforthat.com" },
-      { name: "Futurepedia", domain: "futurepedia.io" },
+      { name: "Twelve Tools", domain: "twelve.tools" },
       { name: "Toolify", domain: "toolify.ai" },
       { name: "Future Tools", domain: "futuretools.io" },
       { name: "TopAI.tools", domain: "topai.tools" },
-      { name: "AI Tool Hunt", domain: "aitoolhunt.com" },
+      { name: "Startup Buffer", domain: "startupbuffer.com" },
       { name: "SaaS AI Tools", domain: "saasaitools.com" },
       { name: "OpenHunts", domain: "openhunts.com" },
       { name: "Startups.fyi", domain: "startups.fyi" },
