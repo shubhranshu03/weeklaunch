@@ -11,6 +11,23 @@ const nextConfig: NextConfig = {
       { source: "/login", destination: "/signin", permanent: true },
       { source: "/log-in", destination: "/signin", permanent: true },
       { source: "/register", destination: "/signup", permanent: true },
+      // Old blog posts that no longer exist: send their visitors and links
+      // to the page that covers the same topic now
+      {
+        source: "/blog/free-product-hunt-alternatives-dofollow-backlinks",
+        destination: "/alternatives/product-hunt",
+        permanent: true,
+      },
+      {
+        source: "/blog/where-to-launch-your-startup-2026",
+        destination: "/blog/where-to-launch-your-startup",
+        permanent: true,
+      },
+      {
+        source: "/blog/devhunt-alternatives-where-to-launch-a-developer-tool",
+        destination: "/blog/launch-platforms-dofollow-backlinks",
+        permanent: true,
+      },
     ];
   },
   experimental: {
