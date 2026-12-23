@@ -3,6 +3,33 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  poweredByHeader: false,
+  // Browser protections for every page. Admin pages set their own, stricter
+  // frame and referrer rules in src/proxy.ts.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+      {
+        // No other site may show our pages inside its own
+        source: "/((?!admin(?:/|$)).*)",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
   // Cache Components hang on Cloudflare Workers (opennextjs-cloudflare#1318),
   // so data is cached with unstable_cache instead
   // People often type /login; the sign-in page is /signin

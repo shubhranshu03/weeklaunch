@@ -4,7 +4,7 @@ import { logAdmin } from "../adminData";
 import { adminForAction } from "../adminGuard";
 import { getCurrentUser } from "../auth";
 import { getDirectoryPackage } from "../directories";
-import { createDirectoryCheckout } from "../dodo";
+import { createDirectoryCheckout, directoryProductIds } from "../dodo";
 import { db } from "@/lib/db";
 
 export type DirectoryOrderInput = {
@@ -25,12 +25,7 @@ export async function createDirectoryOrder(
 
   const pkg = getDirectoryPackage(input.package);
   if (!pkg) return { ok: false, error: "Pick a package." };
-  // Read each setting by name so the host always passes it through
-  const dodoProductId = {
-    "30": process.env.DODO_DIR_30_PRODUCT_ID,
-    "50": process.env.DODO_DIR_50_PRODUCT_ID,
-    "100": process.env.DODO_DIR_100_PRODUCT_ID,
-  }[pkg.id];
+  const dodoProductId = directoryProductIds()[pkg.id];
   if (!process.env.DODO_PAYMENTS_API_KEY || !dodoProductId) {
     // Says which setting is missing, so it's quick to fix in the host settings
     console.error(
