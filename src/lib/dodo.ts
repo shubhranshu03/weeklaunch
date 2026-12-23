@@ -114,6 +114,16 @@ export async function createDirectoryCheckout({
   return session.checkout_url;
 }
 
+// Dodo product ids for the directory packages. Each setting is read by name so
+// the host always passes it through.
+export function directoryProductIds(): Record<string, string | undefined> {
+  return {
+    "30": process.env.DODO_DIR_30_PRODUCT_ID,
+    "50": process.env.DODO_DIR_50_PRODUCT_ID,
+    "100": process.env.DODO_DIR_100_PRODUCT_ID,
+  };
+}
+
 // Dodo product ids for the promotion services on /submit → Advertise.
 // A service is sold by card once its product id is set.
 export function growthProductIds(): Record<string, string | undefined> {

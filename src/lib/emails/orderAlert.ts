@@ -17,10 +17,13 @@ export function paidAmount(p: Payment) {
 export async function sendOrderAlert({
   payment,
   what,
+  subject,
   lines,
   adminPath,
 }: {
   payment: Payment;
+  // Instead of "New order paid: …", when the payment needs a look first
+  subject?: string;
   // Short name of the order, like "Premium launch: Acme"
   what: string;
   // Details, one per line
@@ -46,15 +49,15 @@ export async function sendOrderAlert({
   try {
     await sendEmail({
       to,
-      subject: `New order paid: ${what} (${paidAmount(payment)})`,
+      subject: subject ?? `New order paid: ${what} (${paidAmount(payment)})`,
       text: body.join("\n"),
       html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:14px;line-height:21px;color:#0f172a;">
-<p style="margin:0 0 12px 0;font-size:16px;font-weight:600;">New order paid: ${escape(what)}</p>
+<p style="margin:0 0 12px 0;font-size:16px;font-weight:600;">${escape(subject ?? `New order paid: ${what}`)}</p>
 <p style="margin:0;white-space:pre-line;">${escape(body.slice(0, -1).join("\n"))}</p>
 <p style="margin:12px 0 0 0;"><a href="${link}" style="color:#7c5cff;font-weight:600;">Open in admin</a></p>
 </div>`,
       // The webhook and the return page can both get here: one email per payment
-      idempotencyKey: `order-paid-${payment.payment_id}`,
+      idempotencyKey: `order-${subject ? "check" : "paid"}-${payment.payment_id}`,
     });
   } catch (e) {
     console.error("Order alert failed:", e);

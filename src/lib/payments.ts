@@ -1,13 +1,41 @@
 import "server-only";
 import { revalidateTag } from "next/cache";
 import type { Payment } from "dodopayments/resources/payments";
+import { BOOST_PRICE, PREMIUM_PAY } from "./data";
 import { currentDay, dayLabel, dayNumber } from "./days";
+import { getDirectoryPackage } from "./directories";
+import { directoryProductIds, growthProductIds } from "./dodo";
 import { sendOrderAlert, sendOrderThanks } from "./emails/orderAlert";
 import { growthServices } from "./growth";
 import { pingLaunch } from "./indexnow";
+import { lowAmount, paymentProblem } from "./paymentCheck";
 import { applyFullRefund } from "./refunds";
 import { SITE_URL } from "./site";
 import { db } from "@/lib/db";
+
+// A payment that doesn't match its order changes nothing; the founder looks at it
+async function holdPayment(p: Payment, order: string, problem: string) {
+  console.error(`Payment ${p.payment_id} held for ${order}: ${problem}`);
+  await sendOrderAlert({
+    payment: p,
+    subject: `CHECK this payment: ${order}`,
+    what: `CHECK this payment: ${order}`,
+    lines: [
+      `This payment does not match the order: ${problem}.`,
+      "The order was NOT marked paid. Look at the payment in Dodo, then refund it or sort it out with the customer.",
+    ],
+    adminPath: "/admin/payments",
+  });
+  return null;
+}
+
+// Extra lines for the founder's alert when less than the price was paid
+function amountWarning(p: Payment, expectedCents: number) {
+  const low = lowAmount(p, expectedCents);
+  return low
+    ? [`CHECK: ${low}. Make sure you gave out this discount.`, ""]
+    : [];
+}
 
 // Records a Dodo payment against our order. Used by both the webhook and the
 // page Dodo sends buyers back to, so whichever arrives first marks it paid.
@@ -38,6 +66,23 @@ export async function applyDodoPayment(p: Payment) {
         .eq("status", "pending");
     return null;
   }
+
+  const { data: wanted } = await admin
+    .from("payments")
+    .select("premium, boost, status, checkout_session_id")
+    .eq("id", orderId)
+    .maybeSingle();
+  if (!wanted || !["pending", "failed"].includes(wanted.status)) return null;
+  const problem = paymentProblem(p, wanted.checkout_session_id, [
+    ...(wanted.premium ? [process.env.DODO_PREMIUM_PRODUCT_ID] : []),
+    ...(wanted.boost ? [process.env.DODO_BOOST_PRODUCT_ID] : []),
+  ]);
+  if (problem) return holdPayment(p, `launch order ${orderId}`, problem);
+  const warning = amountWarning(
+    p,
+    ((wanted.premium ? PREMIUM_PAY : 0) + (wanted.boost ? BOOST_PRICE : 0)) *
+      100,
+  );
 
   // Only the first caller flips the order to paid, so it's applied once
   const { data: order } = await admin
@@ -99,6 +144,7 @@ export async function applyDodoPayment(p: Payment) {
         payment: p,
         what: `${bought.join(" + ")}: ${product.name}`,
         lines: [
+          ...warning,
           `${bought.join(" + ")} for ${product.name} (${product.website})`,
           `Launch page: ${SITE_URL}/products/${product.slug}`,
         ],
@@ -157,6 +203,18 @@ async function applyDirectoryPayment(p: Payment) {
   const succeeded = p.status === "succeeded";
   if (!succeeded && p.status !== "failed" && p.status !== "cancelled")
     return null;
+  const { data: wanted } = await db()
+    .from("directory_orders")
+    .select("package, status, checkout_session_id")
+    .eq("id", id)
+    .maybeSingle();
+  if (!wanted || wanted.status !== "pending_payment") return null;
+  if (succeeded) {
+    const problem = paymentProblem(p, wanted.checkout_session_id, [
+      directoryProductIds()[wanted.package],
+    ]);
+    if (problem) return holdPayment(p, `directory order ${id}`, problem);
+  }
   const { data: order } = await db()
     .from("directory_orders")
     .update({
@@ -176,6 +234,10 @@ async function applyDirectoryPayment(p: Payment) {
       payment: p,
       what: `Directory submission (${order.package}): ${order.product_name}`,
       lines: [
+        ...amountWarning(
+          p,
+          (getDirectoryPackage(order.package)?.price ?? 0) * 100,
+        ),
         `Directory submission, ${order.package} package`,
         `Product: ${order.product_name} (${order.website})`,
       ],
@@ -213,7 +275,21 @@ async function applyGrowthPayment(p: Payment) {
   const picked = growthServices.filter((s) =>
     String(m.growth_services).split(",").includes(s.id),
   );
+  const ids = growthProductIds();
+  // Nothing is saved before paying, so the products are the proof
+  const problem = paymentProblem(
+    p,
+    null,
+    picked.map((s) => ids[s.id]),
+  );
+  if (problem)
+    return holdPayment(p, `promotion for ${m.growth_product}`, problem);
+  const warning = amountWarning(
+    p,
+    picked.reduce((n, s) => n + s.price, 0) * 100,
+  );
   const message = [
+    ...warning,
     `PAID promotion order for ${m.growth_product} (${m.growth_website})`,
     "",
     ...picked.map((s) => `- ${s.name}: $${s.price} ${s.unit}`),
@@ -233,6 +309,7 @@ async function applyGrowthPayment(p: Payment) {
     payment: p,
     what: `${picked.map((s) => s.name).join(" + ")}: ${m.growth_product}`,
     lines: [
+      ...warning,
       `Promotion for ${m.growth_product} (${m.growth_website})`,
       ...picked.map((s) => `- ${s.name}: $${s.price} ${s.unit}`),
       ...(m.growth_notes ? ["", `Notes: ${m.growth_notes}`] : []),

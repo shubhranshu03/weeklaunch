@@ -10,20 +10,26 @@ export type SignedInUser = {
 
 const text = (v: unknown) => (typeof v === "string" ? v : "");
 
-// Same rules as the old database trigger: a unique handle from the email,
-// name and photo from Google when there are any
-export async function createProfile(user: SignedInUser) {
-  let base = (user.email.split("@")[0] || "maker")
+// The start of a public username: from the name they gave, never the email,
+// which would give part of their address away
+export function handleBase(name: string) {
+  const base = name
+    .normalize("NFKD")
     .replace(/[^a-zA-Z0-9_]/g, "")
-    .toLowerCase();
-  if (base.length < 3) base += "maker";
-  base = base.slice(0, 16);
+    .toLowerCase()
+    .slice(0, 16);
+  return base.length >= 3
+    ? base
+    : `maker${crypto.randomUUID().replace(/-/g, "").slice(0, 6)}`;
+}
 
-  const name = (
-    text(user.meta.full_name) ||
-    text(user.meta.name) ||
-    base
-  ).slice(0, 50);
+// A unique handle, and the name and photo from Google when there are any
+export async function createProfile(user: SignedInUser) {
+  const given = text(user.meta.full_name) || text(user.meta.name);
+  // Someone may type their email as their name: that isn't shown either
+  const shown = given.includes("@") ? "" : given.trim();
+  const base = handleBase(shown);
+  const name = (shown || base).slice(0, 50);
   const avatar = text(user.meta.avatar_url) || text(user.meta.picture) || null;
 
   const database = db();
