@@ -57,7 +57,7 @@ export const LAUNCH_OFFER: { code: string; price: number } | null = {
 };
 // What a Premium launch costs today
 // Free products each account can list (unlimited after a Premium launch)
-export const FREE_PRODUCTS = 5;
+export const FREE_PRODUCTS = 1;
 
 export const PREMIUM_PAY = LAUNCH_OFFER?.price ?? PREMIUM_PRICE;
 export const BOOST_PRICE = 19;
@@ -67,7 +67,10 @@ export const DAY_CAPACITY = 10;
 export const PREMIUM_CAPACITY = 3;
 // Free launches take the first day with room, at least this many days out (0 = today).
 // Premium goes live today, so this wait is a big part of why Premium is worth paying for.
-export const FREE_QUEUE_DAYS = 3;
+export const FREE_QUEUE_DAYS = 7;
+// Sharing a free launch on 3 platforms shortens its wait to this many days from
+// the day they share (Premium is still the only way to go live today)
+export const SHARED_QUEUE_DAYS = 3;
 // Premium launches go live today, or on any day up to this many days ahead
 export const PREMIUM_DAYS_AHEAD = 30;
 

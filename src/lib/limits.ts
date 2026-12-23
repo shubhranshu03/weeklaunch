@@ -3,7 +3,7 @@ import { FREE_PRODUCTS, PREMIUM_PAY } from "./data";
 import { db } from "@/lib/db";
 import { dayNumber } from "./days";
 
-export const FREE_USED = `You've used your ${FREE_PRODUCTS} free products. Choose Premium ($${PREMIUM_PAY}) to launch another, and every product after it is free to list.`;
+export const FREE_USED = `You've used your ${FREE_PRODUCTS === 1 ? "free launch" : `${FREE_PRODUCTS} free products`}. Choose Premium ($${PREMIUM_PAY}) to launch another, and every product after it is free to list.`;
 
 async function activeLaunches(userId: string, exceptId?: string) {
   const { data, error } = await db()

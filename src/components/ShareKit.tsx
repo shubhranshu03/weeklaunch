@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Check, Copy, Download, Loader2, Rocket, Share2 } from "lucide-react";
+import { SHARED_QUEUE_DAYS } from "@/lib/data";
 import { claimShareBoost } from "@/lib/actions/share";
 import {
   platformOf,
@@ -181,7 +182,7 @@ export function ShareKit({
         <p className="mt-0.5 text-xs text-slate-600">
           Post on {SHARES_NEEDED} different platforms and paste the links here.
           {free
-            ? " Your launch moves up to the next open day and is reviewed first."
+            ? ` Your launch moves up to ${SHARED_QUEUE_DAYS} days from now (or the first open day after) and is reviewed first.`
             : " Your launch is reviewed first."}
         </p>
         <ul className="mt-3 space-y-2">

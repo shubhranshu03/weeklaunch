@@ -1,3 +1,4 @@
+import { DirectoryOffer } from "@/components/DirectoryOffer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -421,6 +422,10 @@ async function Launches({
             );
           })}
         </ul>
+      )}
+
+      {launches.length > 0 && (dirOrders ?? []).length === 0 && (
+        <DirectoryOffer name={launches[0].product.name} className="mt-8" />
       )}
 
       {(dirOrders ?? []).length > 0 && (

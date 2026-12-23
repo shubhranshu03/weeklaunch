@@ -2,7 +2,7 @@
 
 import { revalidateTag } from "next/cache";
 import { getCurrentUser } from "../auth";
-import { DAY_CAPACITY } from "../data";
+import { DAY_CAPACITY, SHARED_QUEUE_DAYS } from "../data";
 import { dayLoad } from "../products";
 import { platformOf, SHARES_NEEDED } from "../share";
 import { db } from "@/lib/db";
@@ -12,7 +12,8 @@ type Result =
   { ok: true; day: number; moved: boolean } | { ok: false; error: string };
 
 // A maker shows they shared their launch on 3 platforms. The launch is then
-// reviewed first, and a free launch moves up to the next week with room.
+// reviewed first, and a free launch moves up to the first day with room from
+// SHARED_QUEUE_DAYS days out.
 export async function claimShareBoost(
   productId: string,
   links: string[],
@@ -55,12 +56,12 @@ export async function claimShareBoost(
       error: `Add posts from ${SHARES_NEEDED} different platforms (you have ${platforms.size}).`,
     };
 
-  // Free launches move to the earliest week from next week that still has room.
+  // Free launches move to the earliest day with room, SHARED_QUEUE_DAYS days out.
   // Premium makers chose their week, so they only get the faster review.
   let week = product.launch_day;
   if (product.plan === "free") {
     const candidates = [];
-    for (let n = now + 1; n < product.launch_day; n++) {
+    for (let n = now + SHARED_QUEUE_DAYS; n < product.launch_day; n++) {
       const start = dayStart(n);
       candidates.push({ number: n, year: start.getUTCFullYear(), label: "" });
     }

@@ -220,7 +220,7 @@ export function PlatformPage({
               <div>
                 <p className="font-semibold text-slate-900">Launch on IndieShip</p>
                 <p className="text-sm text-slate-500">
-                  Free in 3 days, or live today with Premium.
+                  Free in 7 days, or live today with Premium.
                 </p>
               </div>
               <Link

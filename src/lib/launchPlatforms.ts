@@ -58,14 +58,14 @@ export const launchPlatforms: LaunchPlatform[] = [
         platform:
           "Ads only, not on your launch day. Self-serve ads from $250, managed campaigns from $10,000.",
         indieship:
-          "Premium $9: live today, 7 days featured on the home page, PREMIUM tag, Monday newsletter. Ads from $19 a week.",
+          "Premium $9: live today, 7 days featured on the home page, PREMIUM tag. Ads from $19 a week.",
       },
       {
         label: "When you go live",
         platform:
           "12:01 AM Pacific Time on the day you pick, from tomorrow up to 30 days ahead. Your launch day lasts 24 hours.",
         indieship:
-          "Free: 3 days after you submit. Premium: today, or any day in the next 30 (00:00 UTC).",
+          "Free: 7 days after you submit. Premium: today, or any day in the next 30 (00:00 UTC).",
       },
       {
         label: "Review",
@@ -146,7 +146,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         {
           type: "list",
           items: [
-            "**You have no audience yet and want a free launch this week:** IndieShip (ours) goes live 3 days after you submit. Show HN is instant if you built a developer tool.",
+            "**You have no audience yet and want a free launch within a week:** IndieShip (ours) goes live 7 days after you submit. Show HN is instant if you built a developer tool.",
             "**You built a developer tool:** Hacker News (Show HN) and DevHunt. Both have developer audiences and free options.",
             "**Your product isn't live yet (waitlist or beta):** BetaList. It's paid only, with a full refund if you're not picked.",
             "**You want a free dofollow link:** LaunchIt or Fazier (both ask for a link back from your site), or IndieShip with our badge.",
@@ -162,7 +162,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "table",
           head: ["Platform", "Free option", "Paid price", "Free wait", "Link type", "Best for"],
           rows: [
-            ["[IndieShip](/submit) (ours)", "Yes", "Premium $9 (listed $29, code LAUNCH19)", "3 days", "Mixed: dofollow with our badge or Premium", "A launch this week"],
+            ["[IndieShip](/submit) (ours)", "Yes", "Premium $9 (listed $29, code LAUNCH19)", "7 days", "Mixed: dofollow with our badge or Premium", "A launch this week"],
             ["[Hacker News (Show HN)](https://news.ycombinator.com/show)", "Yes", "None", "Instant", "Mixed: plain link on posts with about 15+ points", "Developer tools"],
             ["[Uneed](https://www.uneed.best/)", "Yes", "$19.99 fast-track, $39.99 skip the line", "Months (309 days on Dec 21, 2026, per Uneed)", "Mixed: upvote score or paid plan", "Makers who can bring upvotes"],
             ["[DevHunt](https://devhunt.org/)", "Free listing", "$49 launch", "No launch week on the free listing", "Mixed: paid launch is dofollow", "Developer tools"],
@@ -288,7 +288,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "list",
           items: [
             "**Price:** free, or Premium $9 one time (listed at $29, launch code LAUNCH19). See [pricing](/pricing).",
-            "**Time to go live:** free launches go live 3 days after you submit. Premium goes live today or on a day you pick.",
+            "**Time to go live:** free launches go live 7 days after you submit. Premium goes live today or on a day you pick.",
             "**Review:** an automatic check runs every 15 minutes and approves free launches whose website opens.",
             "**Link type:** Premium is dofollow. Free launches are dofollow once [our badge](/badges) is on your site, otherwise nofollow.",
           ],
@@ -296,7 +296,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         {
           type: "proscons",
           pros: [
-            "Free launch in 3 days, one of the shortest free waits in this list",
+            "Free launch in 7 days, one of the shorter free waits in this list",
             "$9 Premium is one of the cheapest guaranteed dofollow links we found",
             "No top 3 or upvote rule for the dofollow link",
             "At most 10 launches a day, so you're not one of hundreds",
@@ -305,7 +305,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "Much smaller audience than Product Hunt: 118 launches in the last 30 days, per our home page",
             "A newer site, with no published DR",
             "Free launches without our badge are nofollow and stay off the home page lists",
-            "Free launches wait 3 days; only Premium goes live today",
+            "Free launches wait 7 days; only Premium goes live today",
           ],
           bestFor: "Makers who want a quick, low-effort launch this week and a guaranteed dofollow link for $9. Our [launch guide](/blog/how-to-launch-on-indieship) walks you through it.",
         },
@@ -501,7 +501,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               title: "Week 1: a small launch to test your message",
-              text: "Launch on IndieShip (free in 3 days, or Premium today) and post your build story on Indie Hackers. Watch which line people repeat back to you. Fix your copy and any bugs they find.",
+              text: "Launch on IndieShip (free in 7 days, or Premium today) and post your build story on Indie Hackers. Watch which line people repeat back to you. Fix your copy and any bugs they find.",
             },
             {
               title: "Week 2: reach the right niche",
@@ -532,7 +532,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           items: [
             {
               q: "What is the best free alternative to Product Hunt?",
-              a: "For developer tools, Hacker News (Show HN): it's free and instant. For other products, Uneed has a large free launch but a 50+ day wait, and IndieShip (our own platform) is free and live in 3 days with a smaller audience.",
+              a: "For developer tools, Hacker News (Show HN): it's free and instant. For other products, Uneed has a large free launch but a 50+ day wait, and IndieShip (our own platform) is free and live in 7 days with a smaller audience.",
             },
             {
               q: "Is Product Hunt still worth it in 2026?",
@@ -593,7 +593,7 @@ export const launchPlatforms: LaunchPlatform[] = [
       description:
         "IndieShip vs Product Hunt compared: launch cost, when you go live, ranking, backlinks and audience. Facts checked December 2026, with pros and cons for both.",
       intro:
-        "Product Hunt is free and has a far bigger audience, but you get one day to compete and its link is not dofollow. IndieShip, our own platform, is much smaller, with a free launch in 3 days and a $9 Premium launch that includes a dofollow link.",
+        "Product Hunt is free and has a far bigger audience, but you get one day to compete and its link is not dofollow. IndieShip, our own platform, is much smaller, with a free launch in 7 days and a $9 Premium launch that includes a dofollow link.",
       verdict:
         "Pick Product Hunt for your big launch day if you can bring a community and stay online for 24 hours. Pick IndieShip for a quick, low-effort launch and a guaranteed dofollow link, and use both if you can: they don't compete.",
       body: [
@@ -636,7 +636,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "list",
           items: [
             "You [submit your product](/submit) with a link, a tagline and images.",
-            "A free launch goes live 3 days after you submit. An automatic check every 15 minutes approves it if your website opens.",
+            "A free launch goes live 7 days after you submit. An automatic check every 15 minutes approves it if your website opens.",
             "A Premium launch ($9) goes live as soon as you pay, or on any day in the next 30.",
             "At most 10 products launch each day, and up to 3 of them are Premium.",
             "Launches compete for Product of the Day, Week and Month by votes.",
@@ -664,7 +664,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         },
         {
           type: "p",
-          text: "**IndieShip is free too, with a paid option.** Premium costs $9 one time, listed at $29 with the launch code LAUNCH19. It buys a launch today, 7 days featured on the home page, a PREMIUM tag, a permanent dofollow link and a spot in the Monday newsletter. Ads cost $19 a week or $49 a month. See [pricing](/pricing).",
+          text: "**IndieShip is free too, with a paid option.** Premium costs $9 one time, listed at $29 with the launch code LAUNCH19. It buys a launch today, 7 days featured on the home page, a PREMIUM tag and a permanent dofollow link. Ads cost $19 a week or $49 a month. See [pricing](/pricing).",
         },
         {
           type: "p",
@@ -679,7 +679,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           items: [
             "**Product Hunt:** 12:01 AM Pacific Time on your chosen day. That's 9 AM in central Europe and 1:30 PM in India, so a full launch day runs into the night for many makers.",
             "**IndieShip Premium:** 00:00 UTC on your day, or right away if you pick today.",
-            "**IndieShip free:** 3 days after you submit, or the first day after that with room. Sharing your launch card on 3 platforms can move it up.",
+            "**IndieShip free:** 7 days after you submit, or the first day after that with room. Sharing your launch card on 3 platforms can move it up.",
             "**Launching again:** Product Hunt asks for a relaunch request if your last launch was under two months ago. IndieShip asks for at least 3 months between launches of the same product.",
           ],
         },
@@ -759,7 +759,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         {
           type: "proscons",
           pros: [
-            "Free launch live 3 days after you submit",
+            "Free launch live 7 days after you submit",
             "Premium is $9 for a launch today, 7 days featured and a dofollow link",
             "Approved automatically when your site opens; no curation lottery",
             "At most 10 launches a day",
@@ -768,7 +768,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "A much smaller audience than Product Hunt",
             "A newer site, with no published DR",
             "Free launches need our badge for a dofollow link and a home page spot",
-            "Free launches wait 3 days; only Premium goes live today",
+            "Free launches wait 7 days; only Premium goes live today",
           ],
           bestFor: "Makers who want a quick launch this week, a cheap guaranteed dofollow link, or a low-stakes test before Product Hunt.",
         },
@@ -798,7 +798,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           items: [
             {
               title: "Week 1: launch on IndieShip",
-              text: "Go live in 3 days for free, or today with Premium. Our [step-by-step guide](/blog/how-to-launch-on-indieship) covers what to prepare.",
+              text: "Go live in 7 days for free, or today with Premium. Our [step-by-step guide](/blog/how-to-launch-on-indieship) covers what to prepare.",
             },
             {
               title: "Fix what you learn",
@@ -827,7 +827,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               q: "Is IndieShip free?",
-              a: "Yes. A free launch goes live 3 days after you submit. Premium costs $9 one time and adds a launch today, 7 days featured and a guaranteed dofollow link.",
+              a: "Yes. A free launch goes live 7 days after you submit. Premium costs $9 one time and adds a launch today, 7 days featured and a guaranteed dofollow link.",
             },
             {
               q: "Does Product Hunt give a dofollow backlink?",
@@ -892,14 +892,14 @@ export const launchPlatforms: LaunchPlatform[] = [
         platform:
           "Three plans (Lite, Standard, Premium) that differ in speed and newsletter spot. Boost for featured startups: $99 a week or $199 a month.",
         indieship:
-          "Premium $9: live today, 7 days featured on the home page, PREMIUM tag, Monday newsletter. Ads from $19 a week.",
+          "Premium $9: live today, 7 days featured on the home page, PREMIUM tag. Ads from $19 a week.",
       },
       {
         label: "When you go live",
         platform:
           "After review. Lite: within about 14 days. Standard: about 3 days. Premium: about 1 day (BetaList's own targets).",
         indieship:
-          "Free: 3 days after you submit. Premium: today, or any day in the next 30 (00:00 UTC).",
+          "Free: 7 days after you submit. Premium: today, or any day in the next 30 (00:00 UTC).",
       },
       {
         label: "Review",
@@ -947,7 +947,7 @@ export const launchPlatforms: LaunchPlatform[] = [
       description:
         "14 BetaList alternatives for waitlists, betas and new products, compared on price, wait and link type. Checked December 2026, with pros, cons and a beta plan.",
       intro:
-        "The best BetaList alternatives depend on your stage. For a beta people can try, use Show HN (free, instant) and PitchWall (free plan, takes betas). For a quick review, Launching Next has a free queue and a $99 fast option. When your product is live, IndieShip (our own platform) launches it free in 3 days. Below are 14 options checked in December 2026, plus a plan for launching a beta.",
+        "The best BetaList alternatives depend on your stage. For a beta people can try, use Show HN (free, instant) and PitchWall (free plan, takes betas). For a quick review, Launching Next has a free queue and a $99 fast option. When your product is live, IndieShip (our own platform) launches it free in 7 days. Below are 14 options checked in December 2026, plus a plan for launching a beta.",
       body: [
         {
           type: "callout",
@@ -992,7 +992,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "**You have a beta people can try:** Show HN (free, instant) for technical products, and PitchWall, which says beta and alpha products are welcome.",
             "**You want a free listing and can wait:** PitchWall (at least 30 days) or Uneed (about 10 months right now).",
             "**You want a quick decision for a fixed price:** Launching Next reviews free submissions daily, and $99 gets you considered within 1 business day.",
-            "**Your product is live and you want to launch this week:** IndieShip (ours) is free in 3 days, or $9 to go live today with a dofollow link.",
+            "**Your product is live and you want to launch this week:** IndieShip (ours) is free in 7 days, or $9 to go live today with a dofollow link.",
             "**You built a developer tool:** Show HN and DevHunt.",
             "**You're ready for your big public launch:** Product Hunt. It's free and has the biggest audience.",
           ],
@@ -1005,7 +1005,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "table",
           head: ["Platform", "Free option", "Paid price", "Free wait", "Link type", "Best for"],
           rows: [
-            ["[IndieShip](/submit) (ours)", "Yes", "Premium $9 (listed $29, code LAUNCH19)", "3 days", "Mixed: dofollow with our badge or Premium", "A live product, launched this week"],
+            ["[IndieShip](/submit) (ours)", "Yes", "Premium $9 (listed $29, code LAUNCH19)", "7 days", "Mixed: dofollow with our badge or Premium", "A live product, launched this week"],
             ["[Hacker News (Show HN)](https://news.ycombinator.com/show)", "Yes", "None", "Instant", "Mixed: plain link on posts with about 15+ points", "Betas people can try right now"],
             ["[Indie Hackers](https://www.indiehackers.com/)", "Yes (community posts)", "None", "Instant", "Nofollow (per HackerNoon, Sept 2026)", "Build-in-public stories"],
             ["Reddit communities", "Yes", "None", "Instant", "Not checked (Reddit blocked our check)", "Feedback from a niche audience"],
@@ -1202,7 +1202,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "list",
           items: [
             "**Price:** free, or Premium $9 one time (listed at $29, launch code LAUNCH19). See [pricing](/pricing).",
-            "**Time to go live:** free launches go live 3 days after you submit. Premium goes live today or on a day you pick.",
+            "**Time to go live:** free launches go live 7 days after you submit. Premium goes live today or on a day you pick.",
             "**Review:** an automatic check runs every 15 minutes and approves free launches whose website opens.",
             "**Link type:** Premium is dofollow. Free launches are dofollow once [our badge](/badges) is on your site, otherwise nofollow.",
           ],
@@ -1210,7 +1210,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         {
           type: "proscons",
           pros: [
-            "Free launch in 3 days, one of the shortest free waits in this list",
+            "Free launch in 7 days, one of the shorter free waits in this list",
             "$9 Premium is one of the cheapest guaranteed dofollow links we found",
             "A direct link to your site, with no redirect",
             "At most 10 launches a day, so you're not one of hundreds",
@@ -1358,7 +1358,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               title: "Public launch: go live",
-              text: "Launch on IndieShip (free in 3 days, or $9 today) to test your message. A week or more later, run your Product Hunt launch. If BetaList featured you before launch, you can apply again for a launch feature.",
+              text: "Launch on IndieShip (free in 7 days, or $9 today) to test your message. A week or more later, run your Product Hunt launch. If BetaList featured you before launch, you can apply again for a launch feature.",
             },
             {
               title: "After launch: follow up",
@@ -1442,7 +1442,7 @@ export const launchPlatforms: LaunchPlatform[] = [
       description:
         "IndieShip vs BetaList compared: price, review, wait times, backlinks and audience. Facts checked on both sites in December 2026, with honest pros and cons.",
       intro:
-        "BetaList is paid only, reviews every startup by hand and is built for waitlists, betas and new products. IndieShip, our own platform, is much smaller and built for launching a live product: free in 3 days, or $9 for a launch today with a dofollow link.",
+        "BetaList is paid only, reviews every startup by hand and is built for waitlists, betas and new products. IndieShip, our own platform, is much smaller and built for launching a live product: free in 7 days, or $9 for a launch today with a dofollow link.",
       verdict:
         "Pick BetaList if you have a waitlist or beta and want early adopters, and you're fine paying for a reviewed spot. Pick IndieShip when your product is live and you want a quick, cheap launch with a guaranteed dofollow link; many makers can use both, in that order.",
       body: [
@@ -1485,7 +1485,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "list",
           items: [
             "You [submit your product](/submit) with a link, a tagline and images.",
-            "A free launch goes live 3 days after you submit. An automatic check every 15 minutes approves it if your website opens.",
+            "A free launch goes live 7 days after you submit. An automatic check every 15 minutes approves it if your website opens.",
             "A Premium launch ($9) goes live as soon as you pay, or on any day in the next 30.",
             "At most 10 products launch each day, and up to 3 of them are Premium.",
             "Launches compete for Product of the Day, Week and Month by votes.",
@@ -1521,7 +1521,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         },
         {
           type: "p",
-          text: "**IndieShip is free, with a $9 option.** Premium costs $9 one time, listed at $29 with the launch code LAUNCH19. It buys a launch today, 7 days featured on the home page, a PREMIUM tag, a permanent dofollow link and a spot in the Monday newsletter. See [pricing](/pricing).",
+          text: "**IndieShip is free, with a $9 option.** Premium costs $9 one time, listed at $29 with the launch code LAUNCH19. It buys a launch today, 7 days featured on the home page, a PREMIUM tag and a permanent dofollow link. See [pricing](/pricing).",
         },
         {
           type: "p",
@@ -1538,7 +1538,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "**BetaList Standard:** within about 3 days.",
             "**BetaList Premium:** within about 1 day.",
             "**BetaList newsletter:** at least 24 hours after you're featured, so it can see which startups are popular.",
-            "**IndieShip free:** 3 days after you submit, or the first day after that with room.",
+            "**IndieShip free:** 7 days after you submit, or the first day after that with room.",
             "**IndieShip Premium:** 00:00 UTC on your day, or right away if you pick today.",
           ],
         },
@@ -1640,7 +1640,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         {
           type: "proscons",
           pros: [
-            "Free launch live 3 days after you submit",
+            "Free launch live 7 days after you submit",
             "Premium is $9 for a launch today, 7 days featured and a dofollow link",
             "Approved automatically when your site opens; no editorial gate",
             "A direct link, with no redirect",
@@ -1649,7 +1649,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "A much smaller audience than BetaList's stated numbers",
             "A newer site, with no published DR",
             "Free launches need our badge for a dofollow link and a home page spot",
-            "Free launches wait 3 days; only Premium goes live today",
+            "Free launches wait 7 days; only Premium goes live today",
             "Built for live products, not waitlists",
           ],
           bestFor: "Makers with a live product who want a quick launch this week and a cheap, guaranteed dofollow link.",
@@ -1688,7 +1688,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               title: "Public launch: IndieShip",
-              text: "Launch free in 3 days, or today with Premium. Our [step-by-step guide](/blog/how-to-launch-on-indieship) covers what to prepare. A few weeks after a pre-launch feature, you can also apply to BetaList again for a launch feature.",
+              text: "Launch free in 7 days, or today with Premium. Our [step-by-step guide](/blog/how-to-launch-on-indieship) covers what to prepare. A few weeks after a pre-launch feature, you can also apply to BetaList again for a launch feature.",
             },
             {
               title: "Then: the bigger stages",
@@ -1717,7 +1717,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               q: "Is IndieShip free?",
-              a: "Yes. A free launch goes live 3 days after you submit. Premium costs $9 one time and adds a launch today, 7 days featured and a guaranteed dofollow link.",
+              a: "Yes. A free launch goes live 7 days after you submit. Premium costs $9 one time and adds a launch today, 7 days featured and a guaranteed dofollow link.",
             },
             {
               q: "Does BetaList accept products that are already live?",
@@ -1782,14 +1782,14 @@ export const launchPlatforms: LaunchPlatform[] = [
         platform:
           "Relaunch $15. Uneed Pro $99 a year (one free Skip the line). Newsletter sponsor $249, review $197.",
         indieship:
-          "Premium $9: live today, 7 days featured on the home page, PREMIUM tag, Monday newsletter. Ads from $19 a week.",
+          "Premium $9: live today, 7 days featured on the home page, PREMIUM tag. Ads from $19 a week.",
       },
       {
         label: "When you go live",
         platform:
           "Free: October 26, 2027 if you joined on December 21, 2026 (309 days, per Uneed). Fast-track: about 2 weeks. Skip the line: the day you pick.",
         indieship:
-          "Free: 3 days after you submit. Premium: today, or any day in the next 30 (00:00 UTC).",
+          "Free: 7 days after you submit. Premium: today, or any day in the next 30 (00:00 UTC).",
       },
       {
         label: "Review",
@@ -1830,7 +1830,7 @@ export const launchPlatforms: LaunchPlatform[] = [
       description:
         "14 Uneed alternatives for makers who can't wait for its free line, compared on price, wait and link type. Checked December 2026, with pros, cons and a plan.",
       intro:
-        "The best Uneed alternatives depend on why you're leaving. For a free launch this week, use Show HN (instant) or IndieShip, our own platform (live in 3 days). For the biggest audience, use Product Hunt, which is free. For a free dofollow link, LaunchIt and Fazier ask only for a link back. Below are 14 options checked in December 2026, plus a plan for using several of them.",
+        "The best Uneed alternatives depend on why you're leaving. For a quick free launch, use Show HN (instant) or IndieShip, our own platform (live in 7 days). For the biggest audience, use Product Hunt, which is free. For a free dofollow link, LaunchIt and Fazier ask only for a link back. Below are 14 options checked in December 2026, plus a plan for using several of them.",
       body: [
         {
           type: "callout",
@@ -1870,7 +1870,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         {
           type: "list",
           items: [
-            "**You want a free launch this week:** IndieShip (ours) goes live 3 days after you submit. Show HN is instant if people can try your product.",
+            "**You want a free launch within a week:** IndieShip (ours) goes live 7 days after you submit. Show HN is instant if people can try your product.",
             "**You want the biggest audience for free:** Product Hunt. Pick any day from tomorrow up to 30 days ahead.",
             "**You want a free dofollow link without a vote race:** LaunchIt or Fazier (both ask for a link back from your site), or IndieShip with our badge.",
             "**You want a guaranteed dofollow link for little money:** IndieShip Premium ($9), LaunchIgniter Basic ($12) or OpenHunts Premium ($14.90).",
@@ -1887,7 +1887,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           head: ["Platform", "Free option", "Paid price", "Free wait", "Link type", "Best for"],
           rows: [
             ["[Uneed](https://www.uneed.best/) (for reference)", "Yes", "$19.99 Fast-track, $39.99 Skip the line", "309 days (date given December 21)", "Mixed: upvote score or Skip the line", "Makers who can bring upvotes"],
-            ["[IndieShip](/submit) (ours)", "Yes", "Premium $9 (listed $29, code LAUNCH19)", "3 days", "Mixed: dofollow with our badge or Premium", "A launch this week"],
+            ["[IndieShip](/submit) (ours)", "Yes", "Premium $9 (listed $29, code LAUNCH19)", "7 days", "Mixed: dofollow with our badge or Premium", "A launch this week"],
             ["[Product Hunt](https://www.producthunt.com/)", "Yes", "None (ads only)", "Any day from tomorrow to 30 days ahead", "ugc (per HackerNoon, Sept 2026)", "Your big public launch day"],
             ["[Hacker News (Show HN)](https://news.ycombinator.com/show)", "Yes", "None", "Instant", "Mixed: plain link on posts with about 15+ points", "Developer tools people can try"],
             ["[LaunchIt](https://launchit.fast/)", "Yes, with a link back", "Premium $19.99 (sale; $24.99 regular)", "About 2 months", "Dofollow", "A free, permanent dofollow listing"],
@@ -1989,7 +1989,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         },
         {
           type: "p",
-          text: "IndieShip is the site you're on. It runs daily launches with at most 10 products a day, so each one gets seen. Free launches go live 3 days after you submit, not months later. Rank comes from votes only.",
+          text: "IndieShip is the site you're on. It runs daily launches with at most 10 products a day, so each one gets seen. Free launches go live 7 days after you submit, not months later. Rank comes from votes only.",
         },
         {
           type: "image",
@@ -2003,7 +2003,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "list",
           items: [
             "**Price:** free, or Premium $9 one time (listed at $29, launch code LAUNCH19 applied at checkout). See [pricing](/pricing).",
-            "**Time to go live:** free launches go live 3 days after you submit. Premium goes live today or on a day you pick.",
+            "**Time to go live:** free launches go live 7 days after you submit. Premium goes live today or on a day you pick.",
             "**Review:** an automatic check runs every 15 minutes and approves free launches whose website opens.",
             "**Link type:** Premium is dofollow. Free launches are dofollow once [our badge](/badges) is on your site, otherwise nofollow. No upvote score is needed.",
           ],
@@ -2011,7 +2011,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         {
           type: "proscons",
           pros: [
-            "Free launch in 3 days, against Uneed's 309-day free line",
+            "Free launch in 7 days, against Uneed's 309-day free line",
             "$9 Premium is one of the cheapest guaranteed dofollow links we found",
             "No upvote target for the dofollow link or for staying published",
             "At most 10 launches a day, so you're not one of 50 or more",
@@ -2261,7 +2261,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               title: "Week 1: a quick, small launch",
-              text: "Launch on IndieShip (free in 3 days, or $9 today) to test your tagline and get first feedback. Check your copy first with the [launch copy checker](/tools/launch-copy-checker).",
+              text: "Launch on IndieShip (free in 7 days, or $9 today) to test your tagline and get first feedback. Check your copy first with the [launch copy checker](/tools/launch-copy-checker).",
             },
             {
               title: "Week 2: the technical crowd",
@@ -2300,7 +2300,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               q: "What is the best free alternative to Uneed?",
-              a: "For speed, Show HN is instant and IndieShip (ours) goes live in 3 days. For a free dofollow link, LaunchIt and Fazier ask for a link back from your site. For audience, Product Hunt is free and the largest.",
+              a: "For speed, Show HN is instant and IndieShip (ours) goes live in 7 days. For a free dofollow link, LaunchIt and Fazier ask for a link back from your site. For audience, Product Hunt is free and the largest.",
             },
             {
               q: "Does Uneed give a dofollow backlink?",
@@ -2316,7 +2316,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               q: "Is IndieShip a Uneed alternative?",
-              a: "Yes, for a fast and cheap launch. IndieShip (our own platform) goes live in 3 days for free, or today for $9 with a dofollow link. Its audience is much smaller than Uneed's, so many makers use both.",
+              a: "Yes, for a fast and cheap launch. IndieShip (our own platform) goes live in 7 days for free, or today for $9 with a dofollow link. Its audience is much smaller than Uneed's, so many makers use both.",
             },
           ],
         },
@@ -2353,9 +2353,9 @@ export const launchPlatforms: LaunchPlatform[] = [
       description:
         "IndieShip vs Uneed compared: price, the free waiting line, ranking, backlinks and audience. Facts checked on both sites in December 2026, with pros and cons.",
       intro:
-        "Uneed is the bigger, busier launch site: free if you can wait about 10 months, or $19.99 to $39.99 for an earlier date, with a dofollow link that depends on your upvotes unless you pay $39.99. IndieShip, our own platform, is much smaller: free in 3 days, or $9 for a launch today with a dofollow link.",
+        "Uneed is the bigger, busier launch site: free if you can wait about 10 months, or $19.99 to $39.99 for an earlier date, with a dofollow link that depends on your upvotes unless you pay $39.99. IndieShip, our own platform, is much smaller: free in 7 days, or $9 for a launch today with a dofollow link.",
       verdict:
-        "Pick Uneed if you can bring upvotes and want its larger audience and newsletter, and you're fine paying for a date. Pick IndieShip when you want to launch this week for free or $9 with a guaranteed link; many makers use both.",
+        "Pick Uneed if you can bring upvotes and want its larger audience and newsletter, and you're fine paying for a date. Pick IndieShip when you want to launch within a week for free, or today for $9 with a guaranteed link; many makers use both.",
       body: [
         {
           type: "callout",
@@ -2396,7 +2396,7 @@ export const launchPlatforms: LaunchPlatform[] = [
           type: "list",
           items: [
             "You [submit your product](/submit) with a link, a tagline and images.",
-            "A free launch goes live 3 days after you submit. An automatic check every 15 minutes approves it if your website opens.",
+            "A free launch goes live 7 days after you submit. An automatic check every 15 minutes approves it if your website opens.",
             "A Premium launch ($9) goes live as soon as you pay, or on any day in the next 30.",
             "At most 10 products launch each day, and up to 3 of them are Premium.",
             "Launches compete for Product of the Day, Week and Month by votes.",
@@ -2428,7 +2428,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         },
         {
           type: "p",
-          text: "**IndieShip is free, with a $9 option.** Premium costs $9 one time, listed at $29 with the launch code LAUNCH19 applied at checkout. It buys a launch today, 7 days featured on the home page, a PREMIUM tag, a permanent dofollow link and a spot in the Monday newsletter. See [pricing](/pricing).",
+          text: "**IndieShip is free, with a $9 option.** Premium costs $9 one time, listed at $29 with the launch code LAUNCH19 applied at checkout. It buys a launch today, 7 days featured on the home page, a PREMIUM tag and a permanent dofollow link. See [pricing](/pricing).",
         },
         {
           type: "p",
@@ -2444,7 +2444,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "**Uneed free line:** at least 50 days, on the earliest day with room. On December 21, 2026, Uneed's own page gave new products October 26, 2027: 309 days away.",
             "**Uneed Fast-track:** about 2 weeks. Uneed showed around January 4, 2027.",
             "**Uneed Skip the line:** the day you pick, from today.",
-            "**IndieShip free:** 3 days after you submit, or the first day after that with room.",
+            "**IndieShip free:** 7 days after you submit, or the first day after that with room.",
             "**IndieShip Premium:** 00:00 UTC on your day, or right away if you pick today.",
           ],
         },
@@ -2543,7 +2543,7 @@ export const launchPlatforms: LaunchPlatform[] = [
         {
           type: "proscons",
           pros: [
-            "Free launch live 3 days after you submit",
+            "Free launch live 7 days after you submit",
             "Premium is $9 for a launch today, 7 days featured and a dofollow link",
             "No upvote target to stay published or to get the link",
             "At most 10 launches a day",
@@ -2552,7 +2552,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             "A much smaller audience and newsletter than Uneed's",
             "A newer site, with no published DR",
             "Free launches need our badge for a dofollow link and a home page spot",
-            "Free launches wait 3 days; only Premium goes live today",
+            "Free launches wait 7 days; only Premium goes live today",
           ],
           bestFor: "Makers who want a quick launch this week and a cheap, guaranteed dofollow link.",
         },
@@ -2582,7 +2582,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               title: "This week: launch on IndieShip",
-              text: "Go live free in 3 days, or today with Premium. Use it to test your tagline and fix early bugs. Our [step-by-step guide](/blog/how-to-launch-on-indieship) covers what to prepare.",
+              text: "Go live free in 7 days, or today with Premium. Use it to test your tagline and fix early bugs. Our [step-by-step guide](/blog/how-to-launch-on-indieship) covers what to prepare.",
             },
             {
               title: "Before Uneed day: get ready",
@@ -2619,7 +2619,7 @@ export const launchPlatforms: LaunchPlatform[] = [
             },
             {
               q: "Is IndieShip free?",
-              a: "Yes. A free launch goes live 3 days after you submit. Premium costs $9 one time and adds a launch today, 7 days featured and a guaranteed dofollow link.",
+              a: "Yes. A free launch goes live 7 days after you submit. Premium costs $9 one time and adds a launch today, 7 days featured and a guaranteed dofollow link.",
             },
             {
               q: "Which gives a better backlink?",

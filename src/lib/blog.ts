@@ -413,7 +413,7 @@ export const posts: BlogPost[] = [
           },
           {
             "title": "Launch week, budget under $50",
-            "text": "Plan one or two launch days, not ten. [Launch free on IndieShip](/submit) (live in 3 days), and add our [badge](/badges) for a dofollow link. Pay for one fast-track only if a site fits you well. Our guide on [where to launch your startup](/blog/where-to-launch-your-startup) helps you pick."
+            "text": "Plan one or two launch days, not ten. [Launch free on IndieShip](/submit) (live in 7 days), and add our [badge](/badges) for a dofollow link. Pay for one fast-track only if a site fits you well. Our guide on [where to launch your startup](/blog/where-to-launch-your-startup) helps you pick."
           },
           {
             "title": "First month, budget $49 to $150",
@@ -472,7 +472,7 @@ export const posts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Want to spend $0? Use our [list of 40 startup directories](/blog/startup-directories) and [launch on IndieShip](/submit) as one of your launch days. Free launches go live in 3 days."
+        "text": "Want to spend $0? Use our [list of 40 startup directories](/blog/startup-directories) and [launch on IndieShip](/submit) as one of your launch days. Free launches go live in 7 days."
       },
       {
         "type": "p",
@@ -536,7 +536,7 @@ export const posts: BlogPost[] = [
       {
         "type": "callout",
         "title": "IndieShip is our own platform",
-        "text": "You're reading this on IndieShip, a daily launch site we run. It's in the table with its real limits: a smaller audience than the big sites, free launches that wait 3 days, and a free link that is only dofollow with [our badge](/badges) on your site. We also sell a [directory submission service](/directory-submission). Every other fact comes from each directory's own pages or a source we name."
+        "text": "You're reading this on IndieShip, a daily launch site we run. It's in the table with its real limits: a smaller audience than the big sites, free launches that wait 7 days, and a free link that is only dofollow with [our badge](/badges) on your site. We also sell a [directory submission service](/directory-submission). Every other fact comes from each directory's own pages or a source we name."
       },
       {
         "type": "h2",
@@ -618,7 +618,7 @@ export const posts: BlogPost[] = [
           ["[DEV Community](https://dev.to/) (#showdev post)", "Free", "Instant", "Dofollow (plain links in the posts we checked)", "Developers", "A build story written for developers"],
           ["[Indie Hackers](https://www.indiehackers.com/)", "Couldn't check (bot wall)", "Couldn't check", "Not verified (HackerNoon found nofollow)", "Indie founders", "Sharing your story and numbers"],
           ["[Peerlist Launchpad](https://peerlist.io/launchpad)", "Couldn't check (bot wall)", "Couldn't check", "Couldn't check", "Couldn't check", "Makers already on Peerlist"],
-          ["[IndieShip](/submit) (our own)", "Free; Premium $9 (listed $29)", "Free: 3 days. Premium: today", "Mixed: dofollow with our badge or Premium", "118 launches in the last 30 days", "A launch this week and a cheap guaranteed link"],
+          ["[IndieShip](/submit) (our own)", "Free; Premium $9 (listed $29)", "Free: 7 days. Premium: today", "Mixed: dofollow with our badge or Premium", "118 launches in the last 30 days", "A launch this week and a cheap guaranteed link"],
           ["[Uneed](https://www.uneed.best/)", "Free; $19.99 or $39.99 to skip", "Free: 50+ days. $19.99: about 14 days", "Mixed: upvote score or plan", "About 137,900 visits that month (its home page)", "Makers who can bring upvotes"],
           ["[Fazier](https://fazier.com/)", "Free with its badge; Lite $29, Premium $49 (sale)", "Free: within 30 days", "Dofollow", "States DR 86+ for paid tiers", "A launch day with reviews and a leaderboard"],
           ["[LaunchIt](https://launchit.fast/)", "Free with a link back; Premium $19.99 (sale)", "Free: about 2 months. Premium: from tomorrow", "Dofollow", "Not stated; young domain (October 2025)", "A permanent listing if you can wait"],
@@ -692,7 +692,7 @@ export const posts: BlogPost[] = [
           "**Fazier:** dofollow on every listing we checked. Free launches need Fazier's badge and are listed within 30 days.",
           "**Twelve Tools:** free with a link back, reviewed within 72 hours.",
           "**Turbo0:** free if your site's DR is above 10 and you link back. Reviewed within 2 weeks.",
-          "**IndieShip (our own):** free launches go live 3 days after you submit. The link is nofollow unless our [badge](/badges) is on your site; with it, the link turns dofollow."
+          "**IndieShip (our own):** free launches go live 7 days after you submit. The link is nofollow unless our [badge](/badges) is on your site; with it, the link turns dofollow."
         ]
       },
       {
@@ -738,7 +738,7 @@ export const posts: BlogPost[] = [
         "pros": [
           "$9 one time (listed $29) for a permanent dofollow link",
           "Live today, with no top 3 or upvote rule for the link",
-          "Free launches go live in 3 days, one of the shortest free waits here",
+          "Free launches go live in 7 days, one of the shorter free waits here",
           "Our submit page states DR 35+"
         ],
         "cons": [
@@ -1088,7 +1088,7 @@ export const posts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Want to start free? Pick 20 sites from the table and [launch on IndieShip](/submit) as one of your launch days: free launches go live in 3 days, and adding our [badge](/badges) makes the link dofollow."
+        "text": "Want to start free? Pick 20 sites from the table and [launch on IndieShip](/submit) as one of your launch days: free launches go live in 7 days, and adding our [badge](/badges) makes the link dofollow."
       },
       {
         "type": "p",
@@ -1504,7 +1504,7 @@ export const posts: BlogPost[] = [
           ],
           [
             "[IndieShip](/submit) (our own)",
-            "Free (live in 3 days); Premium $9",
+            "Free (live in 7 days); Premium $9",
             "Mixed: dofollow with our badge or Premium",
             "A quick launch this week"
           ],
@@ -1716,7 +1716,7 @@ export const posts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Want to start free? Use the 20-directory list above, and [launch on IndieShip](/submit) as one of your launch days: free launches go live in 3 days, and adding our [badge](/badges) makes the link dofollow."
+        "text": "Want to start free? Use the 20-directory list above, and [launch on IndieShip](/submit) as one of your launch days: free launches go live in 7 days, and adding our [badge](/badges) makes the link dofollow."
       },
       {
         "type": "p",
@@ -1862,7 +1862,7 @@ export const posts: BlogPost[] = [
             "Mixed (14 dofollow, 2 nofollow)",
             "Premium, or a free launch with our badge on your site",
             "$0 with badge; Premium $9 (listed $29, code LAUNCH19)",
-            "3 days",
+            "7 days",
             "Not stated"
           ],
           [
@@ -2269,7 +2269,7 @@ export const posts: BlogPost[] = [
       {
         "type": "list",
         "items": [
-          "**Free launch:** goes live 3 days after you submit. The link is nofollow unless our [launch badge](/badges) is on your site. With the badge, it becomes dofollow and you're approved instantly.",
+          "**Free launch:** goes live 7 days after you submit. The link is nofollow unless our [launch badge](/badges) is on your site. With the badge, it becomes dofollow and you're approved instantly.",
           "**Premium ($9 one time, listed $29, launch code LAUNCH19):** live today or any day in the next 30, featured for 7 days, with a permanent dofollow link."
         ]
       },
@@ -2288,7 +2288,7 @@ export const posts: BlogPost[] = [
       {
         "type": "proscons",
         "pros": [
-          "Free launch is live in 3 days, one of the shortest waits in the table",
+          "Free launch is live in 7 days, one of the shorter free waits in the table",
           "$9 Premium is among the cheapest guaranteed dofollow options we found",
           "No top 3 or upvote rule for the dofollow link"
         ],
@@ -2519,7 +2519,7 @@ export const posts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "If you want a dofollow link this week, without a top 3 race or a 2-month queue, [launch on IndieShip](/submit). Free launches go live in 3 days (dofollow with our badge), and Premium is $9 for a permanent dofollow link and 7 days on the home page."
+        "text": "If you want a dofollow link this week, without a top 3 race or a 2-month queue, [launch on IndieShip](/submit). Free launches go live in 7 days (dofollow with our badge), and Premium is $9 for a permanent dofollow link and 7 days on the home page."
       },
       {
         "type": "p",
@@ -2607,7 +2607,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "Picking your day" },
       {
         type: "p",
-        text: "Free launches go live 3 days after you submit, and are approved instantly once our badge is on your site. Premium launches go live today or on any day you pick in the next 30, and are featured at the top for 7 days. Pick a day when you can be around to reply to comments.",
+        text: "Free launches go live 7 days after you submit, and are approved instantly once our badge is on your site. Premium launches go live today or on any day you pick in the next 30, and are featured at the top for 7 days. Pick a day when you can be around to reply to comments.",
       },
       { type: "h2", text: "On launch day" },
       {

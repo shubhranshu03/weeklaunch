@@ -49,7 +49,6 @@ export const growthServices: GrowthService[] = [
       "Written by us from your details",
       "Dofollow backlink to your site",
       "Stays up for good",
-      "Shared in our newsletter",
     ],
   },
   {

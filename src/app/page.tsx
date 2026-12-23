@@ -72,7 +72,7 @@ async function Front() {
           </span>
         </h2>
         <p className="mt-1.5 text-sm text-slate-500">
-          Free in 3 days, or live today with Premium. Get found on Google and AI.
+          Free in 7 days, or live today with Premium. Get found on Google and AI.
         </p>
         <Link
           href="/submit"
