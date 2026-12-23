@@ -16,11 +16,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { requestGrowthServices } from "@/lib/actions/growth";
-import { growthServices, type GrowthService } from "@/lib/growth";
+import { AD_TAGLINE_MAX, growthServices, type GrowthService } from "@/lib/growth";
 
 const icons: Record<GrowthService["id"], { icon: LucideIcon; tint: string }> = {
   sidebar: { icon: PanelRight, tint: "bg-sky-500/10 text-sky-600" },
   center: { icon: Rows3, tint: "bg-brand-500/10 text-brand-600" },
+  center2w: { icon: Rows3, tint: "bg-brand-500/10 text-brand-600" },
+  center1m: { icon: Rows3, tint: "bg-brand-500/10 text-brand-600" },
   blog: { icon: FileText, tint: "bg-emerald-500/10 text-emerald-600" },
   directories: { icon: Send, tint: "bg-amber-500/10 text-amber-600" },
   social: { icon: Megaphone, tint: "bg-pink-500/10 text-pink-600" },
@@ -30,14 +32,17 @@ const icons: Record<GrowthService["id"], { icon: LucideIcon; tint: string }> = {
 export function AdvertiseOptions({
   productName,
   website,
+  tagline = "",
   payable = [],
 }: {
   productName: string;
   website: string;
+  tagline?: string;
   // Services that can be paid by card right away
   payable?: string[];
 }) {
   const [picked, setPicked] = useState<string[]>(["directories"]);
+  const [adLine, setAdLine] = useState(tagline.slice(0, AD_TAGLINE_MAX));
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
@@ -48,7 +53,13 @@ export function AdvertiseOptions({
   const byCard =
     chosen.length > 0 && chosen.every((s) => payable.includes(s.id));
   const toggle = (id: string) =>
-    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+    setPicked((p) => {
+      if (p.includes(id)) return p.filter((x) => x !== id);
+      // One length at a time for the home page ad
+      const isAd = (x: string) => growthServices.some((s) => s.id === x && s.days);
+      return [...(isAd(id) ? p.filter((x) => !isAd(x)) : p), id];
+    });
+  const wantsAd = chosen.some((s) => s.days);
 
   if (sent)
     return (
@@ -182,6 +193,20 @@ export function AdvertiseOptions({
               <span>Total</span>
               <span className="tabular-nums">${total}</span>
             </p>
+            {wantsAd && (
+              <label className="mt-4 block">
+                <span className="text-sm font-semibold text-slate-900">
+                  Tagline for your ad
+                </span>
+                <input
+                  value={adLine}
+                  onChange={(e) => setAdLine(e.target.value)}
+                  maxLength={AD_TAGLINE_MAX}
+                  placeholder="One line about your product"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none placeholder:text-slate-400 focus:border-brand-400"
+                />
+              </label>
+            )}
             <label className="mt-4 block">
               <span className="text-sm font-semibold text-slate-900">
                 Anything we should know?
@@ -205,6 +230,7 @@ export function AdvertiseOptions({
                   services: picked,
                   productName,
                   website,
+                  tagline: wantsAd ? adLine : "",
                   notes,
                 });
                 if (res.ok && res.checkoutUrl) {

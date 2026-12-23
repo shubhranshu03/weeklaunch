@@ -17,6 +17,7 @@ import {
 } from "@/components/home/BrowseShell";
 import { HomeFeed } from "@/components/home/HomeFeed";
 import { getHallOfFame, getHomeFeed, type HomeFeed as Feed } from "@/lib/feed";
+import { getCenterAd } from "@/lib/centerAds";
 import { getSidebarAds } from "@/lib/sidebarAds";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
@@ -52,8 +53,9 @@ export default function Home() {
 async function Front() {
   // The frame (BrowseShell) needs these too: ask for everything at once, so it
   // doesn't start its own reads after this one
-  const [feed] = await Promise.all([
+  const [feed, ad] = await Promise.all([
     getHomeFeed(),
+    getCenterAd(),
     getHallOfFame(),
     getSidebarAds(),
   ]);
@@ -116,7 +118,7 @@ async function Front() {
         </Link>
       </p>
       <div className="mt-4">
-        <HomeFeed feed={feed} />
+        <HomeFeed feed={feed} ad={ad} />
       </div>
     </BrowseShell>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AdBookButton } from "./AdBookButton";
+import { HomeAdBooking } from "./HomeAdBooking";
 import { FREE_QUEUE_DAYS, LAUNCH_OFFER, PREMIUM_PAY, PREMIUM_PRICE, SHARED_QUEUE_DAYS } from "@/lib/data";
 import {
   ArrowRight,
@@ -55,18 +56,18 @@ const launchPlans = [
 const adPlans = [
   {
     id: "center" as const,
-    name: "Center feed ad",
-    price: "$19",
-    period: "per week",
+    name: "Home page ad",
+    price: "From $19",
+    period: "one-time",
     blurb: "A sponsor card on the home page, near the top of the feed.",
     icon: Rows3,
     features: [
-      "Seen by every visitor for 7 days",
-      "Your logo, headline and link",
+      "Near the top of the home page",
+      "Your logo, tagline and link",
       "Shows on desktop and phone",
-      "Click stats every day",
+      "Runs for the full time you book",
     ],
-    cta: "Book a week",
+    cta: "Book the ad",
   },
   {
     id: "sidebar" as const,
@@ -120,15 +121,15 @@ export const faqs = [
   },
   {
     q: "Can I buy an ad without launching a product?",
-    a: "Yes. Ads are separate from launches — any product, newsletter or service can book the center feed or the right sidebar.",
+    a: "Yes. Ads are separate from launches — any product, newsletter or service can book the home page ad or the right sidebar.",
   },
   {
     q: "How many ad spots are there?",
-    a: "One center feed spot per week and two right sidebar spots per month, so only a couple of ads ever share the page.",
+    a: "One home page ad runs at a time, plus two right sidebar spots. If the home page spot is taken when you book, your ad starts when it's free and still runs for the full time.",
   },
   {
     q: "What do I need to send for an ad?",
-    a: "Your logo, a short headline (up to 60 characters) and the link. We set it up and send you a preview before it goes live.",
+    a: "Your product name, website and a tagline of up to 60 characters, which you add when you book. After you pay, reply to our email with your logo. We check every ad, set it up and tell you when it goes live.",
   },
   {
     q: "Are there products you don't accept?",
@@ -308,7 +309,11 @@ export function Pricing() {
                   <Feature key={f}>{f}</Feature>
                 ))}
               </ul>
-              <AdBookButton service={p.id} label={p.cta} price={p.price} />
+              {p.id === "center" ? (
+                <HomeAdBooking />
+              ) : (
+                <AdBookButton service={p.id} label={p.cta} price={p.price} />
+              )}
             </article>
           ))}
         </div>

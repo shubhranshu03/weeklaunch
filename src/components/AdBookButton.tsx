@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { requestGrowthServices } from "@/lib/actions/growth";
+import { AD_TAGLINE_MAX, type GrowthService } from "@/lib/growth";
 
 const field =
   "h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-100";
@@ -14,14 +15,18 @@ export function AdBookButton({
   service,
   label,
   price,
+  withTagline = false,
 }: {
-  service: "center" | "sidebar";
+  service: GrowthService["id"];
   label: string;
   price: string;
+  // Also asks for the line shown on the ad
+  withTagline?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [website, setWebsite] = useState("");
+  const [tagline, setTagline] = useState("");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [paying, start] = useTransition();
@@ -55,6 +60,7 @@ export function AdBookButton({
         productName: name,
         // "myapp.com" is fine to type: the https:// is added for them
         website: link && !/^https?:\/\//i.test(link) ? `https://${link}` : link,
+        tagline,
         notes: "",
       });
       if (!res.ok) {
@@ -92,6 +98,23 @@ export function AdBookButton({
         inputMode="url"
         required
       />
+      {withTagline && (
+        <div>
+          <input
+            className={field}
+            value={tagline}
+            onChange={(e) => setTagline(e.target.value)}
+            placeholder="Tagline shown on your ad"
+            aria-label="Tagline"
+            minLength={5}
+            maxLength={AD_TAGLINE_MAX}
+            required
+          />
+          <p className="mt-1 text-right text-xs text-slate-500">
+            {tagline.length}/{AD_TAGLINE_MAX}
+          </p>
+        </div>
+      )}
       {error && <p className="text-sm text-red-600">{error}</p>}
       <button
         type="submit"

@@ -920,6 +920,7 @@ export function SubmitForm({
           <AdvertiseOptions
             productName={form.name.trim()}
             website={form.website.trim()}
+            tagline={form.tagline.trim()}
             payable={growthPayable}
           />
         </div>

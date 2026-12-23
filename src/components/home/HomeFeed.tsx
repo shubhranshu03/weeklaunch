@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Clock, Crown, Flame, Rocket, Trophy } from "lucide-react";
 import { PREMIUM_PAY } from "@/lib/data";
+import type { CenterAd as Ad } from "@/lib/centerAds";
 import type { HomeFeed as Feed } from "@/lib/feed";
+import { CenterAdCard } from "./CenterAdCard";
 import { isFeatured as featured } from "@/lib/featured";
 import { voteRanks } from "@/lib/ranks";
 import { ProductLogo } from "../ProductRow";
@@ -17,7 +19,7 @@ const tabs = [
 ] as const;
 type Tab = (typeof tabs)[number]["id"];
 
-export function HomeFeed({ feed }: { feed: Feed }) {
+export function HomeFeed({ feed, ad }: { feed: Feed; ad: Ad | null }) {
   const [tab, setTab] = useState<Tab>("top");
   const isFeatured = (p: Feed["launches"][number]) => featured(p, feed.today);
   const award = (slug: string) => bestAward(feed.awards[slug]);
@@ -117,10 +119,10 @@ export function HomeFeed({ feed }: { feed: Feed }) {
                 </ol>
               </div>
               {/* The one center ad, after the first list */}
-              {i === 0 && <CenterAd product={feed.boosted} />}
+              {i === 0 && <CenterAd product={feed.boosted} ad={ad} />}
             </section>
           ))}
-          {feed.top.length === 0 && <CenterAd product={feed.boosted} />}
+          {feed.top.length === 0 && <CenterAd product={feed.boosted} ad={ad} />}
 
           <section id="today">
             <SectionHeading
@@ -212,13 +214,21 @@ export function HomeFeed({ feed }: { feed: Feed }) {
   );
 }
 
-// Today's Boost (a launch's sponsor card), or the spot for sale
-function CenterAd({ product }: { product: Feed["boosted"] }) {
+// The paid ad and today's Boost (a launch's sponsor card), or the spot for
+// sale. When both run at once both show, as each was paid for.
+function CenterAd({
+  product,
+  ad,
+}: {
+  product: Feed["boosted"];
+  ad: Ad | null;
+}) {
   return (
     <aside aria-label="Advertisement">
       <p className="text-center text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">
         Advertisement
       </p>
+      {ad && <CenterAdCard ad={ad} />}
       {product ? (
         <Link
           href={`/products/${product.slug}`}
@@ -237,7 +247,7 @@ function CenterAd({ product }: { product: Feed["boosted"] }) {
             Take a look <ArrowRight className="size-4" />
           </span>
         </Link>
-      ) : (
+      ) : ad ? null : (
         <Link
           href="/pricing#ads"
           className="ad-glow ad-glow-soft group mt-1.5 flex flex-col items-center gap-3 rounded-2xl px-4 py-5 text-center sm:flex-row sm:justify-between sm:px-6 sm:text-left"
@@ -247,7 +257,7 @@ function CenterAd({ product }: { product: Feed["boosted"] }) {
               Your ad here, near the top of the feed
             </span>
             <span className="block text-sm text-slate-500">
-              Seen by everyone who opens IndieShip for 7 days. $19 per week.
+              1 week $19, 2 weeks $29 or 1 month $49.
             </span>
           </span>
           <span className="flex h-10 shrink-0 items-center gap-1 rounded-xl bg-brand-500 px-4 text-sm font-bold text-white">

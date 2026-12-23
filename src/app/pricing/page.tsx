@@ -6,7 +6,7 @@ import { SiteShell } from "@/components/SiteShell";
 export const metadata: Metadata = {
   title: "Pricing — free launches, $9 Premium launch offer, ads from $19",
   description:
-    "Launch for free or get a Premium launch for $9 (launch offer, normally $29). Advertise in the center feed for $19 per week or in the right sidebar for $49 per month.",
+    "Launch for free or get a Premium launch for $9 (launch offer, normally $29). Advertise on the home page from $19 or in the right sidebar for $49 per month.",
   alternates: { canonical: "/pricing" },
 };
 
