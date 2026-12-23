@@ -1,5 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import { supabaseConfigured } from "./supabase/env";
 import { db } from "@/lib/db";
 
@@ -27,12 +28,12 @@ type Row = {
 };
 
 // The live TV ads, by spot. Empty (or before migration 010) means "Advertise here".
-export async function getSidebarAds(): Promise<Record<number, SidebarAd>> {
+export const getSidebarAds = cache(async (): Promise<Record<number, SidebarAd>> => {
   return unstable_cache(getSidebarAdsUncached, ["getSidebarAds"], {
     revalidate: 60,
     tags: ["ads"],
   })();
-}
+});
 async function getSidebarAdsUncached(): Promise<Record<number, SidebarAd>> {
   if (!supabaseConfigured) return {};
   const { data, error } = await db()

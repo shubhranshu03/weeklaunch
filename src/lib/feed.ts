@@ -1,5 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import type { Product } from "./data";
 import {
   dayLabel,
@@ -114,12 +115,14 @@ export const HOME_MIN_LAUNCHES = 20;
 export const onHomePage = (p: Product) =>
   p.premium || !!p.badgeVerified || p.sample;
 
-export async function getHomeFeed(): Promise<HomeFeed> {
+// Read once per request, however many parts of the page ask (each cached read
+// is a round trip to R2 and D1)
+export const getHomeFeed = cache(async (): Promise<HomeFeed> => {
   return unstable_cache(getHomeFeedUncached, ["getHomeFeed"], {
     revalidate: 60,
     tags: ["products"],
   })();
-}
+});
 async function getHomeFeedUncached(): Promise<HomeFeed> {
   const everything = await getAllProducts();
   const today = dayNumber(new Date());
@@ -259,12 +262,12 @@ async function getAwardsForUncached(slug: string): Promise<Award[]> {
 export type FameEntry = { award: Award; product: Product };
 
 // Every #1–#3 of every finished month, week and day, newest first
-export async function getHallOfFame() {
+export const getHallOfFame = cache(async () => {
   return unstable_cache(getHallOfFameUncached, ["getHallOfFame"], {
     revalidate: 60,
     tags: ["products"],
   })();
-}
+});
 async function getHallOfFameUncached() {
   const all = await getAllProducts();
   const awards = computeAwards(all, dayNumber(new Date()));
