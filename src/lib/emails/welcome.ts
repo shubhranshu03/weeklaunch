@@ -16,7 +16,7 @@ const firstName = (name: string) => name.trim().split(/\s+/)[0] || "there";
 const steps = [
   {
     title: "Launch your product",
-    text: "Paste your link and we fill in the rest. Free launches go live 3 days after you submit (approved instantly once our badge is on your site); Premium launches are featured at the top for a week.",
+    text: "Paste your link and we fill in the rest. Free launches go live 7 days after you submit (approved instantly once our badge is on your site); Premium launches are featured at the top for a week.",
   },
   {
     title: "Add your launch badge",

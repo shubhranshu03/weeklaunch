@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AdBookButton } from "./AdBookButton";
-import { FREE_QUEUE_DAYS, LAUNCH_OFFER, PREMIUM_PAY, PREMIUM_PRICE } from "@/lib/data";
+import { FREE_QUEUE_DAYS, LAUNCH_OFFER, PREMIUM_PAY, PREMIUM_PRICE, SHARED_QUEUE_DAYS } from "@/lib/data";
 import {
   ArrowRight,
   Check,
@@ -20,7 +20,7 @@ const launchPlans = [
     blurb: `Launch for free, ${FREE_QUEUE_DAYS} days after you submit.`,
     icon: Rocket,
     features: [
-      "Up to 5 free products per account (unlimited after a Premium launch)",
+      "1 free product per account (unlimited after a Premium launch)",
       `Goes live ${FREE_QUEUE_DAYS} days after you submit`,
       "Approved instantly when you add our badge",
       "Your own product page",
@@ -44,7 +44,6 @@ const launchPlans = [
       "PREMIUM tag and a Visit button",
       "Blue verified tick on your profile and launches",
       "Permanent dofollow backlink",
-      "Shared in the Monday newsletter",
       "Launch analytics: views, clicks and where visitors come from",
       "Priority support",
     ],
@@ -89,11 +88,11 @@ const adPlans = [
 export const faqs = [
   {
     q: "Is the free launch really free?",
-    a: `Yes, for up to 5 products per account, and unlimited after a Premium launch ($${PREMIUM_PAY}). You get a launch day, your own product page, upvotes, comments and reviews, with no card needed. Free launches go live ${FREE_QUEUE_DAYS} days after you submit (or the first day after that with room). Add our badge and they're approved instantly and show on the home page. Premium launches can go live today.`,
+    a: `Yes, for one product per account, and unlimited after a Premium launch ($${PREMIUM_PAY}). You get a launch day, your own product page, upvotes, comments and reviews, with no card needed. Free launches go live ${FREE_QUEUE_DAYS} days after you submit (or the first day after that with room). Add our badge and they're approved instantly and show on the home page. Premium launches can go live today.`,
   },
   {
     q: "What's the difference between Free and Premium?",
-    a: "Premium skips the review wait: you go live right away or on the day you pick. You're featured at the top of the home page for 7 days, get the PREMIUM tag and Visit button, a blue verified tick on your profile and every launch, a permanent dofollow backlink and a mention in our Monday newsletter.",
+    a: "Premium skips the review wait: you go live right away or on the day you pick. You're featured at the top of the home page for 7 days, get the PREMIUM tag and Visit button, a blue verified tick on your profile and every launch, and a permanent dofollow backlink.",
   },
   {
     q: "When does my Premium launch go live?",
@@ -105,7 +104,7 @@ export const faqs = [
   },
   {
     q: "Can my free launch go live sooner?",
-    a: "Yes. After you submit, share your launch card on 3 different platforms (like X, LinkedIn and Reddit) and paste the post links in My launches. Your launch moves up to the next day with space and is reviewed first.",
+    a: `Yes. After you submit, share your launch card on 3 different platforms (like X, LinkedIn and Reddit) and paste the post links in My launches. Your launch moves up to ${SHARED_QUEUE_DAYS} days from then (or the first open day after) and is reviewed first. To go live today, choose Premium.`,
   },
   {
     q: "Is the backlink dofollow?",
@@ -133,7 +132,7 @@ export const faqs = [
   },
   {
     q: "Are there products you don't accept?",
-    a: "We don't list or advertise gambling, adult content, scams or anything illegal. Every launch and ad is checked by a person before it goes live.",
+    a: "We don't list or advertise gambling, adult content, scams or anything illegal. Every launch is checked automatically before it goes live, every ad is checked by a person, and we remove anything reported that breaks these rules.",
   },
   {
     q: "How do I pay?",

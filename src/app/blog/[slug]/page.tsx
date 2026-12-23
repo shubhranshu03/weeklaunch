@@ -237,7 +237,7 @@ async function Post({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
                   Ready to launch your product?
                 </p>
                 <p className="text-sm text-slate-500">
-                  Free in 3 days, or live today with Premium.
+                  Free in 7 days, or live today with Premium.
                 </p>
               </div>
               <Link

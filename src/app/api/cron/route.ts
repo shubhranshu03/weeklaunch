@@ -1,4 +1,5 @@
 import { runAutoReview } from "@/lib/autoReview";
+import { runFirstUpvoteOffers, runWaitOffers } from "@/lib/launchOffers";
 import { runUpgradeOffers } from "@/lib/upgradeOffers";
 
 // Called every 15 minutes by the worker's scheduled handler (see worker.ts).
@@ -15,5 +16,15 @@ export async function GET(request: Request) {
     sent: [],
     skipped: String(e),
   }));
-  return Response.json({ ...review, offers });
+  // A day after a free launch is submitted: offer to skip the wait with Premium
+  const waitOffers = await runWaitOffers().catch((e) => ({
+    sent: [],
+    skipped: String(e),
+  }));
+  // A live launch's first upvote: offer the directory submission service
+  const directoryOffers = await runFirstUpvoteOffers().catch((e) => ({
+    sent: [],
+    skipped: String(e),
+  }));
+  return Response.json({ ...review, offers, waitOffers, directoryOffers });
 }

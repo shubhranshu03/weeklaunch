@@ -39,6 +39,7 @@ import { autofillFromSite, type AutofillFields } from "@/lib/actions/autofill";
 import { createLaunch } from "@/lib/actions/launches";
 import {
   BOOST_PRICE,
+  FREE_PRODUCTS,
   FREE_QUEUE_DAYS,
   LAUNCH_OFFER,
   PREMIUM_CAPACITY,
@@ -63,6 +64,7 @@ import { BadgeStep } from "./BadgeStep";
 import { PayButton } from "./PayButton";
 import { PlatformFields, platformIncomplete } from "./PlatformFields";
 import { ShareKit } from "./ShareKit";
+import { DirectoryOffer } from "./DirectoryOffer";
 
 // Two pages: the listing (drafted from the maker's site), then how to launch
 type Phase = "listing" | "launch";
@@ -117,7 +119,7 @@ const plans = [
     blurb: "A good way to get started",
     icon: Rocket,
     features: [
-      ["Up to 5 free products per account", true],
+      [FREE_PRODUCTS === 1 ? "1 free product per account" : `Up to ${FREE_PRODUCTS} free products per account`, true],
       [`Goes live ${FREE_QUEUE_DAYS} days after you submit`, true],
       ["Approved instantly when you add our badge", true],
       ["Your own product page", true],
@@ -129,7 +131,6 @@ const plans = [
       ["Unlimited listings for your other products", false],
       ["PREMIUM tag and Visit button", false],
       ["Blue verified tick on your profile", false],
-      ["Mention in the Monday newsletter", false],
       ["Launch analytics: views, clicks, sources", false],
     ],
   },
@@ -149,7 +150,6 @@ const plans = [
       ["Unlimited listings for your other products", true],
       ["PREMIUM tag and Visit button", true],
       ["Blue verified tick on your profile", true],
-      ["Mention in the Monday newsletter", true],
       ["Launch analytics: views, clicks, sources", true],
     ],
   },
@@ -169,7 +169,7 @@ const reasons = [
   {
     icon: Link2,
     title: "Lasting traffic",
-    text: "A dofollow backlink plus a newsletter mention.",
+    text: "A permanent dofollow backlink to your site.",
   },
 ];
 
@@ -701,6 +701,7 @@ export function SubmitForm({
               link stays nofollow. Add it any time from your dashboard.
             </p>
           </div>
+          <DirectoryOffer name={form.name} className="mt-8" />
         </div>
       </div>
     );
@@ -740,6 +741,8 @@ export function SubmitForm({
             {freeUsed ? "Launch another with Premium" : "Submit another"}
           </button>
         </div>
+
+        <DirectoryOffer name={form.name} className="mt-8 w-full max-w-2xl" />
 
         <div className="mt-10 w-full max-w-2xl border-t border-slate-100 pt-8">
           <h3 className="text-lg font-semibold text-slate-900">
@@ -1282,7 +1285,7 @@ export function SubmitForm({
                                 </span>
                                 <span className="mt-0.5 block text-xs text-slate-500">
                                   {!premium && freeUsed
-                                    ? "You've used your 5 free products"
+                                    ? (FREE_PRODUCTS === 1 ? "You've used your free launch" : `You've used your ${FREE_PRODUCTS} free products`)
                                     : p.blurb}
                                 </span>
                               </span>
@@ -1353,8 +1356,10 @@ export function SubmitForm({
                     </div>
                     {freeUsed && (
                       <p className="mt-2 text-xs font-medium text-slate-700">
-                        Your 5 free products are used. Launch this one with
-                        Premium for ${PREMIUM_PAY}.
+                        {FREE_PRODUCTS === 1
+                          ? "Your free launch is used."
+                          : `Your ${FREE_PRODUCTS} free products are used.`}{" "}
+                        Launch this one with Premium for ${PREMIUM_PAY}.
                       </p>
                     )}
                   </div>

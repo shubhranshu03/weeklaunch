@@ -28,7 +28,7 @@ export default function TermsPage() {
         <ul>
           <li>You own what you submit and are responsible for it.</li>
           <li>
-            Each person can list up to 5 free products. Free launches appear on
+            Each person can list one free product. Free launches appear on
             the home page once our badge is verified on their site. After a paid
             Premium launch, you can list as many free products as you like.
           </li>
