@@ -15,6 +15,8 @@ export type Email = {
   subject: string;
   html: string;
   text: string;
+  // Where answers go, when it isn't our own address
+  replyTo?: string;
   // Send later instead of now
   sendAt?: Date;
   // The same key within 24 hours sends only once (e.g. two tabs signing in together)
@@ -35,7 +37,7 @@ export async function sendEmail(email: Email): Promise<boolean> {
     body: JSON.stringify({
       from: EMAIL_FROM,
       to: [email.to],
-      reply_to: EMAIL_REPLY_TO,
+      reply_to: email.replyTo ?? EMAIL_REPLY_TO,
       subject: email.subject,
       html: email.html,
       text: email.text,

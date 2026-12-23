@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const info = [
-  { icon: Mail, title: "Email", text: "hello@weeklaunch.com" },
-  { icon: Megaphone, title: "Advertising", text: "ads@weeklaunch.com" },
-  { icon: Clock, title: "Reply time", text: "Usually within 1 working day" },
+  { icon: Mail, title: "Email", text: "hello@indieship.app" },
+  { icon: Megaphone, title: "Advertising", text: "hello@indieship.app" },
+  { icon: Clock, title: "Reply time", text: "Quick answers right away, a person within 2 working days" },
 ];
 
 export default function ContactPage() {

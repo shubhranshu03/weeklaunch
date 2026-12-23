@@ -1,10 +1,13 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { logAdmin } from "../adminData";
 import { adminForAction } from "../adminGuard";
 import { getCurrentUser } from "../auth";
 import { contactTopics } from "../contact";
+import { emailConfigured } from "../email";
+import { sendContactAlert, sendContactReply } from "../emails/contactReply";
 import { db } from "@/lib/db";
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -18,6 +21,41 @@ function limited(key: string) {
   recent.set(key, [...sent, now]);
   if (recent.size > 5000) recent.clear();
   return false;
+}
+
+// The form accepts any address, so automatic replies are limited: one a day per
+// address, and none once this many messages came in within a day (a spam wave)
+const AUTO_REPLIES_PER_DAY = 50;
+
+async function answerMessage(m: {
+  id: string;
+  name: string;
+  email: string;
+  topic: string;
+  message: string;
+}) {
+  if (!emailConfigured()) return;
+  let autoReplied = false;
+  try {
+    const { data, error } = await db()
+      .from("contact_messages")
+      .select("id, email")
+      .gte("created_at", new Date(Date.now() - 24 * 60 * 60_000).toISOString())
+      .limit(AUTO_REPLIES_PER_DAY + 1);
+    const today = (data ?? []) as { id: string; email: string }[];
+    const allowed =
+      !error &&
+      today.length <= AUTO_REPLIES_PER_DAY &&
+      !today.some((r) => r.email === m.email && r.id !== m.id);
+    if (allowed) autoReplied = await sendContactReply(m);
+  } catch (e) {
+    console.error("Automatic contact reply failed:", e);
+  }
+  try {
+    await sendContactAlert({ ...m, autoReplied });
+  } catch (e) {
+    console.error("Contact alert failed:", e);
+  }
 }
 
 export async function sendContactMessage(input: {
@@ -57,14 +95,17 @@ export async function sendContactMessage(input: {
     };
 
   const user = await getCurrentUser();
+  const id = crypto.randomUUID();
   const { error } = await db()
     .from("contact_messages")
-    .insert({ name, email, topic, message, user_id: user?.id ?? null });
+    .insert({ id, name, email, topic, message, user_id: user?.id ?? null });
   if (error)
     return {
       ok: false,
       error: "Your message didn't send. Please try again in a minute.",
     };
+  // After the response, so the visitor doesn't wait for email
+  after(() => answerMessage({ id, name, email, topic, message }));
   return { ok: true };
 }
 
