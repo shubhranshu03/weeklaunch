@@ -26,8 +26,8 @@ export function ContactForm() {
         <CheckCircle2 className="size-8 text-emerald-600" />
         <p className="mt-3 font-semibold text-slate-900">Thanks for writing!</p>
         <p className="mt-1 text-sm text-slate-500">
-          We got your message and will reply to your email within 2 working
-          days.
+          We got your message. Check your email for quick answers. If you need
+          more, a person will reply within 2 working days.
         </p>
       </div>
     );

@@ -45,7 +45,7 @@ export default function PrivacyPage() {
         <h2>Your choices</h2>
         <p>
           You can update your details, unsubscribe from emails or ask us to
-          delete your account at any time by contacting hello@weeklaunch.com.
+          delete your account at any time by contacting hello@indieship.app.
         </p>
       </section>
     </InfoPage>

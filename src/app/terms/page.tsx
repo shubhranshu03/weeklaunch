@@ -57,7 +57,7 @@ export default function TermsPage() {
           not gone live yet, you can cancel for a full refund. Once it is live,
           payments are not refundable. A refund removes what that payment
           bought. A refunded Premium launch becomes one of your free products,
-          or is removed if you have already used all 5.
+          or is removed if you have already used your free one.
         </p>
       </section>
       <section>
