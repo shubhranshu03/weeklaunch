@@ -16,7 +16,8 @@ import {
   BrowseShell,
 } from "@/components/home/BrowseShell";
 import { HomeFeed } from "@/components/home/HomeFeed";
-import { getHomeFeed, type HomeFeed as Feed } from "@/lib/feed";
+import { getHallOfFame, getHomeFeed, type HomeFeed as Feed } from "@/lib/feed";
+import { getSidebarAds } from "@/lib/sidebarAds";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -49,7 +50,13 @@ export default function Home() {
 }
 
 async function Front() {
-  const feed = await getHomeFeed();
+  // The frame (BrowseShell) needs these too: ask for everything at once, so it
+  // doesn't start its own reads after this one
+  const [feed] = await Promise.all([
+    getHomeFeed(),
+    getHallOfFame(),
+    getSidebarAds(),
+  ]);
   return (
     <BrowseShell>
       <Hero feed={feed} />
