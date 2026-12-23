@@ -130,6 +130,8 @@ export function growthProductIds(): Record<string, string | undefined> {
   return {
     sidebar: process.env.DODO_GROWTH_SIDEBAR_PRODUCT_ID,
     center: process.env.DODO_GROWTH_CENTER_PRODUCT_ID,
+    center2w: process.env.DODO_GROWTH_CENTER_2W_PRODUCT_ID,
+    center1m: process.env.DODO_GROWTH_CENTER_1M_PRODUCT_ID,
     blog: process.env.DODO_GROWTH_BLOG_PRODUCT_ID,
     directories: process.env.DODO_GROWTH_DIRECTORIES_PRODUCT_ID,
     social: process.env.DODO_GROWTH_SOCIAL_PRODUCT_ID,
@@ -143,6 +145,7 @@ export async function createGrowthCheckout({
   services,
   productName,
   website,
+  tagline,
   notes,
   user,
 }: {
@@ -150,6 +153,7 @@ export async function createGrowthCheckout({
   services: string[];
   productName: string;
   website: string;
+  tagline: string;
   notes: string;
   user: { id: string; email: string; name: string };
 }) {
@@ -162,6 +166,7 @@ export async function createGrowthCheckout({
       growth_user: user.id,
       growth_product: productName.slice(0, 60),
       growth_website: website.slice(0, 200),
+      growth_tagline: tagline,
       growth_notes: notes.slice(0, 400),
     },
   });

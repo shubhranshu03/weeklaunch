@@ -26,7 +26,7 @@ function contactAnswer(topic: string): { intro: string; points: string[] } {
       return {
         intro: "Here's how ads on IndieShip work:",
         points: [
-          "Center feed ad: $19 a week. A sponsor card near the top of the home page.",
+          "Home page ad: $19 for 1 week, $29 for 2 weeks or $49 for 1 month. A sponsor card near the top of the home page.",
           "Right sidebar ad: $49 a month. On every page for 30 days.",
           "You need a logo, a short headline (up to 60 characters) and a link.",
           `See both and book: ${SITE_URL}/pricing`,

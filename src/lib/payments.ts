@@ -288,14 +288,28 @@ async function applyGrowthPayment(p: Payment) {
     p,
     picked.reduce((n, s) => n + s.price, 0) * 100,
   );
+  const homeAd = picked.find((s) => s.days);
+  const tagline = String(m.growth_tagline ?? "");
+  // Opens the ads page with this order filled in
+  const adPath = homeAd
+    ? `/admin/ads?${new URLSearchParams({
+        brand: String(m.growth_product),
+        tagline,
+        link: String(m.growth_website),
+        days: String(homeAd.days),
+      })}`
+    : "/admin";
+  // The admin pages find paid orders by this first line
   const message = [
-    ...warning,
     `PAID promotion order for ${m.growth_product} (${m.growth_website})`,
     "",
     ...picked.map((s) => `- ${s.name}: $${s.price} ${s.unit}`),
     "",
     `Paid: ${(p.total_amount / 100).toFixed(2)} ${p.currency}`,
     `Dodo payment: ${p.payment_id}`,
+    ...(warning.length ? ["", ...warning] : []),
+    tagline ? `Tagline: ${tagline}` : "",
+    homeAd ? `Add the ad: ${SITE_URL}${adPath}` : "",
     m.growth_notes ? `\nNotes: ${m.growth_notes}` : "",
   ].join("\n");
   await admin.from("contact_messages").insert({
@@ -312,19 +326,29 @@ async function applyGrowthPayment(p: Payment) {
       ...warning,
       `Promotion for ${m.growth_product} (${m.growth_website})`,
       ...picked.map((s) => `- ${s.name}: $${s.price} ${s.unit}`),
+      ...(tagline ? [`Tagline: ${tagline}`] : []),
+      ...(homeAd
+        ? ["", "The link below opens the ads page with this order filled in."]
+        : []),
       ...(m.growth_notes ? ["", `Notes: ${m.growth_notes}`] : []),
     ],
-    adminPath: "/admin",
+    adminPath: adPath,
   });
   await sendOrderThanks({
     payment: p,
     title: `Thanks! Your promotion for ${m.growth_product} is booked`,
     intro: `your order is paid: ${picked.map((s) => s.name).join(", ")}.`,
-    steps: [
-      "We email you within one working day to confirm dates and anything we need, like your logo or headline.",
-      "Reply to this email any time to send details or ask a question.",
-      "Once it's live, we send you the link and your stats.",
-    ],
+    steps: homeAd
+      ? [
+          "Reply to this email with your logo (square, PNG or JPG).",
+          "We check your site and email you the start date within one working day. One ad runs at a time, so if the spot is taken yours starts when it's free.",
+          `Your ad then runs for the full ${homeAd.days} days, and we send you the link when it's live.`,
+        ]
+      : [
+          "We email you within one working day to confirm dates and anything we need, like your logo or headline.",
+          "Reply to this email any time to send details or ask a question.",
+          "Once it's live, we send you the link and your stats.",
+        ],
     cta: { label: "Visit IndieShip", url: SITE_URL },
   });
   return null;

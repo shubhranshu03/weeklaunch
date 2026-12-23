@@ -2,7 +2,7 @@
 // Ordering sends a request to the admin inbox; we reply with a payment link.
 
 export type GrowthService = {
-  id: "sidebar" | "center" | "blog" | "directories" | "social";
+  id: "sidebar" | "center" | "center2w" | "center1m" | "blog" | "directories" | "social";
   name: string;
   price: number;
   // Shown after the price, like "per month"
@@ -10,7 +10,19 @@ export type GrowthService = {
   blurb: string;
   features: string[];
   badge?: string;
+  // Home page ads: how long they run. Only one length per order.
+  days?: number;
+  length?: string;
 };
+
+// Longest headline that fits an ad
+export const AD_TAGLINE_MAX = 60;
+
+const homeAdFeatures = [
+  "Near the top of the home page",
+  "Your logo, tagline and link",
+  "Desktop and phone",
+];
 
 export const growthServices: GrowthService[] = [
   {
@@ -28,16 +40,33 @@ export const growthServices: GrowthService[] = [
   },
   {
     id: "center",
-    name: "In-feed ad",
+    name: "Home page ad, 1 week",
     price: 19,
-    unit: "per week",
-    blurb: "A sponsor card in the middle of the home page launch list.",
-    features: [
-      "Seen by every visitor for 7 days",
-      "Logo, headline and link",
-      "Desktop and phone",
-      "Click stats every day",
-    ],
+    unit: "one-time",
+    blurb: "A sponsor card in the home page launch list for 7 days.",
+    features: homeAdFeatures,
+    days: 7,
+    length: "1 week",
+  },
+  {
+    id: "center2w",
+    name: "Home page ad, 2 weeks",
+    price: 29,
+    unit: "one-time",
+    blurb: "A sponsor card in the home page launch list for 14 days.",
+    features: homeAdFeatures,
+    days: 14,
+    length: "2 weeks",
+  },
+  {
+    id: "center1m",
+    name: "Home page ad, 1 month",
+    price: 49,
+    unit: "one-time",
+    blurb: "A sponsor card in the home page launch list for 30 days.",
+    features: homeAdFeatures,
+    days: 30,
+    length: "1 month",
   },
   {
     id: "blog",
@@ -79,5 +108,8 @@ export const growthServices: GrowthService[] = [
     ],
   },
 ];
+
+export const homeAds = growthServices.filter((s) => s.days);
+export const HOME_AD_DAYS = homeAds.map((s) => s.days!);
 
 export const growthServiceIds = growthServices.map((s) => s.id);

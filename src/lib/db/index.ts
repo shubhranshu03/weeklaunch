@@ -63,6 +63,7 @@ const tables: Record<string, TableInfo> = {
   payments: { key: ["id"], bool: ["premium", "boost"] },
   directory_orders: { key: ["id"] },
   contact_messages: { key: ["id"], bool: ["handled"] },
+  center_ads: { key: ["id"] },
   sidebar_ads: { key: ["spot"], bool: ["active", "is_sample"] },
 };
 

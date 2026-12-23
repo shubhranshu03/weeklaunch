@@ -55,7 +55,7 @@ IndieShip is a daily launch platform for indie makers. Products launch any day: 
 
 - Free launch: $0, one product per account, and unlimited free listings after a Premium launch. Goes live ${FREE_QUEUE_DAYS} days after submitting (or the first later day with room), approved instantly once the IndieShip badge is verified on their site, otherwise after a quick review. Own product page, upvotes, comments and reviews. Free launches show on the home page once the IndieShip badge is verified on their site.
 - Premium launch: $9 one-time during the launch offer (normally $29). Goes live today or on a chosen day, featured on the home page for 7 days, unlimited free listings for the maker's other products, PREMIUM tag, a verified maker tick and a dofollow backlink.
-- Center feed ad: $19 per week. A sponsor card near the top of the home page feed.
+- Home page ad: $19 for 1 week, $29 for 2 weeks, $49 for 1 month. A sponsor card near the top of the home page feed.
 - Directory submission: $49 for 30+ directories, $99 for 50+, $149 for 100+. Done for you, strongest sites first, with a report of every live link.
 - Right sidebar ad: $49 per month. One of two promo boxes in the right column on every page.
 

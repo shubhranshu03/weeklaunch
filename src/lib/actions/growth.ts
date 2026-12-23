@@ -2,7 +2,7 @@
 
 import { getCurrentUser } from "../auth";
 import { createGrowthCheckout, growthProductIds } from "../dodo";
-import { growthServices } from "../growth";
+import { AD_TAGLINE_MAX, growthServices } from "../growth";
 import { db } from "@/lib/db";
 
 type Result = { ok: true; checkoutUrl?: string } | { ok: false; error: string };
@@ -23,6 +23,8 @@ export async function requestGrowthServices(input: {
   services: string[];
   productName: string;
   website: string;
+  // The line shown on an ad
+  tagline?: string;
   notes: string;
 }): Promise<Result> {
   const user = await getCurrentUser();
@@ -33,14 +35,24 @@ export async function requestGrowthServices(input: {
   );
   if (picked.length === 0)
     return { ok: false, error: "Pick at least one option." };
+  if (picked.filter((s) => s.days).length > 1)
+    return { ok: false, error: "Pick one length for the home page ad." };
 
   const productName = String(input.productName ?? "").trim();
   const website = String(input.website ?? "").trim();
+  const tagline = String(input.tagline ?? "").trim();
   const notes = String(input.notes ?? "").trim();
   if (!productName || productName.length > 60)
     return { ok: false, error: "Add your product name first." };
   if (!/^https?:\/\/\S+\.\S+/.test(website) || website.length > 200)
     return { ok: false, error: "Add your full website link first." };
+  if (picked.some((s) => s.days) && tagline.length < 5)
+    return { ok: false, error: "Add a tagline for your ad first." };
+  if (tagline.length > AD_TAGLINE_MAX)
+    return {
+      ok: false,
+      error: `Keep your tagline under ${AD_TAGLINE_MAX + 1} characters.`,
+    };
   if (notes.length > 1000)
     return { ok: false, error: "Keep your notes under 1,000 characters." };
   if (limited(user.id))
@@ -61,6 +73,7 @@ export async function requestGrowthServices(input: {
         services: picked.map((s) => s.id),
         productName,
         website,
+        tagline,
         notes,
         user: {
           id: user.id,
@@ -85,6 +98,7 @@ export async function requestGrowthServices(input: {
     ...picked.map((s) => `- ${s.name}: $${s.price} ${s.unit}`),
     "",
     `Total: $${total}`,
+    tagline ? `Tagline: ${tagline}` : "",
     notes ? `\nNotes: ${notes}` : "",
   ].join("\n");
 
