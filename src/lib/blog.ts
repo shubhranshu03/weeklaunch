@@ -50,6 +50,548 @@ export type BlogPost = {
 
 export const posts: BlogPost[] = [
   {
+    slug: "where-to-find-beta-testers",
+    title: "Where to Find Beta Testers in 2026: 10 Places Compared",
+    description:
+      "Where to find beta testers for your app or SaaS: 10 free and paid places compared, with prices checked December 2026, message templates and a 2-week plan.",
+    date: "2026-12-23",
+    author: "IndieShip team",
+    readMinutes: 11,
+    cover: {
+      src: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42",
+      alt: "A person in a white shirt trying an app on a white phone",
+      author: "NordWood Themes",
+      handle: "nordwood",
+    },
+    body: [
+      {
+        "type": "p",
+        "text": "Where to find beta testers depends on what you built. For an iPhone or Mac app, post your TestFlight link on Departures. For Android, swap tests with other developers in the free Testers Community app. For a web app or SaaS, start with people you already know, then Reddit's beta groups and Show HN. None of them list a fee for this. Paid testers start at about $15 for a full Android test, or $19 per written report."
+      },
+      {
+        "type": "callout",
+        "title": "Short answer",
+        "text": "**Free, any product:** r/alphaandbetausers, r/betatests, Betabound. **Free, developer tools:** Show HN. **iOS and Mac:** Departures (no price shown). **Free, Android:** the Testers Community app. **Paid waitlist boost:** BetaList. **Paid written reports:** Beta Family, $19 each. Prices checked December 23, 2026."
+      },
+      {
+        "type": "h2",
+        "text": "Where to find beta testers: 10 places compared"
+      },
+      {
+        "type": "p",
+        "text": "We opened each site's own pages on December 23, 2026. The table shows what each one costs and who it suits."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Place",
+          "Price",
+          "Works for",
+          "What you get"
+        ],
+        "rows": [
+          [
+            "[r/alphaandbetausers](https://www.reddit.com/r/alphaandbetausers/)",
+            "Free",
+            "Any product",
+            "A post to about 55,000 members"
+          ],
+          [
+            "[r/betatests](https://www.reddit.com/r/betatests/)",
+            "Free",
+            "Any product",
+            "A post to about 20,000 members"
+          ],
+          [
+            "[Betabound](https://betabound.com/)",
+            "Free, after review",
+            "Finished betas with wide appeal",
+            "A post that links to your sign-up page"
+          ],
+          [
+            "[Show HN](https://news.ycombinator.com/showhn.html)",
+            "Free",
+            "Developer and technical products",
+            "Direct, public feedback"
+          ],
+          [
+            "[Departures](https://departures.to/)",
+            "No price shown",
+            "iPhone, iPad and Mac apps on TestFlight",
+            "A listing with your public TestFlight link"
+          ],
+          [
+            "[Testers Community app](https://www.testerscommunity.com/)",
+            "Free with credits",
+            "Android apps",
+            "12 testers for 14 days, if you test other apps first"
+          ],
+          [
+            "[PitchWall](https://pitchwall.co/submit) (once BetaPage)",
+            "Free, or $49 and $99",
+            "Working products",
+            "A directory listing. The free wait is at least 30 days"
+          ],
+          [
+            "[BetaList](https://betalist.com/)",
+            "Paid. Price shown after sign-up",
+            "Waitlists, betas and new startups",
+            "Sign-ups from early adopters"
+          ],
+          [
+            "[Beta Family](https://betafamily.com/pricing)",
+            "$19 per report",
+            "iOS and Android apps",
+            "Written reports from testers you filter"
+          ],
+          [
+            "[BetaTesting](https://betatesting.com/pricing)",
+            "$23 to $39 per credit",
+            "Teams with a budget",
+            "Recruited testers, surveys and videos"
+          ]
+        ],
+        "note": "Checked December 23, 2026 on each site. Reddit member counts come from the Hive Index and are rounded."
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "title": "Two names to skip in older guides",
+        "text": "Many lists still send you to **BetaPage** and **PreApps**. BetaPage's address now opens PitchWall, a general product directory. PreApps is now a marketing agency for apps. Neither is a place where testers wait for new betas."
+      },
+      {
+        "type": "h2",
+        "text": "How many beta testers do you need?"
+      },
+      {
+        "type": "p",
+        "text": "Fewer than you think, but you must invite far more. Centercode, a beta testing company, says most tests need [30 to 120 testers](https://www.centercode.com/blog/how-many-beta-testers). For a solo maker with one main feature, 10 people who really use it can already show you the biggest problems."
+      },
+      {
+        "type": "p",
+        "text": "The hard part is that most people you invite never finish. BetaTesting published its own [estimates per 1,000 email invites](https://help.betatesting.com/en/articles/16055183-building-your-own-community-how-many-responses-will-you-actually-get):"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Who you invite",
+          "Type of test",
+          "People who finish",
+          "Invites for 20 finished tests"
+        ],
+        "rows": [
+          [
+            "An engaged list",
+            "Quick or rewarding",
+            "15% to 30%",
+            "About 70 to 135"
+          ],
+          [
+            "An average list",
+            "Quick or rewarding",
+            "5% to 10%",
+            "200 to 400"
+          ],
+          [
+            "An engaged list",
+            "Long, no reward",
+            "2% to 5%",
+            "400 to 1,000"
+          ],
+          [
+            "An average list",
+            "Long, no reward",
+            "1% to 2%",
+            "1,000 to 2,000"
+          ]
+        ],
+        "note": "Finish rates are BetaTesting's estimates. The last column is our own math from those rates."
+      },
+      {
+        "type": "p",
+        "text": "The lesson is simple. Keep the test short and give people a reason to help. That can change your result more than finding a bigger list."
+      },
+      {
+        "type": "h2",
+        "text": "Free places to find beta testers"
+      },
+      {
+        "type": "h3",
+        "text": "1. People you already know"
+      },
+      {
+        "type": "p",
+        "text": "Start here, even if the list is small. Write to old customers, people who follow your project, and friends who have the problem you solve. Ask each one for one more name. Skip friends who don't have the problem. They'll be kind, and kind feedback doesn't help you."
+      },
+      {
+        "type": "h3",
+        "text": "2. Reddit"
+      },
+      {
+        "type": "p",
+        "text": "Two subreddits exist for this exact job. [r/alphaandbetausers](https://www.reddit.com/r/alphaandbetausers/) has roughly [55,000 members](https://thehiveindex.com/communities/r-alpha-and-beta-users/) and [r/betatests](https://www.reddit.com/r/betatests/) roughly [20,000](https://thehiveindex.com/communities/r-beta-tests/). Both grew a lot in 2026."
+      },
+      {
+        "type": "p",
+        "text": "Many people there are makers too, so they may not be your real users. For better testers, also look for the subreddit where your users talk about their problem. Read the rules in the sidebar before you post, because many groups limit self-promotion. Our free [Reddit post generator](/tools/reddit-post-generator) can help with a first draft."
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Free, and open to any type of product",
+          "You can reach a very specific group",
+          "Comments show how people describe the problem in their own words"
+        ],
+        "cons": [
+          "Posts can be removed if you miss a rule",
+          "Beta subreddits are full of other makers",
+          "A post gets attention for a day or two, then it's gone"
+        ],
+        "bestFor": "Web apps and SaaS with a clear, narrow audience."
+      },
+      {
+        "type": "h3",
+        "text": "3. Betabound"
+      },
+      {
+        "type": "image",
+        "src": "/images/where-to-find-beta-testers/betabound-home.jpg",
+        "alt": "Betabound home page listing featured beta tests, with a Submit a Beta button",
+        "width": 1440,
+        "height": 900,
+        "caption": "Betabound home page, December 2026"
+      },
+      {
+        "type": "p",
+        "text": "Betabound is a community run by Centercode. It says it has over 250,000 registered members, and [any company can announce a beta for free](https://betabound.com/product-developer-faq/). A person reviews each request, and accepted posts go up within a few business days."
+      },
+      {
+        "type": "p",
+        "text": "Not every beta gets in. Your page must say the product is in beta, explain what it is, and tell testers how to join and send feedback. The product must be complete, and you can't charge for access."
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Free, with no paid tier to push you",
+          "Members join because they like testing",
+          "Your post links to your own sign-up page"
+        ],
+        "cons": [
+          "Not every request is accepted",
+          "It doesn't promise any number of testers",
+          "Not a fit for a very small niche"
+        ],
+        "bestFor": "A working beta that many kinds of people could use."
+      },
+      {
+        "type": "h3",
+        "text": "4. Show HN"
+      },
+      {
+        "type": "p",
+        "text": "Show HN is the part of Hacker News for things you made. Its [rules](https://news.ycombinator.com/showhn.html) say people must be able to try it, ideally without signing up. Landing pages and waitlists are not allowed. Early, rough work is fine."
+      },
+      {
+        "type": "p",
+        "text": "Don't ask friends to upvote or comment. That's against the rules. Stay around to answer questions, because the comments are the reason to post."
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "Free and instant",
+          "Technical people who explain what's wrong",
+          "Rough, early versions are welcome"
+        ],
+        "cons": [
+          "No waitlists or sign-up pages",
+          "Feedback is public and can be blunt",
+          "Many posts get little attention"
+        ],
+        "bestFor": "Developer tools and technical products people can open right away."
+      },
+      {
+        "type": "h3",
+        "text": "5. Launch platforms"
+      },
+      {
+        "type": "p",
+        "text": "If people can already open and use your product, an early launch can bring first users too. [IndieShip](/submit), our own platform, lists a product free, 7 days after you submit it. It's new and its audience is still small, so don't count on it alone for testers. [PitchWall](https://pitchwall.co/submit) also has a free plan, with a wait of at least 30 days."
+      },
+      {
+        "type": "p",
+        "text": "See our [BetaList alternatives](/alternatives/betalist) for 14 options, and check which ones accept betas and waitlists."
+      },
+      {
+        "type": "h2",
+        "text": "Beta testers for iPhone and Mac apps"
+      },
+      {
+        "type": "p",
+        "text": "Apple's own tool is TestFlight. It lets you invite [up to 100 people from your team and up to 10,000 outside testers](https://developer.apple.com/testflight/). You can invite them by email or with one public link. Apple reviews your first build before outside testers can join."
+      },
+      {
+        "type": "p",
+        "text": "TestFlight manages testers, but it doesn't find them for you. For that, share your public link on [Departures](https://departures.to/about)."
+      },
+      {
+        "type": "image",
+        "src": "/images/where-to-find-beta-testers/departures-home.jpg",
+        "alt": "Departures home page listing today's TestFlight apps, posted a few hours ago",
+        "width": 1440,
+        "height": 900,
+        "caption": "Departures home page, December 2026"
+      },
+      {
+        "type": "p",
+        "text": "Departures lists TestFlight apps by category and shows when a beta is full or closed. When we checked, the newest apps were posted 6 to 11 hours earlier, so the site is active. To list yours, enter your email, open the link it sends and add your TestFlight link."
+      },
+      {
+        "type": "p",
+        "text": "One more tip: limit your public link by device or iOS version if you need specific testers. TestFlight has this option built in."
+      },
+      {
+        "type": "h2",
+        "text": "Beta testers for Android apps"
+      },
+      {
+        "type": "p",
+        "text": "Android has a rule you need to plan for. If you have a personal developer account created after November 13, 2023, Google asks for a [closed test with at least 12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) before you can publish."
+      },
+      {
+        "type": "p",
+        "text": "Invite more than 12, because the testers must stay opted in for the full 14 days. You have three ways to get them:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Ask people you know.** Free, but remind them not to leave the test.",
+          "**Swap tests with other developers.** In the free [Testers Community app](https://www.testerscommunity.com/), you test other apps to earn credits. Then you post your own app to get 12 testers for 14 days. It says earning the credits takes 15 to 20 minutes.",
+          "**Pay a service.** Testers Community advertises plans from $15 per app, with 15 testers. Beta Family charges [$49 for 12 testers, or $79 with 5 written reports](https://betafamily.com/google-play-12-testers)."
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "warn",
+        "title": "Passing the rule is not the same as real feedback",
+        "text": "Swapped and paid testers can help you meet the 12-person rule. They are rarely your future customers. Google also asks questions about your test before it approves the app, so find a few real users as well."
+      },
+      {
+        "type": "h2",
+        "text": "Beta testers for Chrome extensions"
+      },
+      {
+        "type": "p",
+        "text": "The Chrome Web Store has two hidden modes that work well for a beta. [Private](https://developer.chrome.com/docs/webstore/cws-dashboard-distribution) lets only the people or Google Groups you choose install it. Unlisted lets anyone with the link install it. Both go through the same review as a public extension, so leave time for that."
+      },
+      {
+        "type": "h2",
+        "text": "Paid ways to find beta testers"
+      },
+      {
+        "type": "h3",
+        "text": "BetaList: sign-ups for your waitlist"
+      },
+      {
+        "type": "p",
+        "text": "BetaList shows new startups to early adopters. It accepts waitlists, betas and new products that few people know yet. It's paid only, and you see the price after you sign up. You need your own landing page on your own domain, since its [criteria](https://betalist.com/criteria) turn down free addresses like yourapp.vercel.app and links straight to an app store."
+      },
+      {
+        "type": "p",
+        "text": "BetaList gives you sign-ups, not finished tests. You still have to write to those people and ask them to try it. See [IndieShip vs BetaList](/vs/betalist) for more detail."
+      },
+      {
+        "type": "h3",
+        "text": "Beta Family: written reports for $19 each"
+      },
+      {
+        "type": "image",
+        "src": "/images/where-to-find-beta-testers/betafamily-pricing.jpg",
+        "alt": "Beta Family pricing page showing $0 for your own testers, $19 per test report and $49 a month for Pro",
+        "width": 1440,
+        "height": 690,
+        "caption": "Beta Family pricing, December 2026"
+      },
+      {
+        "type": "p",
+        "text": "Beta Family tests iOS and Android apps. You pick testers by age, gender, country and device, and pay $19 for each written report. Ten reports cost $190. You can also invite your own testers at no cost."
+      },
+      {
+        "type": "proscons",
+        "pros": [
+          "A clear price: $19 per report",
+          "You can filter testers by country and device",
+          "Free if you bring your own testers"
+        ],
+        "cons": [
+          "Mobile apps only",
+          "Paid testers may not have the problem you solve",
+          "The Pro plan with only top testers adds $49 a month"
+        ],
+        "bestFor": "A mobile app that needs 5 to 10 detailed reports this week."
+      },
+      {
+        "type": "h3",
+        "text": "BetaTesting: for teams with a budget"
+      },
+      {
+        "type": "p",
+        "text": "BetaTesting recruits people and runs surveys, videos and longer tests. Project credits cost [$23 to $39 each](https://betatesting.com/pricing), depending on how many you buy. The Teams plan is $3,588 a year with 225 credits. That's a lot for a solo maker, so try the free places first."
+      },
+      {
+        "type": "h2",
+        "text": "What to write when you ask for testers"
+      },
+      {
+        "type": "p",
+        "text": "Say who it's for, what to do, how long it takes and what they get. Keep it under 100 words. Here's a post you can copy:"
+      },
+      {
+        "type": "code",
+        "text": "Looking for 10 testers: [app], for [type of person] who [has this problem]\n\nHi! I built [app]. It helps you [do one thing].\n\nWhat I need: 10 minutes to try [one task], then answer 3 questions.\nWorks on: [iPhone, iOS 17+ / any browser]\nYou get: [free access for a year / your name in the credits]\n\nTry it here: [link]\n\nIt's an early version, so please tell me what's confusing. I reply to everyone."
+      },
+      {
+        "type": "p",
+        "text": "And a short message for one person:"
+      },
+      {
+        "type": "code",
+        "text": "Hi [name], I saw your post about [problem]. I'm building a small tool for exactly that.\n\nWould you try it for 10 minutes and tell me where you get stuck? It's free, and I won't try to sell you anything.\n\n[link]"
+      },
+      {
+        "type": "p",
+        "text": "Then ask these 3 questions. They're quick to answer and hard to answer with just \"looks nice\":"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "What did you expect to happen that didn't?",
+          "Where did you stop or feel confused?",
+          "Would you be sad if this went away? Why, or why not?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "A simple 2-week plan"
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "Days 1 to 2: get ready",
+            "text": "Pick one task to test. Write your 3 questions. Set up your TestFlight link, closed test or web login."
+          },
+          {
+            "title": "Days 3 to 4: ask people you know",
+            "text": "Send 20 personal messages. Watch the first 3 people use it on a call if you can, and fix what blocks them."
+          },
+          {
+            "title": "Days 5 to 7: post in one community",
+            "text": "Pick the subreddit or site that fits best. Reply to every comment the same day."
+          },
+          {
+            "title": "Days 8 to 11: add a second place",
+            "text": "Post on Departures, Betabound or Show HN. Send one reminder to people who joined but didn't finish."
+          },
+          {
+            "title": "Days 12 to 14: thank, fix and launch",
+            "text": "Tell testers what you changed because of them. Ask the happy ones if you may quote them. Then use our [launch checklist](/tools/launch-checklist) to get ready."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Turn beta testers into first customers"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Say the beta will end.** Give a date and the price after it, so nobody is surprised.",
+          "**Offer a real thank-you.** A lower price for early testers is common. Only promise what you'll keep.",
+          "**Ask before you quote them.** Use their exact words, with permission.",
+          "**Tell them on launch day.** They already know the product, so they give the most useful comments."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Questions about finding beta testers"
+      },
+      {
+        "type": "faq",
+        "items": [
+          {
+            "q": "Where can I find beta testers for free?",
+            "a": "Start with people you know, then post in r/alphaandbetausers and r/betatests. Betabound announces betas for free after a review. For TestFlight apps, try Departures, which shows no price for a listing. For Android, use the Testers Community app, where you test other apps in return."
+          },
+          {
+            "q": "How many beta testers do I need?",
+            "a": "Centercode says most beta tests need 30 to 120 testers. A solo maker testing one feature can learn a lot from about 10 active people. Invite many more than you need, since most won't finish."
+          },
+          {
+            "q": "Should I pay beta testers?",
+            "a": "Not for a short test with people who have the problem you solve. Pay or give a reward when the test is long, needs a video, or targets a rare group. BetaTesting says $15 to $25 is typical for a 10 to 20 minute screen recording."
+          },
+          {
+            "q": "How long should a beta test last?",
+            "a": "Two weeks is enough for most small products. Android apps on new personal accounts need at least 14 days in a row with 12 testers, so plan for about three weeks there."
+          },
+          {
+            "q": "Is BetaList still worth it?",
+            "a": "It can be, if you want waitlist sign-ups and have your own landing page. It's paid only now. If you need detailed feedback on a working app, a community post or a paid report will tell you more."
+          },
+          {
+            "q": "How do I find beta testers for a SaaS product?",
+            "a": "Look where your users already talk about the problem, such as a subreddit or a Slack group for their job. Send personal messages to people who described the problem. For developer tools, post a Show HN with a version people can try without signing up."
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When your beta is ready to launch"
+      },
+      {
+        "type": "p",
+        "text": "Once your testers finish the main task without help, you're ready. [Launch on IndieShip](/submit) for free and go live in 7 days, or see [where to launch your startup](/blog/where-to-launch-your-startup) to plan more than one launch."
+      },
+      {
+        "type": "related",
+        "title": "Keep reading",
+        "links": [
+          {
+            "href": "/blog/where-to-launch-your-startup",
+            "label": "Where to launch your startup",
+            "text": "Pick the right launch sites for your product."
+          },
+          {
+            "href": "/alternatives/betalist",
+            "label": "BetaList alternatives",
+            "text": "14 places for waitlists, betas and new products, compared."
+          },
+          {
+            "href": "/blog/startup-directories",
+            "label": "40 startup directories",
+            "text": "Price, wait time and link type for each."
+          },
+          {
+            "href": "/platforms/ios",
+            "label": "iOS apps on IndieShip",
+            "text": "New iPhone and iPad apps from indie makers."
+          },
+          {
+            "href": "/tools/reddit-post-generator",
+            "label": "Reddit post generator",
+            "text": "Write a first draft that doesn't sound like an ad."
+          },
+          {
+            "href": "/tools/launch-checklist",
+            "label": "Launch checklist",
+            "text": "Everything to prepare before launch day."
+          }
+        ]
+      }
+    ],
+  },
+  {
     slug: "directory-submission-cost",
     title: "How Much Does Directory Submission Cost in 2026?",
     description:
