@@ -802,6 +802,66 @@ export function SubmitForm({
     </button>
   );
 
+  // Wide screens show it beside the form with the pay button inside; phones show it under the form
+  const orderSummary = (pay?: React.ReactNode) => (
+    <section
+      aria-label="Order summary"
+      className="badge-pop rounded-2xl bg-white p-4"
+    >
+      <p className="text-sm font-semibold text-slate-900">
+        Order summary
+      </p>
+      <ul className="mt-3 space-y-2 text-sm">
+        <li className="flex justify-between gap-3">
+          <span className="text-slate-600">
+            {form.plan === "premium"
+              ? "Premium launch"
+              : "Free launch"}{" "}
+            · {week.label}
+          </span>
+          <span className="font-medium tabular-nums text-slate-900">
+            ${form.plan === "premium" ? PREMIUM_PRICE : 0}
+          </span>
+        </li>
+        {form.plan === "premium" && LAUNCH_OFFER && (
+          <li className="flex justify-between gap-3">
+            <span className="text-emerald-700">
+              Launch offer · code {LAUNCH_OFFER.code}
+            </span>
+            <span className="font-medium tabular-nums text-emerald-700">
+              −${PREMIUM_PRICE - PREMIUM_PAY}
+            </span>
+          </li>
+        )}
+        {boost && (
+          <li className="flex justify-between gap-3">
+            <span className="text-slate-600">
+              In-feed ad · 7 days from {week.label}
+            </span>
+            <span className="font-medium tabular-nums text-slate-900">
+              ${BOOST_PRICE}
+            </span>
+          </li>
+        )}
+      </ul>
+      <p className="mt-3 flex justify-between border-t border-slate-200 pt-3 font-bold text-slate-900">
+        <span>Total today</span>
+        <span className="tabular-nums">${total}</span>
+      </p>
+      {pay && (
+        <div className="mt-3">
+          {pay}
+        </div>
+      )}
+      <p className="mt-3 flex items-start gap-2 text-xs text-slate-500">
+        <Lock className="mt-px size-3.5 shrink-0" />
+        {total > 0
+          ? "Secure card checkout. Full refund any time before your launch goes live."
+          : "No card needed. You can upgrade to Premium before your week starts."}
+      </p>
+    </section>
+  );
+
   return (
     <div>
       {listing ? (
@@ -1540,63 +1600,11 @@ export function SubmitForm({
                 </dl>
               )}
 
-              {phase === "launch" && (
-                <section
-                  aria-label="Order summary"
-                  className="badge-pop rounded-2xl bg-white p-4"
-                >
-                  <p className="text-sm font-semibold text-slate-900">
-                    Order summary
-                  </p>
-                  <ul className="mt-3 space-y-2 text-sm">
-                    <li className="flex justify-between gap-3">
-                      <span className="text-slate-600">
-                        {form.plan === "premium"
-                          ? "Premium launch"
-                          : "Free launch"}{" "}
-                        · {week.label}
-                      </span>
-                      <span className="font-medium tabular-nums text-slate-900">
-                        ${form.plan === "premium" ? PREMIUM_PRICE : 0}
-                      </span>
-                    </li>
-                    {form.plan === "premium" && LAUNCH_OFFER && (
-                      <li className="flex justify-between gap-3">
-                        <span className="text-emerald-700">
-                          Launch offer · code {LAUNCH_OFFER.code}
-                        </span>
-                        <span className="font-medium tabular-nums text-emerald-700">
-                          −${PREMIUM_PRICE - PREMIUM_PAY}
-                        </span>
-                      </li>
-                    )}
-                    {boost && (
-                      <li className="flex justify-between gap-3">
-                        <span className="text-slate-600">
-                          In-feed ad · 7 days from {week.label}
-                        </span>
-                        <span className="font-medium tabular-nums text-slate-900">
-                          ${BOOST_PRICE}
-                        </span>
-                      </li>
-                    )}
-                  </ul>
-                  <p className="mt-3 flex justify-between border-t border-slate-200 pt-3 font-bold text-slate-900">
-                    <span>Total today</span>
-                    <span className="tabular-nums">${total}</span>
-                  </p>
-                  <p className="mt-3 flex items-start gap-2 text-xs text-slate-500">
-                    <Lock className="mt-px size-3.5 shrink-0" />
-                    {total > 0
-                      ? "Secure card checkout. Full refund any time before your launch goes live."
-                      : "No card needed. You can upgrade to Premium before your week starts."}
-                  </p>
-                </section>
-              )}
+              {!listing && <div className="lg:hidden">{orderSummary()}</div>}
             </div>
 
-            {/* Phones: the button sits under the form; wide screens show it by the preview */}
-            <div className={`mt-6 ${listing ? "lg:hidden" : ""}`}>
+            {/* Phones: the button sits under the form; wide screens show it on the right */}
+            <div className="mt-6 lg:hidden">
               {submitButton}
               {errorNote}
             </div>
@@ -1604,6 +1612,13 @@ export function SubmitForm({
 
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-4">
+              {!listing &&
+                orderSummary(
+                  <>
+                    {submitButton}
+                    {errorNote}
+                  </>,
+                )}
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
                   Live preview
