@@ -1603,11 +1603,28 @@ export function SubmitForm({
               {!listing && <div className="lg:hidden">{orderSummary()}</div>}
             </div>
 
-            {/* Phones: the button sits under the form; wide screens show it on the right */}
-            <div className="mt-6 lg:hidden">
-              {submitButton}
-              {errorNote}
-            </div>
+            {/* Phones: under the listing form, then a pay bar that stays in view; wide screens show it on the right */}
+            {listing ? (
+              <div className="mt-6 lg:hidden">
+                {submitButton}
+                {errorNote}
+              </div>
+            ) : (
+              <div className="sticky bottom-0 z-20 -mx-4 mt-6 border-t border-slate-200 bg-white px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:-mx-6 sm:px-6 lg:hidden">
+                <div className="flex items-center gap-4">
+                  <p className="shrink-0">
+                    <span className="block text-xl font-bold leading-tight tabular-nums text-slate-900">
+                      ${total}
+                    </span>
+                    <span className="block text-xs text-slate-500">
+                      {week.label}
+                    </span>
+                  </p>
+                  <div className="min-w-0 flex-1">{submitButton}</div>
+                </div>
+                {errorNote}
+              </div>
+            )}
           </form>
 
           <aside className="hidden lg:block">
