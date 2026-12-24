@@ -111,6 +111,10 @@ const empty: Form = {
 
 const MAX_SHOTS = 5;
 
+// Reworded on the page when today's Premium spots are gone
+const LIVE_TODAY = `Goes live today, no ${FREE_QUEUE_DAYS}-day wait`;
+const ANY_DAY = "Launch today or pick your day";
+
 const plans = [
   {
     id: "free",
@@ -126,7 +130,7 @@ const plans = [
       ["Upvotes, comments and reviews", true],
       ["On the home page after you add our badge", true],
       ["Backlink after you add our badge", true],
-      ["Launch today or pick your day", false],
+      [ANY_DAY, false],
       ["Featured on the home page for 7 days", false],
       ["Unlimited listings for your other products", false],
       ["PREMIUM tag and Visit button", false],
@@ -141,11 +145,11 @@ const plans = [
     blurb: "Live today, featured for a week",
     icon: Crown,
     features: [
-      [`Goes live today, no ${FREE_QUEUE_DAYS}-day wait`, true],
+      [LIVE_TODAY, true],
       ["Your own product page", true],
       ["Upvotes, comments and reviews", true],
       ["Dofollow backlink, no badge needed", true],
-      ["Launch today or pick your day", true],
+      [ANY_DAY, true],
       ["Featured on the home page for 7 days", true],
       ["Unlimited listings for your other products", true],
       ["PREMIUM tag and Visit button", true],
@@ -659,6 +663,18 @@ export function SubmitForm({
     (form.plan === "premium" ? PREMIUM_PAY : 0) + (boost ? BOOST_PRICE : 0);
   // Premium spots still open today (upcoming starts with today)
   const todayLeft = upcoming[0] ? (premiumSpots[upcoming[0].number] ?? 0) : 0;
+  // When today is sold out, nothing on this page may promise a launch today
+  const nextOpen = allWeeks.find((w) => w.number === firstOpen)!;
+  const beatsQueue =
+    upcoming.findIndex((w) => w.number === firstOpen) < FREE_QUEUE_DAYS;
+  const honest = (text: string) =>
+    todayLeft > 0
+      ? text
+      : text === LIVE_TODAY
+        ? `Goes live from ${nextOpen.label}${beatsQueue ? `, no ${FREE_QUEUE_DAYS}-day wait` : ""}`
+        : text === ANY_DAY
+          ? "Pick your launch day"
+          : text;
 
   if (done && form.plan === "free") {
     return (
@@ -1314,7 +1330,9 @@ export function SubmitForm({
                                 day:
                                   p.id === "free"
                                     ? freeWeek
-                                    : premiumSpots[f.day] > 0
+                                    : // Coming from Free, don't keep the free day
+                                      f.plan === "premium" &&
+                                        premiumSpots[f.day] > 0
                                       ? f.day
                                       : firstOpen,
                               }))
@@ -1347,7 +1365,9 @@ export function SubmitForm({
                                 <span className="mt-0.5 block text-xs text-slate-500">
                                   {!premium && freeUsed
                                     ? (FREE_PRODUCTS === 1 ? "You've used your free launch" : `You've used your ${FREE_PRODUCTS} free products`)
-                                    : p.blurb}
+                                    : premium && todayLeft === 0
+                                      ? `Live from ${nextOpen.label}, featured for a week`
+                                      : p.blurb}
                                 </span>
                               </span>
                               <span
@@ -1406,7 +1426,7 @@ export function SubmitForm({
                                     )}
                                   </span>
                                   <span className={yes ? "" : "line-through"}>
-                                    {text}
+                                    {honest(text)}
                                   </span>
                                 </span>
                               ))}
@@ -1440,7 +1460,9 @@ export function SubmitForm({
                               {r.title}
                             </span>
                             <span className="block text-xs text-slate-500">
-                              {r.text}
+                              {r.icon === CalendarCheck && todayLeft === 0
+                                ? "Go live on the day you pick. No queue."
+                                : r.text}
                             </span>
                           </span>
                         </div>
@@ -1514,7 +1536,9 @@ export function SubmitForm({
                           </button>
                         )}
                         <p className="mt-2 text-xs text-slate-500">
-                          Paid launches go live as soon as payment goes through.
+                          {form.day === upcoming[0]?.number
+                            ? "Your launch goes live as soon as payment goes through."
+                            : `Your launch goes live on ${week.label}.`}
                         </p>
                       </>
                     ) : (
@@ -1523,7 +1547,7 @@ export function SubmitForm({
                         <strong className="text-slate-900">
                           {freeWeekInfo.label}
                         </strong>{" "}
-                        ({FREE_QUEUE_DAYS} days from now, or the first day with room). Add our badge and it&apos;s approved instantly. Go Premium to launch today and be featured at the top for a week.
+                        ({FREE_QUEUE_DAYS} days from now, or the first day with room). Add our badge and it&apos;s approved instantly. Go Premium to launch {todayLeft > 0 ? "today" : `from ${nextOpen.label}`} and be featured at the top for a week.
                       </p>
                     )}
                   </div>
