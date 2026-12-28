@@ -112,6 +112,7 @@ const empty: Form = {
 const MAX_SHOTS = 5;
 
 // Reworded on the page when today's Premium spots are gone
+const FREE_WAIT = `Goes live ${FREE_QUEUE_DAYS} days after you submit`;
 const LIVE_TODAY = `Goes live today, no ${FREE_QUEUE_DAYS}-day wait`;
 const ANY_DAY = "Launch today or pick your day";
 
@@ -124,7 +125,7 @@ const plans = [
     icon: Rocket,
     features: [
       [FREE_PRODUCTS === 1 ? "1 free product per account" : `Up to ${FREE_PRODUCTS} free products per account`, true],
-      [`Goes live ${FREE_QUEUE_DAYS} days after you submit`, true],
+      [FREE_WAIT, true],
       ["Approved instantly when you add our badge", true],
       ["Your own product page", true],
       ["Upvotes, comments and reviews", true],
@@ -665,11 +666,21 @@ export function SubmitForm({
   const todayLeft = upcoming[0] ? (premiumSpots[upcoming[0].number] ?? 0) : 0;
   // When today is sold out, nothing on this page may promise a launch today
   const nextOpen = allWeeks.find((w) => w.number === firstOpen)!;
+  // Free launches can go out early on an open day (OPEN_FREE_DAYS)
+  const freeIndex = upcoming.findIndex((w) => w.number === freeWeek);
+  const freeSoon = freeIndex >= 0 && freeIndex < FREE_QUEUE_DAYS;
   const beatsQueue =
+    !freeSoon &&
     upcoming.findIndex((w) => w.number === firstOpen) < FREE_QUEUE_DAYS;
   const honest = (text: string) =>
-    todayLeft > 0
-      ? text
+    text === FREE_WAIT
+      ? freeSoon
+        ? `Goes live ${freeWeekInfo.label}, no ${FREE_QUEUE_DAYS}-day wait`
+        : text
+      : todayLeft > 0
+      ? text === LIVE_TODAY && freeSoon
+        ? "Goes live today"
+        : text
       : text === LIVE_TODAY
         ? `Goes live from ${nextOpen.label}${beatsQueue ? `, no ${FREE_QUEUE_DAYS}-day wait` : ""}`
         : text === ANY_DAY
@@ -1547,7 +1558,7 @@ export function SubmitForm({
                         <strong className="text-slate-900">
                           {freeWeekInfo.label}
                         </strong>{" "}
-                        ({FREE_QUEUE_DAYS} days from now, or the first day with room). Add our badge and it&apos;s approved instantly. Go Premium to launch {todayLeft > 0 ? "today" : `from ${nextOpen.label}`} and be featured at the top for a week.
+                        {freeSoon ? "once it's approved" : `(${FREE_QUEUE_DAYS} days from now, or the first day with room)`}. Add our badge and it&apos;s approved instantly. Go Premium to launch {todayLeft > 0 ? "today" : `from ${nextOpen.label}`} and be featured at the top for a week.
                       </p>
                     )}
                   </div>

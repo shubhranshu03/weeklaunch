@@ -150,8 +150,8 @@ export function HomeFeed({ feed, ad }: { feed: Feed; ad: Ad | null }) {
           {feed.more.length > 0 && (
             <section id="more-launches" className="mt-10">
               <SectionHeading
-                title="More recent launches"
-                hint="From the last few days, newest first"
+                title="More launches"
+                hint="Latest additions first"
               />
               <ol className="mt-4 space-y-3">
                 {feed.more.map((p) => (

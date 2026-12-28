@@ -7,6 +7,7 @@ import { BadgeCheck, MessageSquare, Send, Trash2 } from "lucide-react";
 import { addComment, deleteComment } from "@/lib/actions/community";
 import type { CommentItem } from "@/lib/products";
 import { useAuth } from "@/lib/useAuth";
+import { SignInLink } from "./SignInLink";
 
 const colors = ["#0ea5e9", "#ec4899", "#10b981", "#f59e0b", "#7c5cff"];
 
@@ -152,13 +153,12 @@ export function Comments({
           </button>
         </form>
       ) : (
-        <Link
-          href={`/signin?next=${encodeURIComponent(pathname)}`}
-          rel="nofollow"
+        <SignInLink
+          next={pathname}
           className="mt-4 flex h-11 items-center justify-center rounded-xl border border-dashed border-slate-300 text-sm font-medium text-slate-600 hover:border-slate-900 hover:text-slate-900"
         >
           Sign in to join the conversation
-        </Link>
+        </SignInLink>
       )}
       {error && (
         <p className="mt-2 text-xs font-medium text-rose-600">{error}</p>

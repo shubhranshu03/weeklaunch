@@ -10,6 +10,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { supabaseConfigured } from "@/lib/supabase/env";
 import { GoogleIcon } from "./GoogleIcon";
 import { LogoMark } from "./Logo";
+import { SignInLink } from "./SignInLink";
 
 export const MIN_PASSWORD = 8;
 
@@ -179,10 +180,6 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
     router.refresh();
   };
 
-  const swap = `${signup ? "/signin" : "/signup"}${
-    next !== "/" ? `?next=${encodeURIComponent(next)}` : ""
-  }`;
-
   return (
     <div className="mx-auto w-full max-w-md">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
@@ -303,12 +300,13 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
 
         <p className="mt-5 text-center text-sm text-slate-600">
           {signup ? "Already have an account?" : "New to IndieShip?"}{" "}
-          <Link
-            href={swap}
+          <SignInLink
+            href={signup ? "/signin" : "/signup"}
+            next={next}
             className="font-semibold text-brand-700 hover:underline"
           >
             {signup ? "Sign in" : "Create an account"}
-          </Link>
+          </SignInLink>
         </p>
 
         <p className="mt-3 text-center text-xs text-slate-500">

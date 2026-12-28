@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Scale } from "lucide-react";
 import { Footer } from "@/components/Footer";
-import {
-  BrowseShell,
-} from "@/components/home/BrowseShell";
+import { BrowseShell } from "@/components/home/BrowseShell";
 import { ProductLogo } from "@/components/ProductRow";
 import { compareHref, comparePairs } from "@/lib/compare";
 import { getAllProducts } from "@/lib/products";
+import { compareIndexable } from "@/lib/quality";
 
 export const metadata: Metadata = {
   title: "Compare products side by side",
@@ -30,9 +29,15 @@ export default function CompareIndex() {
 }
 
 async function List() {
-  const pairs = comparePairs(await getAllProducts()).sort(
-    ([a1, b1], [a2, b2]) => a2.upvotes + b2.upvotes - (a1.upvotes + b1.upvotes),
-  );
+  const all = await getAllProducts();
+  // Only comparisons with enough to say: links to the thin ones (kept out of
+  // search) made Google spend its visits on pages it isn't allowed to show
+  const pairs = comparePairs(all)
+    .filter(([a, b]) => compareIndexable(a, b, all))
+    .sort(
+      ([a1, b1], [a2, b2]) =>
+        b2.upvotes + a2.upvotes - (a1.upvotes + b1.upvotes),
+    );
   return (
     <>
       <section className="rounded-2xl border border-slate-200 bg-gradient-to-b from-brand-50/80 to-white px-5 py-9 text-center sm:px-10">

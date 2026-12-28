@@ -91,7 +91,7 @@ export type HomeFeed = {
   // Live launches of today: featured first, then by votes
   launches: Product[];
   // Earlier launches under today's, so the list always shows at least
-  // HOME_MIN_LAUNCHES products, newest first
+  // HOME_MIN_LAUNCHES products, the latest to join the home page first
   more: Product[];
   top: FeedSection[];
   recent: Product[];
@@ -114,6 +114,11 @@ export const HOME_MIN_LAUNCHES = 20;
 // Premium launches, and free ones whose badge is verified
 export const onHomePage = (p: Product) =>
   p.premium || !!p.badgeVerified || p.sample;
+
+// The day a launch joined the home page: its launch day, or later if its badge
+// was verified (or an admin put it there) after that. Without this an older
+// launch put on the home page never showed: 20 newer ones came first.
+export const homeDay = (p: Product) => Math.max(p.day, p.badgeDay ?? 0);
 
 // Read once per request, however many parts of the page ask (each cached read
 // is a round trip to R2 and D1)
@@ -198,7 +203,7 @@ async function getHomeFeedUncached(): Promise<HomeFeed> {
     .slice(0, 30);
   const more = live
     .filter((p) => p.day < today && !p.sample)
-    .sort((a, b) => b.day - a.day || byVotes(a, b))
+    .sort((a, b) => homeDay(b) - homeDay(a) || b.day - a.day || byVotes(a, b))
     .slice(0, Math.max(0, HOME_MIN_LAUNCHES - launches.length));
 
   return {

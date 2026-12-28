@@ -8,6 +8,9 @@
   // indieship.app is the site; www redirects to it (see src/proxy.ts)
   // Keep the old address answering: payment webhooks may still point at it
   "workers_dev": true,
+  // Run next to the database (D1 is in Singapore). Each page asks it several
+  // things in a row, which was slow from Europe or the US, where Google is.
+  "placement": { "region": "aws:ap-southeast-1" },
   // Every 15 minutes: approve waiting free launches and find badges (src/lib/autoReview.ts)
   "triggers": { "crons": ["*/15 * * * *"] },
   "routes": [

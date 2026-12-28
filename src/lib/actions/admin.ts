@@ -47,8 +47,10 @@ function pingIfLive(l: { slug: string; launch_day: number } | null) {
 }
 
 function refresh(slug: string | null) {
-  revalidateTag("products", "max");
-  if (slug) revalidateTag(`product:${slug}`, "max");
+  // Right away: "max" would keep showing the old page to the next visitors,
+  // so a change made here looked like it hadn't worked
+  revalidateTag("products", { expire: 0 });
+  if (slug) revalidateTag(`product:${slug}`, { expire: 0 });
 }
 
 // ─── Launches ───────────────────────────────────────────────

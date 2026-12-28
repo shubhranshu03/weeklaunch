@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import {
   FREE_QUEUE_DAYS,
+  OPEN_FREE_DAYS,
   PREMIUM_CAPACITY,
   DAY_CAPACITY,
   type LaunchStatus,
@@ -140,6 +141,9 @@ export function toProduct(r: ProductRowDb): Product {
       appleSilicon: r.apple_silicon ?? null,
     },
     badgeVerified: !!r.badge_verified_at,
+    ...(r.badge_verified_at && {
+      badgeDay: dayNumber(new Date(r.badge_verified_at)),
+    }),
     sample: !!r.is_sample,
     ...(r.featured_until != null && { featuredUntil: r.featured_until }),
     ...(r.updated_at && { updatedAt: r.updated_at }),
@@ -504,10 +508,18 @@ export async function boostTakenFor(days: Day[], exceptId?: string) {
 export const premiumLeft = (l: DayLoad) =>
   Math.max(0, Math.min(PREMIUM_CAPACITY - l.premium, DAY_CAPACITY - l.total));
 
-// Free launches go FREE_QUEUE_DAYS days out, or the first later day with room
+// A free launch waits for review, so a day takes them until 2 hours before it ends
+const REVIEW_ROOM_MS = 2 * 60 * 60 * 1000;
+
+// Free launches go FREE_QUEUE_DAYS days out, or the first later day with room.
+// OPEN_FREE_DAYS come first while they have room.
 export async function nextFreeDay(): Promise<Day | null> {
-  const weeks = daysAround(new Date(), 0, FREE_QUEUE_DAYS + 12).slice(
-    FREE_QUEUE_DAYS,
+  const now = new Date();
+  const weeks = daysAround(now, 0, FREE_QUEUE_DAYS + 12).filter(
+    (w, i) =>
+      i >= FREE_QUEUE_DAYS ||
+      (OPEN_FREE_DAYS.includes(w.number) &&
+        dayStart(w.number + 1).getTime() - now.getTime() > REVIEW_ROOM_MS),
   );
   const load = await dayLoad(weeks);
   return weeks.find((w) => load[dayKey(w)].total < DAY_CAPACITY) ?? null;
