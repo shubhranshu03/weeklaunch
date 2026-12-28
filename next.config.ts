@@ -55,6 +55,11 @@ const nextConfig: NextConfig = {
         destination: "/blog/launch-platforms-dofollow-backlinks",
         permanent: true,
       },
+      {
+        source: "/blog/peerlist-launchpad-alternatives",
+        destination: "/blog/where-to-promote-your-side-project",
+        permanent: true,
+      },
     ];
   },
   experimental: {

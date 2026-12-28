@@ -13,7 +13,11 @@ import { categoryHref } from "@/lib/categories";
 import { compareHref } from "@/lib/compare";
 import { getHomeFeed } from "@/lib/feed";
 import { getAllProducts, getProduct } from "@/lib/products";
-import { alternativesIndexable, notIndexed } from "@/lib/quality";
+import {
+  alternativesIndexable,
+  compareIndexable,
+  notIndexed,
+} from "@/lib/quality";
 import { SITE_URL } from "@/lib/site";
 import { PlatformPage } from "@/components/PlatformPage";
 import {
@@ -75,6 +79,10 @@ async function Page({
   ]);
   if (!product) notFound();
   const alternatives = alternativesTo(product, all);
+  // Link only the comparisons that search engines may show
+  const comparable = alternatives.filter((p) =>
+    compareIndexable(product, p, all),
+  );
   const main = product.tags[0];
 
   return (
@@ -154,9 +162,10 @@ async function Page({
           </div>
         ) : (
           <section className="mt-8">
+            {comparable.length > 0 && (
             <div className="mb-6 flex flex-wrap items-center gap-2">
               <span className="text-sm text-slate-500">Compare:</span>
-              {alternatives.slice(0, 4).map((p) => (
+              {comparable.map((p) => (
                 <Link
                   key={p.slug}
                   href={compareHref(product.slug, p.slug)}
@@ -166,6 +175,7 @@ async function Page({
                 </Link>
               ))}
             </div>
+            )}
             <h2 className="border-b border-slate-200 pb-2 text-xl font-semibold tracking-tight text-slate-900">
               {product.name} alternatives
             </h2>

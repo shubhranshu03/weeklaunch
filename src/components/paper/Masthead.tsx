@@ -10,6 +10,7 @@ import { productCategories } from "@/lib/data";
 import { toolCategories, tools, toolsIn } from "@/lib/tools";
 import { useAuth } from "@/lib/useAuth";
 import { LogoMark } from "../Logo";
+import { SignInLink } from "../SignInLink";
 import { EditionToggle } from "./EditionToggle";
 import { browsePlatforms } from "../home/BrowseNav";
 
@@ -109,7 +110,7 @@ const menuLink =
 function MastheadView({ pathname }: { pathname: string | null }) {
   const { ready, user } = useAuth();
   const [open, setOpen] = useState(false);
-  const next = encodeURIComponent(pathname ?? "/");
+  const next = pathname ?? "/";
 
   // While the phone menu is open the page behind it doesn't scroll, and
   // Escape closes it
@@ -277,25 +278,23 @@ function MastheadView({ pathname }: { pathname: string | null }) {
             </div>
           ) : (
             <>
-              <Link
-                href={`/signin?next=${next}`}
-                rel="nofollow"
+              <SignInLink
+                next={next}
                 className={`hidden h-9 items-center whitespace-nowrap rounded-lg border border-slate-300 px-3.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 sm:inline-flex ${
                   ready ? "" : "opacity-0"
                 }`}
               >
                 Log in
-              </Link>
-              <Link
-                href={`/signin?next=${next}`}
-                rel="nofollow"
+              </SignInLink>
+              <SignInLink
+                next={next}
                 className={`inline-flex h-9 items-center whitespace-nowrap rounded-lg bg-slate-900 px-3.5 text-sm font-semibold text-white hover:bg-slate-700 ${
                   ready ? "" : "opacity-0"
                 }`}
               >
                 <span className="sm:hidden">Sign in</span>
                 <span className="hidden sm:inline">Sign up</span>
-              </Link>
+              </SignInLink>
             </>
           )}
           {user && (
@@ -343,20 +342,18 @@ function MastheadView({ pathname }: { pathname: string | null }) {
               </div>
               {!user && (
                 <div className="mb-4 grid grid-cols-2 gap-2">
-                  <Link
-                    href={`/signin?next=${next}`}
-                rel="nofollow"
+                  <SignInLink
+                    next={next}
                     className="flex h-10 items-center justify-center rounded-lg border border-slate-300 text-sm font-semibold text-slate-900"
                   >
                     Log in
-                  </Link>
-                  <Link
-                    href={`/signin?next=${next}`}
-                rel="nofollow"
+                  </SignInLink>
+                  <SignInLink
+                    next={next}
                     className="flex h-10 items-center justify-center rounded-lg bg-slate-900 text-sm font-semibold text-white"
                   >
                     Sign up
-                  </Link>
+                  </SignInLink>
                 </div>
               )}
               <form action="/products" role="search" className="mb-3 lg:hidden">

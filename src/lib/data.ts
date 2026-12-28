@@ -32,6 +32,8 @@ export type Product = {
   app: PlatformInfo;
   // Free launches: the IndieShip badge was found on the maker's site
   badgeVerified?: boolean;
+  // The day its badge was verified, or an admin put it on the home page
+  badgeDay?: number;
   // A made-up demo launch, shown with a "Sample" tag
   sample?: boolean;
   // Last day an admin made this launch Featured on the home page
@@ -68,6 +70,9 @@ export const PREMIUM_CAPACITY = 3;
 // Free launches take the first day with room, at least this many days out (0 = today).
 // Premium goes live today, so this wait is a big part of why Premium is worth paying for.
 export const FREE_QUEUE_DAYS = 7;
+// Days that skip that wait, because raising it to 7 left them empty (57 = Dec 28,
+// 58 = Dec 29, 2026). Once they pass or fill up, the normal wait is back.
+export const OPEN_FREE_DAYS = [57, 58];
 // Sharing a free launch on 3 platforms shortens its wait to this many days from
 // the day they share (Premium is still the only way to go live today)
 export const SHARED_QUEUE_DAYS = 3;
