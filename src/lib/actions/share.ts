@@ -2,8 +2,8 @@
 
 import { revalidateTag } from "next/cache";
 import { getCurrentUser } from "../auth";
-import { DAY_CAPACITY, SHARED_QUEUE_DAYS } from "../data";
-import { dayLoad } from "../products";
+import { SHARED_QUEUE_DAYS } from "../data";
+import { dayLoad, freeRoom } from "../products";
 import { platformOf, SHARES_NEEDED } from "../share";
 import { db } from "@/lib/db";
 import { dayKey, dayNumber, dayStart } from "../days";
@@ -66,7 +66,7 @@ export async function claimShareBoost(
       candidates.push({ number: n, year: start.getUTCFullYear(), label: "" });
     }
     const load = await dayLoad(candidates, product.id);
-    const open = candidates.find((w) => load[dayKey(w)].total < DAY_CAPACITY);
+    const open = candidates.find((w) => freeRoom(load[dayKey(w)]));
     if (open) week = open.number;
   }
 

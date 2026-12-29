@@ -5,7 +5,7 @@ import {
   FREE_QUEUE_DAYS,
   OPEN_FREE_DAYS,
   PREMIUM_CAPACITY,
-  DAY_CAPACITY,
+  FREE_CAPACITY,
   type LaunchStatus,
   type Product,
 } from "./data";
@@ -504,9 +504,12 @@ export async function boostTakenFor(days: Day[], exceptId?: string) {
   ) as Record<number, boolean>;
 }
 
-// Premium spots still open in a day: limited by both caps
+// Premium spots still open in a day. Free launches never use these up.
 export const premiumLeft = (l: DayLoad) =>
-  Math.max(0, Math.min(PREMIUM_CAPACITY - l.premium, DAY_CAPACITY - l.total));
+  Math.max(0, PREMIUM_CAPACITY - l.premium);
+
+// Whether a day can take one more free launch
+export const freeRoom = (l: DayLoad) => l.total - l.premium < FREE_CAPACITY;
 
 // A free launch waits for review, so a day takes them until 2 hours before it ends
 const REVIEW_ROOM_MS = 2 * 60 * 60 * 1000;
@@ -522,7 +525,7 @@ export async function nextFreeDay(): Promise<Day | null> {
         dayStart(w.number + 1).getTime() - now.getTime() > REVIEW_ROOM_MS),
   );
   const load = await dayLoad(weeks);
-  return weeks.find((w) => load[dayKey(w)].total < DAY_CAPACITY) ?? null;
+  return weeks.find((w) => freeRoom(load[dayKey(w)])) ?? null;
 }
 
 // Every launch of one maker, any status
