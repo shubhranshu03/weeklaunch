@@ -101,7 +101,7 @@ export const faqs = [
   },
   {
     q: "How many products launch each day?",
-    a: "At most 10, so every launch gets noticed. Up to 3 of them are Premium. When a day is full, free launches move to the next day with space.",
+    a: "At most 10, so every launch gets noticed: up to 7 free and 3 Premium. When the free places are taken, free launches move to the next day with space. Until January 7, 2027 a day can reach 13, because 10 free launches were already booked before we kept places for Premium.",
   },
   {
     q: "Can my free launch go live sooner?",

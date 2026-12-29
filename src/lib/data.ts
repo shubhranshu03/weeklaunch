@@ -63,9 +63,10 @@ export const FREE_PRODUCTS = 1;
 
 export const PREMIUM_PAY = LAUNCH_OFFER?.price ?? PREMIUM_PRICE;
 export const BOOST_PRICE = 19;
-// Launches allowed in one day, free and Premium together
-export const DAY_CAPACITY = 10;
-// Of those, how many can be Premium
+// Places in one day: 7 free and 3 Premium, 10 in all. Each kind has its own places,
+// so free launches can never sell out Premium. (Dec 30, 2026 to Jan 7, 2027 already
+// had 10 free launches when this rule came in, so those days can reach 13.)
+export const FREE_CAPACITY = 7;
 export const PREMIUM_CAPACITY = 3;
 // Free launches take the first day with room, at least this many days out (0 = today).
 // Premium goes live today, so this wait is a big part of why Premium is worth paying for.

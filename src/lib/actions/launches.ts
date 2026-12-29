@@ -2,7 +2,7 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { getCurrentUser } from "../auth";
-import { PREMIUM_DAYS_AHEAD, DAY_CAPACITY, productCategories } from "../data";
+import { PREMIUM_DAYS_AHEAD, productCategories } from "../data";
 import { createCheckout, paymentsConfigured } from "../dodo";
 import { launchBlock } from "../limits";
 import {
@@ -11,7 +11,7 @@ import {
   type PlatformInfo,
 } from "../platforms";
 import { cleanPitch, type Pitch } from "../pitch";
-import { boostTakenFor, dayLoad, nextFreeDay, premiumLeft } from "../products";
+import { boostTakenFor, dayLoad, freeRoom, nextFreeDay, premiumLeft } from "../products";
 import { cleanDeal, dealColumns, type Deal } from "../deals";
 import { pingLaunch } from "../indexnow";
 import { sendSubmissionAlert } from "../emails/submissionAlert";
@@ -412,7 +412,7 @@ export async function submitWithoutBoost(
   };
   const open =
     week.number > dayNumber(new Date()) &&
-    (await dayLoad([week], product.id))[dayKey(week)].total < DAY_CAPACITY;
+    freeRoom((await dayLoad([week], product.id))[dayKey(week)]);
   if (!open) {
     const next = await nextFreeDay();
     if (!next)

@@ -1,8 +1,8 @@
 import "server-only";
 import { revalidateTag } from "next/cache";
 import type { Payment } from "dodopayments/resources/payments";
-import { FREE_PRODUCTS, FREE_QUEUE_DAYS, DAY_CAPACITY } from "./data";
-import { dayLoad } from "./products";
+import { FREE_PRODUCTS, FREE_QUEUE_DAYS } from "./data";
+import { dayLoad, freeRoom } from "./products";
 import { db } from "@/lib/db";
 import { dayKey, dayNumber, daysAround } from "./days";
 
@@ -159,7 +159,7 @@ async function removeFromLaunch(
           (w) => w.number >= due,
         );
         const load = await dayLoad(weeks, productId);
-        const open = weeks.find((w) => load[dayKey(w)].total < DAY_CAPACITY);
+        const open = weeks.find((w) => freeRoom(load[dayKey(w)]));
         if (open) {
           change.launch_day = open.number;
           change.launch_year = open.year;
